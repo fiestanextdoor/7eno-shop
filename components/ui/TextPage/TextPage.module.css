@@ -162,7 +162,9 @@
   transition:
     background-color var(--m-base) var(--m-ease),
     color var(--m-base) var(--m-ease),
-    border-color var(--m-base) var(--m-ease);
+    border-color var(--m-base) var(--m-ease),
+    box-shadow var(--m-fast) var(--m-ease),
+    transform var(--m-fast) var(--m-ease);
 }
 
 .cta {
@@ -176,15 +178,11 @@
   color: var(--c-text);
 }
 
-.cta:hover {
-  background: var(--c-live-hover);
-  border-color: var(--c-live-hover);
-  color: var(--c-on-live-hover);
-}
-
+/* The same hover as every button: lifted on a hard shadow. */
+.cta:hover,
 .ctaGhost:hover {
-  background: var(--c-text);
-  color: var(--c-inverse-text);
+  box-shadow: 4px 4px 0 var(--c-shadow);
+  transform: translate(-2px, -2px);
 }
 
 .facts {

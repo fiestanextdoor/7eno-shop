@@ -1,13 +1,16 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import AccountCta from '@/components/AccountCta/AccountCta'
 import LoopVideo from '@/components/home/LoopVideo'
 import PiecePanel from '@/components/home/PiecePanel'
 import { buttonClasses } from '@/components/ui/Button/Button'
 import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
+import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
 import { MODEL_DUNE, SPORT_ADS } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
-import { currentTimeMs, getDrop, isDropListed, toDropView } from '@/lib/drops'
+import { currentTimeMs } from '@/lib/drops'
+import { MEMBERS_NAME } from '@/lib/members'
 import { isPreviewSession } from '@/lib/preview-session'
 import { BRAND, absoluteUrl } from '@/lib/seo'
 import { FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
@@ -48,17 +51,17 @@ const HERO_POSTER: Record<string, string> = {
 const HERO_PIECE = { src: '/drops/olympn-sport/obsidian-oversized.webp', alt: 'OLYMPN Sport Oversized Hoodie in Obsidian' }
 
 /**
- * The shop holds two pieces. Each comes in four colours; the first one leads
- * the panel. The leads are the colours the hero does not show, and far enough
- * apart that the two pieces do not look alike.
+ * The shop holds two pieces, and the home page is where they are shown and
+ * chosen: "Shop" in the menu jumps to this part of the page. Each piece comes
+ * in four colours; the first one leads its band and has a photo of it worn.
  */
 const PIECES = [
   {
     match: 'Oversized',
     name: 'Oversized hoodie',
     colours: [
+      { name: 'Pistachio', src: '/drops/olympn-sport/pistachio.webp', swatch: 'var(--c-swatch-pistachio)', worn: '/brand/ad-pistachio-hero.jpg' },
       { name: 'Rose Red', src: '/drops/olympn-sport/rose-red.webp', swatch: 'var(--c-swatch-rose-red)' },
-      { name: 'Pistachio', src: '/drops/olympn-sport/pistachio.webp', swatch: 'var(--c-swatch-pistachio)' },
       { name: 'Mocha', src: '/drops/olympn-sport/mocha.webp', swatch: 'var(--c-swatch-mocha)' },
       { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-oversized.webp', swatch: 'var(--c-swatch-obsidian)' },
     ],
@@ -67,8 +70,8 @@ const PIECES = [
     match: 'Relaxed',
     name: 'Relaxed hoodie',
     colours: [
+      { name: 'Dune', src: '/drops/olympn-sport/dune.webp', swatch: 'var(--c-swatch-dune)', worn: MODEL_DUNE.src },
       { name: 'Maritime', src: '/drops/olympn-sport/maritime.webp', swatch: 'var(--c-swatch-maritime)' },
-      { name: 'Dune', src: '/drops/olympn-sport/dune.webp', swatch: 'var(--c-swatch-dune)' },
       { name: 'Olive', src: '/drops/olympn-sport/olive.webp', swatch: 'var(--c-swatch-olive)' },
       { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-relaxed.webp', swatch: 'var(--c-swatch-obsidian)' },
     ],
@@ -86,13 +89,19 @@ export default async function HomePage() {
     console.error('[Home] getShopProducts failed:', err)
   }
 
-  const sport = getDrop('olympn-sport')
-  const sportView = sport && isDropListed(sport, now, clock) ? toDropView(sport, now, clock) : null
   const tiles = await toTiles(products.filter((p) => p.drop.id === 'olympn-sport'), now, products)
   const [adLeft, adRight] = [SPORT_ADS[1], SPORT_ADS[0]]
-  const dropHref = sportView?.href ?? '/shop'
-  // Once the pieces are in the shop, a panel links to the piece itself and shows its price.
-  const inShop = (match: string): TileProduct | undefined => tiles.find((tile) => tile.name.includes(match))
+  // Each colour is its own product in the shop: "OLYMPN Sport Oversized Hoodie Rose Red".
+  const inShop = (piece: string, colour: string): TileProduct | undefined =>
+    tiles.find((tile) => tile.name.includes(piece) && tile.name.toLowerCase().includes(colour.toLowerCase()))
+  const pieces = PIECES.map((piece) => ({
+    name: piece.name,
+    colours: piece.colours.map((colour) => {
+      const tile = inShop(piece.match, colour.name)
+      return { ...colour, href: tile?.href, price: tile?.price }
+    }),
+  }))
+  const forSale = pieces.some((piece) => piece.colours.some((colour) => colour.href))
 
   return (
     <main className={styles.page} lang="nl">
@@ -111,15 +120,31 @@ export default async function HomePage() {
         </div>
         <div className={styles.heroCopy} data-ground="dark">
           <h1 id="home-hero-title" className={styles.heroTitle}>OLYMPN Sport</h1>
-          <Link href={dropHref} className={buttonClasses('primary', 'lg')}>Bekijk de hoodies</Link>
+          <a href="#shop" className={buttonClasses('primary', 'lg')}>Bekijk de hoodies</a>
         </div>
       </section>
 
-      <section className={styles.pieces} aria-label="De twee hoodies">
-        {PIECES.map((piece) => {
-          const tile = inShop(piece.match)
-          return <PiecePanel key={piece.name} name={piece.name} href={tile?.href ?? dropHref} price={tile?.price ?? null} colours={piece.colours} />
-        })}
+      {/* The shop: the two pieces, one band each. */}
+      <section id="shop" className={styles.shop} aria-labelledby="home-shop-title">
+        <h2 id="home-shop-title" className={styles.shopTitle}>Shop</h2>
+        {pieces.map((piece, i) => (
+          <PiecePanel key={piece.name} name={piece.name} colours={piece.colours} flip={i % 2 === 1} />
+        ))}
+        {!forSale && (
+          <div className={styles.soon}>
+            <p className={styles.soonTitle}>Binnenkort te koop</p>
+            <WaitlistForm dropId="olympn-sport" />
+          </div>
+        )}
+      </section>
+
+      {/* The account, under its own name. */}
+      <section className={styles.members} data-ground="dark" aria-labelledby="home-members-title">
+        <h2 id="home-members-title" className={styles.membersTitle}>{MEMBERS_NAME}</h2>
+        <div className={styles.membersText}>
+          <p className={styles.membersLine}>{MEMBERS_NAME} is je account bij 7ENO. Daarmee volg je je bestellingen.</p>
+          <AccountCta>Account aanmaken</AccountCta>
+        </div>
       </section>
 
       {/* The brand itself: a campaign picture on one half, the two facts worth knowing on the other. */}

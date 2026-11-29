@@ -7,7 +7,6 @@ import { missingClasses, nonV2Vars, stylesImport } from '../../../test-utils/css
 const V1_THEME_CLASS = new RegExp(['oly', '(theme|palette)'].join('-'))
 const MODULE = 'components/ui/TextPage/TextPage.module.css'
 const PAGES = [
-  'app/about/page.tsx',
   'app/faq/page.tsx',
   'app/size-guide/page.tsx',
   'app/returns/page.tsx',

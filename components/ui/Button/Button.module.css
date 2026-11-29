@@ -1,7 +1,8 @@
 /* Buttons: Archivo label in capitals, a 1px border and a solid fill that swaps
-   on hover. Primary and accent are Varsity crimson with cream on it (9.9:1) and
-   turn obsidian on hover; on dark grounds the fill is cream. Ghost is an
-   outline. The hover is a change of colour and nothing else. */
+   on hover. Primary and accent are Varsity crimson with cream on it (9.9:1);
+   on dark grounds the fill is cream. Ghost is an outline. On hover the button
+   lifts off the page on a hard shadow to the lower right, the way the 7ENO
+   logo sits on its own shadow. */
 .button {
   position: relative;
   display: inline-flex;
@@ -22,16 +23,13 @@
     background-color var(--m-base) var(--m-ease),
     color var(--m-base) var(--m-ease),
     border-color var(--m-base) var(--m-ease),
+    box-shadow var(--m-fast) var(--m-ease),
     transform var(--m-fast) var(--m-ease);
 }
 
 .button:focus-visible {
   outline: 2px solid var(--c-focus);
   outline-offset: 3px;
-}
-
-.button:active:not(:disabled) {
-  transform: translateY(1px);
 }
 
 /* A flat stone field: clearly not for pressing, without looking broken or empty. */
@@ -59,11 +57,14 @@
   color: var(--c-on-live);
 }
 
-.primary:hover:not(:disabled),
-.accent:hover:not(:disabled) {
-  background: var(--c-live-hover);
-  border-color: var(--c-live-hover);
-  color: var(--c-on-live-hover);
+.button:hover:not(:disabled) {
+  box-shadow: 4px 4px 0 var(--c-shadow);
+  transform: translate(-2px, -2px);
+}
+
+.button:active:not(:disabled) {
+  box-shadow: 0 0 0 var(--c-shadow);
+  transform: none;
 }
 
 .ghost {

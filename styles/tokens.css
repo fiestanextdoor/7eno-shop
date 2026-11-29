@@ -23,6 +23,8 @@
   --c-on-live: var(--c-cream);
   --c-live-hover: var(--c-obsidian);
   --c-on-live-hover: var(--c-cream);
+  /* The hard shadow under a pressed-up button, the way the logo carries one. */
+  --c-shadow: var(--c-obsidian);
   --c-obsidian: #141414;
   --c-inverse-bg: #1F3550;
   --c-inverse-text: #F2F0EA;
@@ -62,8 +64,9 @@
   --s-9: 96px;
   --s-10: 128px;
 
-  /* Radius: one knob. Hard edges everywhere: buttons, fields, tiles and panels. */
-  --r-ui: 0;
+  /* Radius: one knob. A slight rounding on buttons, fields and swatches, to sit
+     with the rounded slabs of Ultra and the logo. Pictures stay square. */
+  --r-ui: 6px;
   --r-0: var(--r-ui);
   --r-1: var(--r-ui);
 
@@ -91,6 +94,7 @@
   --c-on-live: var(--c-brand);
   --c-accent-ink: var(--c-accent);
   --c-focus: var(--c-cream);
+  --c-shadow: var(--c-accent);
 }
 
 @media (min-width: 768px) {

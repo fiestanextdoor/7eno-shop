@@ -25,6 +25,11 @@
   overflow: hidden;
   /* A flat ground instead of a white card: the piece sits on the page. */
   background: var(--c-ground);
+  transition: background-color var(--m-base) var(--m-ease);
+}
+
+.link:hover .media {
+  background: var(--c-stone);
 }
 
 .image {

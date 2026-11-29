@@ -13,6 +13,8 @@ import styles from './AccountDrawer.module.css'
 export interface AccountDrawerProps {
   open: boolean
   onClose(): void
+  /** Which form to open on; a page can ask for registering straight away. */
+  startOn?: 'login' | 'register'
 }
 
 /** What the panel shows while nobody is signed in. */
@@ -25,11 +27,17 @@ const MIN_PASSWORD = 8
  * signed in, the account itself when somebody is. The login and register
  * pages stay for redirects from protected routes and mail links.
  */
-export default function AccountDrawer({ open, onClose }: AccountDrawerProps) {
+export default function AccountDrawer({ open, onClose, startOn = 'login' }: AccountDrawerProps) {
   const router = useRouter()
   const pathname = usePathname()
   const user = useAccountUser()
-  const [mode, setMode] = useState<Mode>('login')
+  const [mode, setMode] = useState<Mode>(startOn)
+  // Opened again on the other form: follow it. Set during render, so there is no flash of the old one.
+  const [startedOn, setStartedOn] = useState(startOn)
+  if (startedOn !== startOn) {
+    setStartedOn(startOn)
+    setMode(startOn)
+  }
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

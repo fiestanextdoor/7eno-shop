@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import AccountDrawer from '@/components/AccountDrawer/AccountDrawer'
 import CartDrawer from '@/components/CartDrawer/CartDrawer'
@@ -10,6 +10,7 @@ import CookieBanner from '@/components/CookieBanner/CookieBanner'
 import SiteHeader from '@/components/ui/SiteHeader/SiteHeader'
 import MobileNav from '@/components/ui/MobileNav/MobileNav'
 import SiteFooter from '@/components/ui/SiteFooter/SiteFooter'
+import { ACCOUNT_OPEN_EVENT, type AccountMode } from '@/lib/members'
 import { MAIN_NAV } from '@/lib/nav'
 import { useCartStore } from '@/store/cart'
 import styles from './AppShell.module.css'
@@ -46,6 +47,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   if (accountOpenAt !== null && accountOpenAt !== pathname) {
     setAccountOpenAt(null)
   }
+  // A page can open the panel too (AccountCta), on signing in or on registering.
+  const [accountMode, setAccountMode] = useState<AccountMode>('login')
+  useEffect(() => {
+    const open = (event: Event) => {
+      setAccountMode((event as CustomEvent<AccountMode>).detail === 'register' ? 'register' : 'login')
+      setAccountOpenAt(window.location.pathname)
+    }
+    window.addEventListener(ACCOUNT_OPEN_EVENT, open)
+    return () => window.removeEventListener(ACCOUNT_OPEN_EVENT, open)
+  }, [])
   const mounted = useMounted()
   const storeCount = useCartStore((s) => s.itemCount())
   const cartCount = mounted ? storeCount : 0
@@ -78,13 +89,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           menuOpen={menuOpen}
           onMenuOpen={() => setMenuOpenAt(pathname)}
           onCartOpen={openCart}
-          onAccountOpen={() => setAccountOpenAt(pathname)}
+          onAccountOpen={() => { setAccountMode('login'); setAccountOpenAt(pathname) }}
           accountOpen={accountOpenAt !== null}
         />
       </div>
-      <MobileNav nav={MAIN_NAV} open={menuOpen} onClose={() => setMenuOpenAt(null)} onAccountOpen={() => setAccountOpenAt(pathname)} currentPath={pathname} />
+      <MobileNav nav={MAIN_NAV} open={menuOpen} onClose={() => setMenuOpenAt(null)} onAccountOpen={() => { setAccountMode('login'); setAccountOpenAt(pathname) }} currentPath={pathname} />
       <CartDrawer />
-      <AccountDrawer open={accountOpenAt !== null} onClose={() => setAccountOpenAt(null)} />
+      <AccountDrawer open={accountOpenAt !== null} onClose={() => setAccountOpenAt(null)} startOn={accountMode} />
       <div className={styles.page}>
         <div id="main" className={styles.content}>
           {children}

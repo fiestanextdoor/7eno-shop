@@ -3,7 +3,8 @@ import { HELP_NAV, LEGAL_NAV, MAIN_NAV, isActivePath } from './nav'
 describe('MAIN_NAV', () => {
   it('lists the three destinations in order', () => {
     expect(MAIN_NAV).toEqual([
-      { label: 'Shop', href: '/shop' },
+      // Shop jumps to the two pieces on the home page; a product page still marks it as current.
+      { label: 'Shop', href: '/#shop', activeOn: '/shop' },
       { label: 'Over ons', href: '/about' },
       { label: 'Contact', href: '/contact' },
     ])

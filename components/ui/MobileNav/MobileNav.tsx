@@ -50,7 +50,7 @@ export default function MobileNav({ nav, open, onClose, onAccountOpen, currentPa
                 href={item.href}
                 className={styles.link}
                 onClick={onClose}
-                aria-current={isActivePath(item.href, currentPath) ? 'page' : undefined}
+                aria-current={isActivePath(item.activeOn ?? item.href, currentPath) ? 'page' : undefined}
               >
                 {item.label}
               </Link>

@@ -1,5 +1,5 @@
-/* Home: everything runs edge to edge, the pictures carry the page. No rounded
-   corners, 2px seams between pictures, one loud moment (the hero). */
+/* Home: the page turns on the two pieces. Everything runs edge to edge, the
+   pictures carry it, and the hero is the one loud moment. */
 .page {
   min-height: 100vh;
   /* No top padding: the header lies over the hero. */
@@ -107,11 +107,77 @@
   text-transform: uppercase;
 }
 
-/* The two pieces, each half the page. */
-.pieces {
+/* The shop: the two pieces, one band each, with a seam between them. The
+   header is fixed, so a jump to #shop stops below it. */
+.shop {
   display: grid;
   gap: var(--l-grid-gap);
-  padding-top: var(--l-grid-gap);
+  background: var(--c-stone);
+  scroll-margin-top: var(--l-nav);
+}
+
+.shopTitle {
+  margin: 0;
+  padding: var(--s-8) var(--l-gutter) var(--s-5);
+  background: var(--c-bg);
+  font-family: var(--f-display);
+  font-size: clamp(3rem, 12vw, 10rem);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Nothing for sale yet: say so once, with the way to hear when it is. */
+.soon {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-8) var(--l-gutter);
+  background: var(--c-bg);
+}
+
+.soonTitle {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-h2);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.soon form {
+  max-width: 520px;
+}
+
+/* Members: the account under its own name, on obsidian. */
+.members {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-9) var(--l-gutter);
+  background: var(--c-obsidian);
+  color: var(--c-cream);
+}
+
+.membersTitle {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(4rem, 17vw, 15rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.membersText {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+}
+
+.membersLine {
+  max-width: 30ch;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
 /* About: a campaign picture on one half, the two facts and the way in on the
@@ -182,8 +248,9 @@
     display: block;
   }
 
-  .pieces {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .members {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: end;
   }
 }
 

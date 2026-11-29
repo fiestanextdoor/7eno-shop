@@ -70,7 +70,7 @@ const TOKENS: [string, string][] = [
   ['--s-8', '64px'],
   ['--s-9', '96px'],
   ['--s-10', '128px'],
-  ['--r-ui', '0'],
+  ['--r-ui', '6px'],
   ['--r-0', 'var(--r-ui)'],
   ['--r-1', 'var(--r-ui)'],
   ['--l-gutter', '16px'],

@@ -3,11 +3,16 @@ export interface NavItem {
   href: string
   /** mailto or another site: rendered as a plain anchor, not a route link. */
   external?: boolean
+  /** The path that marks this item as current, when its href is an anchor on another page. */
+  activeOn?: string
 }
 
-/** Header and mobile menu. Short on purpose: the shop holds two pieces, so no mega menu. */
+/**
+ * Header and mobile menu. Short on purpose: the shop holds two pieces, so no
+ * mega menu, and "Shop" jumps to those pieces on the home page.
+ */
 export const MAIN_NAV: NavItem[] = [
-  { label: 'Shop', href: '/shop' },
+  { label: 'Shop', href: '/#shop', activeOn: '/shop' },
   { label: 'Over ons', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
