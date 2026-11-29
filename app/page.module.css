@@ -1,173 +1,204 @@
+/* Home: everything runs edge to edge, the pictures carry the page. No rounded
+   corners, 2px seams between pictures, one loud moment (the hero). */
 .page {
   min-height: 100vh;
-  padding-top: var(--l-chrome);
+  /* No top padding: the header lies over the hero. */
   background: var(--c-bg);
   color: var(--c-text);
-}
-
-/* Hero: the next drop's block beside its photo, on the drop's own tone. */
-.hero {
-  display: grid;
-  background: var(--c-bg);
-}
-
-.hero[data-tone='dark'] {
-  background: var(--c-inverse-bg);
-}
-
-.heroCopy {
-  display: grid;
-  align-content: center;
-}
-
-.heroMedia {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  /* Hard edges on purpose: the hero photo bleeds to the page edge (Joep, 18-10). */
-  border-radius: 0;
-  background: var(--c-surface);
-}
-
-.heroImage {
-  object-fit: cover;
-  object-position: center 30%;
-}
-
-/* Drop rows */
-.rowLabel {
-  margin: 0;
-  font-family: var(--f-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--c-text-muted);
-}
-
-.bandTitle {
-  margin: 0;
-  font-family: var(--f-display);
-  font-size: var(--fs-h2);
-  font-weight: 400;
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-
-.rowLink {
-  margin-left: auto;
-  font-family: var(--f-body);
-  font-size: var(--fs-small);
-  color: var(--c-accent-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.olyText .rowLink {
-  margin-left: 0;
-}
-
-.rowLink:focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 2px;
-}
-
-.olyModels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--l-grid-gap);
-  /* Breathing room before the sage band below. */
-  margin: 0 0 var(--s-9);
-  padding: 0;
-  list-style: none;
 }
 
 .cover {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-/* Olympian photo band */
-.olyBand {
-  max-width: var(--l-max);
-  margin: 0 auto;
-  padding-top: var(--s-9);
-}
-
-.olyLead {
-  display: grid;
-  gap: var(--s-6);
-  padding: 0 var(--l-gutter) var(--s-6);
-}
-
-.olyPoster {
+/* Hero: three upright panels side by side, the title across all of them. */
+.hero {
   position: relative;
-  aspect-ratio: 16 / 9;
+  height: 100svh;
+  min-height: 560px;
+  background: var(--c-obsidian);
+  color: var(--c-cream);
   overflow: hidden;
-  border-radius: var(--r-ui);
-  background: var(--c-stone);
 }
 
-.olyText {
+/* Phones swipe through the panels one at a time; the next one peeks in. */
+.panels {
   display: grid;
-  align-content: center;
+  grid-auto-flow: column;
+  grid-auto-columns: 86vw;
+  gap: var(--l-grid-gap);
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.panels::-webkit-scrollbar {
+  display: none;
+}
+
+.panel {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--c-obsidian);
+}
+
+.panel:last-child {
+  scroll-snap-align: end;
+}
+
+/* The piece itself on Varsity crimson with the wreath pattern, tone on tone. */
+.panelBrand {
+  background: var(--c-brand) url('/brand/patroon-varsity.svg') center / 440px auto repeat;
+}
+
+/* The videos carry a date and a web address along the bottom edge, baked into
+   the footage. Scaling them up from a point near the top crops that away until
+   there are clean exports. */
+.panel video {
+  transform: scale(1.24);
+  transform-origin: 50% 26%;
+}
+
+/* The hoodie floats in the upper part, clear of the title. */
+.cutout {
+  padding: 10% 6% 30%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Shade top and bottom so the header and the title read on any frame. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(20 20 20 / 0.55), transparent 22%),
+    linear-gradient(to top, rgb(20 20 20 / 0.85), transparent 52%);
+  pointer-events: none;
+}
+
+.heroCopy {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: grid;
   justify-items: start;
-  gap: var(--s-3);
+  gap: var(--s-4);
+  padding: 0 var(--l-gutter) var(--s-7);
+  pointer-events: none;
 }
 
-.bandText {
+.heroCopy > * {
+  pointer-events: auto;
+}
+
+/* While the cookie square is up on a phone, the button sits clear above it. */
+@media (max-width: 480px) {
+  :global(html:has([data-cookie-banner])) .heroCopy {
+    padding-bottom: 168px;
+  }
+}
+
+.heroTitle {
   margin: 0;
-  max-width: var(--l-text-max);
-}
-
-.olyModel {
-  position: relative;
-  aspect-ratio: 939 / 1400;
-  overflow: hidden;
-  border-radius: var(--r-ui);
-  background: var(--c-surface);
-}
-
-/* Waitlist strip */
-.waitlist {
-  padding: var(--s-9) var(--l-gutter);
-  background: var(--c-accent);
-  color: var(--c-text);
-}
-
-.waitlistInner {
-  display: grid;
-  gap: var(--s-3);
-  max-width: var(--l-text-max);
-  margin: 0 auto;
-}
-
-.waitlistLabel {
-  margin: 0;
-  font-family: var(--f-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
+  font-family: var(--f-display);
+  font-size: clamp(3.25rem, 13.5vw, 6rem);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: var(--c-text);
+}
+
+/* The two pieces, each half the page. */
+.pieces {
+  display: grid;
+  gap: var(--l-grid-gap);
+  padding-top: var(--l-grid-gap);
+}
+
+/* About: the mark on one half, the two facts and the way in on the other.
+   Navy with the wreath pattern, so it stands apart from the crimson footer. */
+.about {
+  display: grid;
+  align-items: center;
+  gap: var(--s-7);
+  padding: var(--s-9) var(--l-gutter);
+  background: var(--c-inverse-bg) url('/brand/patroon-maritime.svg') center top / 660px auto repeat;
+  color: var(--c-inverse-text);
+}
+
+.aboutMark {
+  display: flex;
+  justify-content: center;
+}
+
+.aboutImage {
+  width: min(52vw, 300px);
+  height: auto;
+}
+
+.aboutText {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+}
+
+.aboutTitle {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.aboutLine {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
 @media (min-width: 768px) {
-  .olyModels {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .about {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding-block: var(--s-10);
   }
 
+  .aboutImage {
+    width: min(28vw, 380px);
+  }
+
+  /* Two panels in view; the third follows on a swipe. */
+  .panels {
+    grid-auto-columns: calc(50vw - 1px);
+  }
+
+  .pieces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1024px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: calc(100vh - var(--l-chrome));
+  .panels {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
   }
 
-  .heroMedia {
-    aspect-ratio: auto;
-    min-height: 100%;
+  .heroCopy {
+    padding-bottom: var(--s-8);
   }
 
-  .olyLead {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  /* One line across the panels. */
+  .heroTitle {
+    font-size: 7.4vw;
+    white-space: nowrap;
   }
 }

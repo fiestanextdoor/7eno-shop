@@ -10,6 +10,8 @@
   --c-bg: #F2F0EA;
   --c-surface: #FFFFFF;
   --c-stone: #D5D1C6;
+  /* The flat ground a product picture sits on, in place of a white card. */
+  --c-ground: #E5E2DA;
   --c-text: #1F3550;
   --c-text-muted: #55606E;
   --c-border-strong: #7C8590;
@@ -67,7 +69,7 @@
 
   /* Layout */
   --l-gutter: 16px;
-  --l-grid-gap: 8px;
+  --l-grid-gap: 2px;
   --l-max: 1600px;
   --l-text-max: 68ch;
   --l-nav: 56px;

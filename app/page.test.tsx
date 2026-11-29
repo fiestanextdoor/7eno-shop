@@ -1,5 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
-import { useRouter } from 'next/navigation'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import type { ShopProduct } from '@/lib/catalog'
 import { DROPS } from '@/lib/drops'
 import type { TileProduct } from '@/lib/tiles'
@@ -8,109 +7,90 @@ import HomePage from './page'
 const mockGetShopProducts = jest.fn()
 const mockIsPreviewSession = jest.fn()
 
-jest.mock('next/navigation', () => ({ useRouter: jest.fn() }))
 jest.mock('../lib/catalog', () => ({ getShopProducts: (...args: unknown[]) => mockGetShopProducts(...args) }))
 jest.mock('../lib/preview-session', () => ({ isPreviewSession: () => mockIsPreviewSession() }))
 jest.mock('../lib/tiles', () => ({
   toTiles: async (products: { slug: string; name: string }[]): Promise<TileProduct[]> =>
     products.map((p) => ({
       slug: p.slug, href: `/shop/${p.slug}`, name: p.name, image: null, imageAlt: p.name,
-      price: '€34.95', badges: [], note: null, dropId: 'olympian', category: 'tees', priceCents: 3495,
+      price: '€89.95', badges: [], note: null, dropId: 'olympn-sport', category: 'hoodies', priceCents: 8995,
     })),
 }))
 
-const [olympian, sport] = DROPS
-const BEFORE = Date.parse('2026-10-14T10:00:00Z')
-const AFTER = Date.parse('2026-11-02T10:00:00Z')
+const sport = DROPS.find((drop) => drop.id === 'olympn-sport')!
+const LIVE = Date.parse('2026-11-02T10:00:00Z')
 
 function product(slug: string, name: string): ShopProduct {
   return {
     provider: 'printful', id: slug, name, slug, thumbnailUrl: null, variants: [], colors: [], currency: 'EUR',
-    drop: olympian, status: 'live', purchasable: true, soldOut: false,
+    drop: sport, status: 'live', purchasable: true, soldOut: false,
   }
 }
 
 beforeEach(() => {
-  jest.spyOn(Date, 'now').mockReturnValue(BEFORE)
-  jest.mocked(useRouter).mockReturnValue({ refresh: jest.fn() } as unknown as ReturnType<typeof useRouter>)
+  jest.spyOn(Date, 'now').mockReturnValue(LIVE)
   mockIsPreviewSession.mockReset().mockResolvedValue(false)
-  mockGetShopProducts.mockReset().mockResolvedValue([
-    product('olympian-tee-ocean-unisex', 'Olympian Tee Ocean Unisex'),
-    product('olympian-tee-sand-unisex', 'Olympian Tee Sand Unisex'),
-  ])
+  mockGetShopProducts.mockReset().mockResolvedValue([])
 })
 
 afterEach(() => jest.restoreAllMocks())
 
 describe('home', () => {
-  it('leads with the next drop: countdown and waitlist before the release', async () => {
-    render(await HomePage())
+  it('opens with the drop across a full-bleed hero and one way in', async () => {
+    const { container } = render(await HomePage())
     expect(screen.getByRole('heading', { level: 1, name: 'OLYMPN Sport' })).toBeInTheDocument()
-    expect(screen.getByText('1 November 2026 at 12:00 CET')).toBeInTheDocument()
-    expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Bekijk de hoodies' })).toHaveAttribute('href', '/collections/olympn-sport')
+    // The header lies over this hero and turns crimson once it is past (HeroWatch).
+    expect(container.querySelector('[data-overlay-hero]')).not.toBeNull()
+    expect(container.querySelectorAll('[data-overlay-hero] video')).toHaveLength(2)
   })
 
-  it('shows Shop the drop once it is live', async () => {
-    jest.spyOn(Date, 'now').mockReturnValue(AFTER)
-    render(await HomePage())
-    expect(screen.getByRole('link', { name: 'Shop the drop' })).toHaveAttribute('href', '/collections/olympn-sport')
+  it('has no pause button and no slogan in the hero', async () => {
+    const { container } = render(await HomePage())
+    const hero = container.querySelector<HTMLElement>('[data-overlay-hero]')!
+    expect(within(hero).queryAllByRole('button')).toHaveLength(0)
+    expect(hero.querySelectorAll('p')).toHaveLength(0)
   })
 
-  it('has one row per edition, newest first, with tiles or the line-up', async () => {
+  it('shows the two pieces, each with its four colours', async () => {
     render(await HomePage())
-    expect([...document.querySelectorAll('[id^="row-"]')].map((h) => h.textContent)).toEqual(['OLYMPN Sport', 'Olympian'])
-    // The whole line-up, in a scrolling row with arrows (four in view at a time).
-    expect(screen.getAllByRole('img', { name: /OLYMPN Sport line-up/ })).toHaveLength(8)
-    // Only the eight-piece line-up needs arrows; the Olympian row has one product here.
-    expect(screen.getAllByRole('button', { name: 'Next products' })).toHaveLength(1)
-    expect(screen.getByRole('link', { name: /Olympian Tee Sand Unisex/ })).toHaveAttribute('href', '/shop/olympian-tee-sand-unisex')
-    expect(screen.getAllByRole('link', { name: 'View the collection' }).map((a) => a.getAttribute('href'))).toEqual([
-      '/collections/olympn-sport',
-      '/collections/olympian',
-    ])
+    for (const name of ['Oversized hoodie', 'Relaxed hoodie']) {
+      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
+      expect(within(screen.getByRole('list', { name: `Kleuren van de ${name.toLowerCase()}` })).getAllByRole('button')).toHaveLength(4)
+    }
   })
 
-  it('no longer shows deals or the old lookbook', async () => {
+  it('shows a colour large when it is chosen', async () => {
     render(await HomePage())
-    expect(screen.queryByText(/Deals/)).toBeNull()
-    expect(document.querySelector('a[href^="/deals"]')).toBeNull()
+    expect(screen.getByRole('img', { name: 'Oversized hoodie in Rose Red' })).toBeInTheDocument()
+    const colours = screen.getByRole('list', { name: 'Kleuren van de oversized hoodie' })
+    fireEvent.click(within(colours).getByRole('button', { name: 'Mocha' }))
+    expect(screen.getByRole('img', { name: 'Oversized hoodie in Mocha' })).toBeInTheDocument()
+    expect(within(colours).getByRole('button', { name: 'Mocha' })).toHaveAttribute('aria-pressed', 'true')
+    expect(within(colours).getByRole('button', { name: 'Rose Red' })).toHaveAttribute('aria-pressed', 'false')
   })
 
-  it('treats the next drop as live in preview', async () => {
-    mockIsPreviewSession.mockResolvedValue(true)
+  it('links a piece to the drop until it is in the shop, then to the piece with its price', async () => {
+    const { unmount } = render(await HomePage())
+    expect(screen.getByRole('link', { name: 'Oversized hoodie' })).toHaveAttribute('href', '/collections/olympn-sport')
+    unmount()
+    mockGetShopProducts.mockResolvedValue([product('olympn-sport-oversized-hoodie-rose-red', 'OLYMPN Sport Oversized Hoodie Rose Red')])
     render(await HomePage())
-    expect(mockGetShopProducts).toHaveBeenCalledWith(BEFORE, { preview: true })
-    expect(screen.getByRole('link', { name: 'Shop the drop' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Oversized hoodie' })).toHaveAttribute('href', '/shop/olympn-sport-oversized-hoodie-rose-red')
+    expect(screen.getByText('€89.95')).toBeInTheDocument()
   })
 
-  it('puts the photo of the next drop in the hero and loads it first', async () => {
+  it('introduces the brand with two facts and the way to the about page', async () => {
     render(await HomePage())
-    const photo = screen.getByRole('img', { name: sport.hero.alt })
-    expect(photo).toHaveAttribute('loading', 'eager')
-    expect(photo).toHaveAttribute('fetchpriority', 'high')
+    const about = screen.getByRole('region', { name: 'Over 7ENO' })
+    expect(about).toHaveTextContent('7ENO spreek je uit als Zeno. Het is het kledinglabel van Abra Entertainment uit Eindhoven.')
+    expect(within(about).getByRole('link', { name: 'Over ons' })).toHaveAttribute('href', '/about')
   })
 
-  it('has an Olympian photo band with the campaign still and four model photos', async () => {
+  it('keeps rendering when the shop cannot be reached', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => undefined)
+    mockGetShopProducts.mockRejectedValue(new Error('offline'))
     render(await HomePage())
-    const band = screen.getByRole('region', { name: 'Olympian in four colours' })
-    expect(within(band).getByRole('img', { name: 'Olympian campaign still' })).toBeInTheDocument()
-    expect(within(band).getAllByRole('img', { name: /^Olympian model photo/ })).toHaveLength(4)
-    expect(within(band).getByRole('link', { name: 'Shop Olympian' })).toHaveAttribute('href', '/collections/olympian')
-  })
-
-  it('has a social band with the Instagram and TikTok profiles and four posts', async () => {
-    render(await HomePage())
-    const band = document.querySelector('[data-band="social"]') as HTMLElement
-    expect(band).not.toBeNull()
-    expect(within(band).getByRole('link', { name: '@7enobyabraent' })).toHaveAttribute('href', 'https://www.instagram.com/7enobyabraent/')
-    expect(within(band).getByRole('link', { name: '@7enobyabraentertainment' })).toHaveAttribute('href', 'https://www.tiktok.com/@7enobyabraentertainment')
-    expect(within(within(band).getByRole('list', { name: 'Laatste posts op Instagram' })).getAllByRole('link')).toHaveLength(4)
-    expect(band.querySelector('video')).toBeNull()
-  })
-
-  it('ends with a waitlist strip for every future edition', async () => {
-    render(await HomePage())
-    const strip = screen.getByRole('region', { name: 'Never miss an edition' })
-    expect(within(strip).getByLabelText('E-mailadres')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Relaxed hoodie' })).toBeInTheDocument()
   })
 })

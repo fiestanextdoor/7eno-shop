@@ -4,7 +4,7 @@
 
 .placeholder {
   aspect-ratio: 4 / 5;
-  background: var(--c-surface);
+  background: var(--c-ground);
 }
 
 .track {
@@ -15,7 +15,7 @@
   overflow-x: auto;
   overflow-y: hidden;
   border-radius: var(--r-ui);
-  background: var(--c-surface);
+  background: var(--c-ground);
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -34,7 +34,7 @@
   position: relative;
   flex: 0 0 100%;
   aspect-ratio: 4 / 5;
-  background: var(--c-surface);
+  background: var(--c-ground);
   scroll-snap-align: start;
   scroll-margin-top: calc(var(--l-chrome) + var(--s-4));
 }
@@ -56,7 +56,7 @@
   overflow: hidden;
   border: 1px solid var(--c-stone);
   border-radius: calc(var(--r-ui) / 2);
-  background: var(--c-surface);
+  background: var(--c-ground);
   cursor: pointer;
 }
 
@@ -79,7 +79,7 @@
   bottom: var(--s-3);
   margin: 0;
   padding: var(--s-1) var(--s-2);
-  background: var(--c-surface);
+  background: var(--c-ground);
   font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;

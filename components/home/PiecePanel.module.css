@@ -1,0 +1,99 @@
+.piece {
+  display: grid;
+  gap: var(--l-grid-gap);
+  align-content: start;
+}
+
+/* A flat ground instead of a white card: the piece sits on the page. */
+.lead,
+.colour {
+  position: relative;
+  display: block;
+  background: var(--c-ground);
+  overflow: hidden;
+}
+
+.lead {
+  aspect-ratio: 4 / 5;
+}
+
+.image {
+  object-fit: contain;
+}
+
+/* Name and price on one line, straight under the large picture. */
+.info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--l-gutter);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.nameLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nameLink:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.meta {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.colours {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--l-grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The colour on show carries a line under its picture. */
+.colour {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.colour::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--c-text);
+  opacity: 0;
+}
+
+.colour[aria-pressed='true']::after {
+  opacity: 1;
+}
+
+.lead:focus-visible,
+.colour:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+
+.nameLink:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}

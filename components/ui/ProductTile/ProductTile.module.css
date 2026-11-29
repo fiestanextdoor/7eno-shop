@@ -4,8 +4,6 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--r-ui);
-  background: var(--c-surface);
 }
 
 .link {
@@ -25,16 +23,18 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--c-surface);
+  /* A flat ground instead of a white card: the piece sits on the page. */
+  background: var(--c-ground);
 }
 
 .image {
   object-fit: contain;
-  transition: transform var(--m-slow) var(--m-ease-out);
 }
 
-.link:hover .image {
-  transform: scale(1.02);
+/* Pointing at a tile underlines its name: no moving pictures. */
+.link:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .placeholder {
@@ -72,7 +72,6 @@
   width: 40px;
   height: 40px;
   border: 1px solid var(--c-border-strong);
-  border-radius: calc(var(--r-ui) / 2);
   background: transparent;
   color: var(--c-text);
   cursor: pointer;
