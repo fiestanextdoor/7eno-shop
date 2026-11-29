@@ -97,8 +97,8 @@ describe('links', () => {
 
   it('builds filter chips that keep the other choices', () => {
     const [collection, category] = buildFilterGroups({ ...ALL, category: 'hoodies', sort: 'price-asc' })
-    expect(collection.label).toBe('Collection')
-    expect(collection.items.map((i) => i.label)).toEqual(['All', 'OLYMPN Sport', 'Olympian'])
+    expect(collection.label).toBe('Collectie')
+    expect(collection.items.map((i) => i.label)).toEqual(['Alle', 'OLYMPN Sport', 'Olympian'])
     expect(collection.items[1].href).toBe('/shop?collection=olympn-sport&category=hoodies&sort=price-asc')
     expect(collection.items[0].active).toBe(true)
     expect(category.items.find((i) => i.active)?.label).toBe('Hoodies')
@@ -108,7 +108,7 @@ describe('links', () => {
   it('keeps the links on a collection page, without collection chips', () => {
     const href = { base: '/collections/olympian', withCollection: false }
     const groups = buildFilterGroups({ ...ALL, collection: 'olympian', sort: 'price-asc' }, DROPS, href)
-    expect(groups.map((g) => g.label)).toEqual(['Category'])
+    expect(groups.map((g) => g.label)).toEqual(['Categorie'])
     expect(groups[0].items[1].href).toBe('/collections/olympian?category=tees&sort=price-asc')
     expect(buildSortOptions({ ...ALL, collection: 'olympian' }, href).map((o) => o.href)).toEqual([
       '/collections/olympian', '/collections/olympian?sort=price-asc', '/collections/olympian?sort=price-desc',
@@ -116,7 +116,7 @@ describe('links', () => {
   })
 
   it('offers only the drops it is given as collection chips', () => {
-    expect(buildFilterGroups(ALL, [olympian])[0].items.map((i) => i.label)).toEqual(['All', 'Olympian'])
+    expect(buildFilterGroups(ALL, [olympian])[0].items.map((i) => i.label)).toEqual(['Alle', 'Olympian'])
   })
 
   it('links every sort option, keeping the filters', () => {
@@ -130,8 +130,8 @@ describe('links', () => {
 
 describe('describeShopQuery', () => {
   it('titles the listing after the filters', () => {
-    expect(describeShopQuery(ALL).title).toBe('Shop all')
+    expect(describeShopQuery(ALL).title).toBe('Alle producten')
     expect(describeShopQuery({ ...ALL, collection: 'olympn-sport', category: 'hoodies' }).title).toBe('OLYMPN Sport Hoodies')
-    expect(describeShopQuery({ ...ALL, category: 'knits' }).title).toBe('Knits')
+    expect(describeShopQuery({ ...ALL, category: 'knits' }).title).toBe('Gebreid')
   })
 })

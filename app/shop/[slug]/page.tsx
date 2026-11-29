@@ -33,9 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     () => [] as ShopProduct[]
   )
   const match = findBySlug(products, slug)
-  if (!match) return { title: 'Product not found' }
+  if (!match) return { title: 'Product niet gevonden' }
   const collection = match.drop.title
-  const description = `Buy the ${match.name} from the 7ENO (Zeno) ${collection} collection. Official streetwear by Abra Entertainment, with free shipping over €75 and 14-day returns.`
+  const description = `${match.name} uit de collectie ${collection} van 7ENO (Zeno), het kledinglabel van Abra Entertainment. Gratis verzending vanaf €75 en 14 dagen retourneren.`
   return {
     title: match.name,
     // A teaser is not for sale yet: keep it out of the index until the release (spec section 4).
@@ -104,7 +104,7 @@ export default async function ProductPage({ params }: Props) {
     '@type': 'Product',
     '@id': `${absoluteUrl(`/shop/${slug}`)}#product`,
     name: match.name,
-    description: `${match.name} from the 7ENO (Zeno) ${match.drop.title} collection, by Abra Entertainment.`,
+    description: `${match.name} uit de collectie ${match.drop.title} van 7ENO (Zeno), Abra Entertainment.`,
     ...(media.schemaImages.length > 0 ? { image: media.schemaImages } : {}),
     url: absoluteUrl(`/shop/${slug}`),
     sku: `${match.provider}-${match.id}`,
@@ -139,7 +139,7 @@ export default async function ProductPage({ params }: Props) {
   ])
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang="nl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <ProductView

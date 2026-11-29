@@ -39,9 +39,9 @@ export async function ogCardProps(slug?: string): Promise<OgCardProps> {
   const drop = slug ? getDropBySlug(slug) : null
   if (!drop) {
     return {
-      label: 'Pronounced Zeno',
-      title: 'Olympian and OLYMPN Sport',
-      tagline: 'Numbered streetwear editions by Abra Entertainment',
+      label: 'Spreek uit: Zeno',
+      title: 'OLYMPN Sport',
+      tagline: 'Het kledinglabel van Abra Entertainment',
       tone: 'light',
       logo: await inline(WORDMARK.varsity),
     }

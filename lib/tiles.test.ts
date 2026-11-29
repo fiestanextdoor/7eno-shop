@@ -39,8 +39,8 @@ describe('tileBadges', () => {
 
 describe('formatPrice', () => {
   it('formats cents with the currency symbol', () => {
-    expect(formatPrice(6495, 'EUR')).toBe('€64.95')
-    expect(formatPrice(6495, 'SEK')).toBe('SEK 64.95')
+    expect(formatPrice(6495, 'EUR')).toBe('€64,95')
+    expect(formatPrice(6495, 'SEK')).toBe('SEK 64,95')
   })
   it('shows no price instead of a wrong one', () => {
     expect(formatPrice(undefined, 'EUR')).toBeNull()
@@ -62,9 +62,9 @@ describe('toTiles', () => {
       name: 'OLYMPN Sport Oversized Hoodie Mocha',
       image: 'https://example.supabase.co/storage/mocha.png',
       imageAlt: 'OLYMPN Sport Oversized Hoodie Mocha',
-      price: '€64.95',
+      price: '€64,95',
       badges: ['coming'],
-      note: 'Drops 1 November 2026 at 12:00 CET',
+      note: 'Vanaf 1 november 2026 om 12:00 CET',
       dropId: 'olympn-sport',
       category: 'hoodies',
       priceCents: 6495,

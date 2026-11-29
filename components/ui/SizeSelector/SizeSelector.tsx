@@ -16,7 +16,7 @@ export interface SizeSelectorProps {
   sizes: SizeOption[]
   value: string | null
   onChange(value: string): void
-  /** Group label and accessible name. Defaults to "Size". */
+  /** Group label and accessible name. Defaults to "Maat". */
   label?: string
   /** Extra content at the end of the label row, e.g. the size guide button. */
   aside?: ReactNode
@@ -31,7 +31,7 @@ const PREV_KEYS = new Set(['ArrowLeft', 'ArrowUp'])
  * Sizes as text in a radio group (WAI-ARIA radio pattern): one tab stop,
  * arrow keys move and select with wrap-around, Home and End jump.
  */
-export default function SizeSelector({ sizes, value, onChange, label = 'Size', aside, id }: SizeSelectorProps) {
+export default function SizeSelector({ sizes, value, onChange, label = 'Maat', aside, id }: SizeSelectorProps) {
   const labelId = useId()
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   if (sizes.length === 0) return null
@@ -61,7 +61,7 @@ export default function SizeSelector({ sizes, value, onChange, label = 'Size', a
         <span id={labelId} className={styles.label}>{label}</span>
         {selected && (
           <span className={styles.value}>
-            {selected.soldOut ? `${selected.label}, sold out` : selected.label}
+            {selected.soldOut ? `${selected.label}, uitverkocht` : selected.label}
           </span>
         )}
         {aside && <span className={styles.aside}>{aside}</span>}
@@ -83,7 +83,7 @@ export default function SizeSelector({ sizes, value, onChange, label = 'Size', a
             onKeyDown={(event) => onKeyDown(event, i)}
           >
             {size.label}
-            {size.soldOut && <span className={styles.srOnly}> (sold out)</span>}
+            {size.soldOut && <span className={styles.srOnly}> (uitverkocht)</span>}
           </button>
         ))}
       </div>

@@ -1,3 +1,4 @@
+import { formatEuro } from '@/lib/money'
 import { FLAT_SHIPPING_RATE, FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
 import { CATEGORIES, matchesCategory } from '@/lib/shop-query'
 
@@ -13,11 +14,11 @@ export interface InfoSection {
  * old ProductDetail).
  */
 export const CARE_INSTRUCTIONS = [
-  'Machine wash cold, inside out, gentle cycle',
-  'Use mild detergent, do not bleach',
-  'Tumble dry low or hang to dry',
-  'Do not iron directly on the print',
-  'Do not dry clean',
+  'Koud wassen in de machine, binnenstebuiten, fijnwasprogramma',
+  'Gebruik een mild wasmiddel, niet bleken',
+  'Drogen in de droger op lage temperatuur of ophangen',
+  'Niet strijken op de print',
+  'Niet chemisch reinigen',
 ]
 
 /** "Hoodies": the shop category, used as the size guide title. */
@@ -27,8 +28,8 @@ export function categoryLabel(name: string): string {
 
 /** Only what the product name itself says about the fit; no invented claims. */
 export function fitFromName(name: string): string | null {
-  if (/\boversized\b/i.test(name)) return 'Oversized fit: roomy through the body and sleeves.'
-  if (/\brelaxed\b/i.test(name)) return 'Relaxed fit: an easy, slightly loose cut.'
+  if (/\boversized\b/i.test(name)) return 'Oversized: ruim in het lijf en de mouwen.'
+  if (/\brelaxed\b/i.test(name)) return 'Relaxed: iets losser gesneden.'
   return null
 }
 
@@ -40,7 +41,7 @@ export interface ProductInfoInput {
   editionLabel: string
 }
 
-/** Details, Fit, Shipping and returns (spec section 5). */
+/** Details, Pasvorm, Verzending en retourneren (spec section 5). */
 export function productInfoSections({
   productName,
   materials,
@@ -48,21 +49,21 @@ export function productInfoSections({
   dropTitle,
   editionLabel,
 }: ProductInfoInput): InfoSection[] {
-  const fit = [fitFromName(productName), modelNote ?? null, 'Body measurements per size are in the size guide.'].filter(
+  const fit = [fitFromName(productName), modelNote ?? null, 'Lichaamsmaten per maat staan in de maattabel.'].filter(
     (line): line is string => line !== null
   )
   return [
     {
       title: 'Details',
-      lines: [`${dropTitle}, ${editionLabel}. Made to order by 7ENO, Abra Entertainment.`, ...materials, ...CARE_INSTRUCTIONS],
+      lines: [`${dropTitle}, ${editionLabel}. Op bestelling gemaakt door 7ENO, Abra Entertainment.`, ...materials, ...CARE_INSTRUCTIONS],
     },
-    { title: 'Fit', lines: fit },
+    { title: 'Pasvorm', lines: fit },
     {
-      title: 'Shipping and returns',
+      title: 'Verzending en retourneren',
       lines: [
-        `Flat €${FLAT_SHIPPING_RATE.toFixed(2)} shipping, free on orders over €${FREE_SHIPPING_THRESHOLD.toFixed(0)}.`,
-        'Made to order: delivered in 5 to 10 business days.',
-        'Returns within 14 days, see the returns policy.',
+        `Verzending kost ${formatEuro(FLAT_SHIPPING_RATE)}, gratis vanaf €${FREE_SHIPPING_THRESHOLD.toFixed(0)}.`,
+        'Op bestelling gemaakt: levering in 5 tot 10 werkdagen.',
+        'Retourneren kan binnen 14 dagen, zie het retourbeleid.',
       ],
     },
   ]

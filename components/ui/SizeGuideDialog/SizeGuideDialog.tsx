@@ -6,7 +6,7 @@ import type { SizeGuide } from '@/lib/printful'
 import styles from './SizeGuideDialog.module.css'
 
 export interface SizeGuideDialogProps {
-  /** "Hoodies": the dialog title reads "Hoodies size guide". */
+  /** "Hoodies": the dialog title reads "Maattabel Hoodies". */
   category: string
   guide: SizeGuide
   modelNote?: string
@@ -15,7 +15,7 @@ export interface SizeGuideDialogProps {
 }
 
 /**
- * A "Size guide" button and a native <dialog> with the Printful size table.
+ * A "Maattabel" button and a native <dialog> with the Printful size table.
  * The native modal gives focus containment, Esc and focus return; browsers
  * without showModal (and jsdom) get the open attribute plus the same Esc and
  * focus-return handling here.
@@ -73,7 +73,7 @@ export default function SizeGuideDialog({ category, guide, modelNote, sizeLabels
   return (
     <>
       <button ref={triggerRef} type="button" className={styles.trigger} onClick={open} aria-haspopup="dialog">
-        Size guide
+        Maattabel
       </button>
       <dialog
         ref={dialogRef}
@@ -86,22 +86,22 @@ export default function SizeGuideDialog({ category, guide, modelNote, sizeLabels
       >
         <div className={styles.inner}>
           <div className={styles.head}>
-            <h2 id={titleId} className={styles.title}>{category} size guide</h2>
-            <button type="button" className={styles.close} onClick={close} aria-label="Close size guide">
+            <h2 id={titleId} className={styles.title}>Maattabel {category}</h2>
+            <button type="button" className={styles.close} onClick={close} aria-label="Sluiten">
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
               </svg>
             </button>
           </div>
           {isEmpty ? (
-            <p className={styles.empty}>No size guide available for this product.</p>
+            <p className={styles.empty}>Voor dit product is geen maattabel beschikbaar.</p>
           ) : (
             <div className={styles.tableWrap}>
               <table className={styles.table}>
-                <caption className={styles.caption}>Body measurements in {guide.unit}</caption>
+                <caption className={styles.caption}>Lichaamsmaten in {guide.unit}</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Size</th>
+                    <th scope="col">Maat</th>
                     {guide.sizes.map((size) => (
                       <th key={size} scope="col">{sizeLabels[size] ?? size}</th>
                     ))}

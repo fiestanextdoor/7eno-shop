@@ -121,37 +121,39 @@
   padding-top: var(--l-grid-gap);
 }
 
-/* About: the mark on one half, the two facts and the way in on the other.
-   Navy with the wreath pattern, so it stands apart from the crimson footer. */
+/* About: a campaign picture on one half, the two facts and the way in on the
+   other. A plain navy field, so it stands apart from the crimson footer. */
 .about {
   display: grid;
-  align-items: center;
-  gap: var(--s-7);
-  padding: var(--s-9) var(--l-gutter);
-  background: var(--c-inverse-bg) url('/brand/patroon-maritime.svg') center top / 660px auto repeat;
+  background: var(--c-inverse-bg);
   color: var(--c-inverse-text);
 }
 
-.aboutMark {
-  display: flex;
-  justify-content: center;
+.aboutMedia {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
 }
 
+/* The frame carries text along its top and bottom edge; this crop keeps the
+   face and leaves both out. */
 .aboutImage {
-  width: min(52vw, 300px);
-  height: auto;
+  object-fit: cover;
+  object-position: 50% 40%;
 }
 
 .aboutText {
   display: grid;
+  align-content: center;
   justify-items: start;
   gap: var(--s-5);
+  padding: var(--s-8) var(--l-gutter);
 }
 
 .aboutTitle {
   margin: 0;
   font-family: var(--f-display);
-  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-size: clamp(2.5rem, 6vw, 5rem);
   font-weight: 400;
   line-height: 0.92;
   text-transform: uppercase;
@@ -166,12 +168,16 @@
 
 @media (min-width: 768px) {
   .about {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    padding-block: var(--s-10);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .aboutImage {
-    width: min(28vw, 380px);
+  .aboutMedia {
+    aspect-ratio: auto;
+    min-height: 620px;
+  }
+
+  .aboutText {
+    padding-inline: var(--s-9);
   }
 
   /* Two panels in view; the third follows on a swipe. */

@@ -131,13 +131,13 @@ test('cart drawer open with a line in it', async ({ page }) => {
     .find((p) => /^\/shop\/[^/]+$/.test(p))
   expect(pdp).toBeTruthy()
   await page.goto(pdp as string)
-  const sizes = page.getByRole('radiogroup', { name: 'Size' })
+  const sizes = page.getByRole('radiogroup', { name: 'Maat' })
   if (await sizes.count()) {
-    await sizes.getByRole('radio').filter({ hasNotText: 'sold out' }).first().click()
+    await sizes.getByRole('radio').filter({ hasNotText: 'uitverkocht' }).first().click()
   }
-  await page.getByRole('button', { name: 'Add to cart', exact: true }).first().click()
-  const drawer = page.getByRole('dialog', { name: 'Cart' })
-  if (!(await drawer.isVisible())) await page.getByRole('button', { name: /^Open cart/ }).click()
+  await page.getByRole('button', { name: 'In winkelwagen', exact: true }).first().click()
+  const drawer = page.getByRole('dialog', { name: 'Winkelwagen' })
+  if (!(await drawer.isVisible())) await page.getByRole('button', { name: /^Open winkelwagen/ }).click()
   await expect(drawer).toBeVisible()
   await expect(drawer.getByRole('listitem').first()).toBeVisible()
   await scan(page, `Cart drawer open, one line from ${pdp}`)

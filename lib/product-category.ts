@@ -1,10 +1,10 @@
 import { classify } from '@/lib/product-classify'
 
 export const CATEGORIES = [
-  { value: 'tees', label: 'Tees' },
-  { value: 'knits', label: 'Knits' },
+  { value: 'tees', label: 'T-shirts' },
+  { value: 'knits', label: 'Gebreid' },
   { value: 'hoodies', label: 'Hoodies' },
-  { value: 'bags', label: 'Bags' },
+  { value: 'bags', label: 'Tassen' },
 ] as const
 export type Category = (typeof CATEGORIES)[number]['value']
 

@@ -9,9 +9,9 @@ export type RawSearchParams = Record<string, string | string[] | undefined>
 export { CATEGORIES, matchesCategory, type Category }
 
 export const SORTS = [
-  { value: 'featured', label: 'Featured' },
-  { value: 'price-asc', label: 'Price, low to high' },
-  { value: 'price-desc', label: 'Price, high to low' },
+  { value: 'featured', label: 'Aanbevolen' },
+  { value: 'price-asc', label: 'Prijs, laag naar hoog' },
+  { value: 'price-desc', label: 'Prijs, hoog naar laag' },
 ] as const
 export type SortKey = (typeof SORTS)[number]['value']
 
@@ -109,9 +109,9 @@ export function shopHref(query: ShopQuery, { base = '/shop', withCollection = tr
 export function buildFilterGroups(query: ShopQuery, drops: readonly FilterDrop[] = DROPS, href: HrefOptions = {}): FilterGroup[] {
   const newestFirst = [...drops].sort((a, b) => b.edition - a.edition)
   const categoryGroup: FilterGroup = {
-    label: 'Category',
+    label: 'Categorie',
     items: [
-      { label: 'All', href: shopHref({ ...query, category: null }, href), active: query.category === null },
+      { label: 'Alle', href: shopHref({ ...query, category: null }, href), active: query.category === null },
       ...CATEGORIES.map((c) => ({
         label: c.label,
         href: shopHref({ ...query, category: c.value }, href),
@@ -123,9 +123,9 @@ export function buildFilterGroups(query: ShopQuery, drops: readonly FilterDrop[]
   if (href.withCollection === false) return [categoryGroup]
   return [
     {
-      label: 'Collection',
+      label: 'Collectie',
       items: [
-        { label: 'All', href: shopHref({ ...query, collection: null }, href), active: query.collection === null },
+        { label: 'Alle', href: shopHref({ ...query, collection: null }, href), active: query.collection === null },
         ...newestFirst.map((d) => ({
           label: d.title,
           href: shopHref({ ...query, collection: d.id }, href),
@@ -146,14 +146,14 @@ export function describeShopQuery(query: ShopQuery): { title: string; descriptio
   const category = CATEGORIES.find((c) => c.value === query.category)?.label
   if (!collection && !category) {
     return {
-      title: 'Shop all',
+      title: 'Alle producten',
       description:
-        'Shop every live 7ENO (Zeno) edition, Olympian and OLYMPN Sport, by Abra Entertainment. Free shipping over €75.',
+        'Alle kleding van 7ENO (Zeno), het kledinglabel van Abra Entertainment. Gratis verzending vanaf €75.',
     }
   }
   const label = [collection, category].filter(Boolean).join(' ')
   return {
     title: label,
-    description: `Shop ${label} from 7ENO (Zeno), the official streetwear store by Abra Entertainment. Free shipping over €75.`,
+    description: `${label} van 7ENO (Zeno), het kledinglabel van Abra Entertainment. Gratis verzending vanaf €75.`,
   }
 }

@@ -41,7 +41,7 @@ export const BRAND_KEYWORDS = [
 
 /** Site-wide description: root layout, WebSite node and manifest. */
 export const SITE_DESCRIPTION =
-  '7ENO (pronounced "Zeno") is the official online streetwear store by Abra Entertainment. Shop the Olympian and OLYMPN Sport editions, with free shipping over €75.'
+  '7ENO (spreek uit: Zeno) is het kledinglabel van Abra Entertainment. Gratis verzending vanaf €75.'
 
 /** Crimson (browser chrome, matches the header) and off white (splash screen). */
 export const THEME_COLOR = '#6E1A1F'
@@ -49,7 +49,7 @@ export const BACKGROUND_COLOR = '#F2F0EA'
 
 /** Meta description for a collection page: edition, brand, intro, shipping. */
 export function collectionDescription(drop: Pick<Drop, 'title' | 'edition' | 'intro'>): string {
-  return `${drop.title} (${formatEdition(drop.edition)}) by 7ENO (Zeno): ${drop.intro} Free shipping over €75.`
+  return `${drop.title} (${formatEdition(drop.edition)}) van 7ENO (Zeno): ${drop.intro} Gratis verzending vanaf €75.`
 }
 
 /** Absolute URL for a site-relative path (schema.org and OG need absolute). */
@@ -105,7 +105,7 @@ export function webSiteJsonLd() {
     url: BASE_URL,
     description: SITE_DESCRIPTION,
     publisher: { '@id': `${BASE_URL}/#organization` },
-    inLanguage: 'en',
+    inLanguage: 'nl',
   }
 }
 

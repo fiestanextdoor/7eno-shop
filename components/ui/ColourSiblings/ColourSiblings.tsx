@@ -13,12 +13,12 @@ export default function ColourSiblings({ items }: ColourSiblingsProps) {
   return (
     <div className={styles.siblings}>
       <p className={styles.label}>
-        <span className={styles.labelText}>Colour</span>
+        <span className={styles.labelText}>Kleur</span>
         {current && <span className={styles.value}>{current.name}</span>}
       </p>
       <ul className={styles.list}>
         {items.map((item) => {
-          const name = item.soldOut ? `${item.name}, sold out` : item.name
+          const name = item.soldOut ? `${item.name}, uitverkocht` : item.name
           return (
             <li key={item.href}>
               {item.current ? (
@@ -28,7 +28,7 @@ export default function ColourSiblings({ items }: ColourSiblingsProps) {
                   data-current="true"
                   data-sold-out={item.soldOut ? 'true' : undefined}
                   role="img"
-                  aria-label={`${name}, selected`}
+                  aria-label={`${name}, gekozen`}
                 />
               ) : (
                 <Link

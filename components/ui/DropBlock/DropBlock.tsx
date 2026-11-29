@@ -13,11 +13,11 @@ export interface DropBlockProps {
   /** h1 on a landing whose main subject is the drop. */
   as?: 'h1' | 'h2'
   withIntro?: boolean
-  /** Hide "Shop the drop" on the collection page itself. */
+  /** Hide "Bekijk de drop" on the collection page itself. */
   withLink?: boolean
 }
 
-/** Edition, title and the drop state: countdown and waitlist, or Live now. */
+/** Edition, title and the drop state: countdown and waitlist, or Nu verkrijgbaar. */
 export default function DropBlock({ drop, now, as: Heading = 'h2', withIntro = false, withLink = true }: DropBlockProps) {
   const titleId = `drop-${drop.id}-title`
   const isNew = drop.status === 'live' && now - Date.parse(drop.startsAt) < NEW_IN_MS
@@ -31,7 +31,6 @@ export default function DropBlock({ drop, now, as: Heading = 'h2', withIntro = f
 
         {drop.status === 'upcoming' && (
           <div className={styles.state}>
-            <p className={styles.teaser}>Something is coming.</p>
             <Countdown target={drop.startsAt} label={drop.startsAtLabel} />
             {drop.waitlist && <WaitlistForm dropId={drop.id} />}
           </div>
@@ -41,19 +40,19 @@ export default function DropBlock({ drop, now, as: Heading = 'h2', withIntro = f
           <div className={styles.state}>
             <p className={styles.live}>
               <span className={styles.dot} aria-hidden="true" />
-              Live now
+              Nu verkrijgbaar
               {isNew && <Badge kind="new" />}
             </p>
             {withLink && (
               <Link href={drop.href} className={buttonClasses('accent', 'lg')}>
-                Shop the drop
+                Bekijk de drop
               </Link>
             )}
           </div>
         )}
 
         {drop.status === 'closed' && (
-          <p className={styles.closed}>Released {drop.startsOnLabel}. This edition is closed.</p>
+          <p className={styles.closed}>Uitgebracht op {drop.startsOnLabel}. Deze editie is gesloten.</p>
         )}
       </div>
     </section>

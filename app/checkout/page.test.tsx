@@ -32,10 +32,10 @@ async function renderPage() {
 }
 
 function fillAddress() {
-  fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Sam Test' } })
-  fireEvent.change(screen.getByLabelText('Address'), { target: { value: 'Teststraat 1' } })
-  fireEvent.change(screen.getByLabelText('Postal code'), { target: { value: '3011 AA' } })
-  fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Rotterdam' } })
+  fireEvent.change(screen.getByLabelText('Volledige naam'), { target: { value: 'Sam Test' } })
+  fireEvent.change(screen.getByLabelText('Adres'), { target: { value: 'Teststraat 1' } })
+  fireEvent.change(screen.getByLabelText('Postcode'), { target: { value: '3011 AA' } })
+  fireEvent.change(screen.getByLabelText('Plaats'), { target: { value: 'Rotterdam' } })
 }
 
 beforeEach(() => {
@@ -49,75 +49,75 @@ describe('checkout page (characterisation)', () => {
   it('shows an empty cart with a way back to the shop', async () => {
     useCartStore.setState({ items: [] })
     await renderPage()
-    expect(screen.getByText('Your cart is empty.')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Back to Shop' })).toHaveAttribute('href', '/shop')
+    expect(screen.getByText('Je winkelwagen is leeg.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Naar de shop' })).toHaveAttribute('href', '/shop')
   })
 
   it('asks for the shipping address with the Netherlands preselected', async () => {
     await renderPage()
-    for (const label of ['Full name', 'Address', 'Address line 2 (optional)', 'Postal code', 'City']) {
+    for (const label of ['Volledige naam', 'Adres', 'Adresregel 2 (optioneel)', 'Postcode', 'Plaats']) {
       expect(screen.getByLabelText(label)).toHaveValue('')
     }
-    const country = screen.getByLabelText('Country')
+    const country = screen.getByLabelText('Land')
     expect(country).toHaveValue('NL')
     expect(Array.from((country as HTMLSelectElement).options).map((o) => o.value)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB'])
   })
 
   it('only enables payment with a full address and the terms accepted', async () => {
     await renderPage()
-    const pay = screen.getByRole('button', { name: 'Pay with Stripe' })
+    const pay = screen.getByRole('button', { name: 'Betalen' })
     expect(pay).toBeDisabled()
-    expect(screen.getByText('Fill in your shipping address to continue.')).toBeInTheDocument()
+    expect(screen.getByText('Vul je verzendadres in om verder te gaan.')).toBeInTheDocument()
     fillAddress()
     expect(pay).toBeDisabled()
-    expect(screen.getByText('Please accept the Terms & Conditions and Returns Policy to continue.')).toBeInTheDocument()
+    expect(screen.getByText('Ga akkoord met de voorwaarden en het retourbeleid om verder te gaan.')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('checkbox'))
     expect(pay).toBeEnabled()
   })
 
   it('shows subtotal, flat shipping and total', async () => {
     await renderPage()
-    expect(row('Subtotal')).toHaveTextContent('€45.00')
-    expect(row('Shipping')).toHaveTextContent('€4.95')
-    expect(row('Total')).toHaveTextContent('€49.95')
-    expect(screen.getByText('Flat €4.95 shipping. Add €30.00 more for free shipping.')).toBeInTheDocument()
+    expect(row('Subtotaal')).toHaveTextContent('€45,00')
+    expect(row('Verzending')).toHaveTextContent('€4,95')
+    expect(row('Totaal')).toHaveTextContent('€49,95')
+    expect(screen.getByText('Verzending kost €4,95. Nog €30,00 tot gratis verzending.')).toBeInTheDocument()
   })
 
   it('applies a discount code through the promo endpoint and can remove it', async () => {
     fetchMock.mockResolvedValueOnce(reply(200, { valid: true, code: 'WELCOME10', percentOff: 10, freeShipping: false }))
     await renderPage()
-    fireEvent.change(screen.getByLabelText('Discount code'), { target: { value: 'welcome10' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Apply' }))
-    expect(await screen.findByText('Code WELCOME10 applied: 10% off.')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Kortingscode'), { target: { value: 'welcome10' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Toepassen' }))
+    expect(await screen.findByText('Code WELCOME10 toegepast: 10% korting.')).toBeInTheDocument()
     expect(fetchMock).toHaveBeenCalledWith('/api/promo/validate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code: 'welcome10' }),
     })
-    expect(row('Discount (WELCOME10)')).toHaveTextContent('-€4.50')
-    expect(row('Total')).toHaveTextContent('€45.45')
-    fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
-    expect(screen.queryByText('Discount (WELCOME10)')).toBeNull()
+    expect(row('Korting (WELCOME10)')).toHaveTextContent('-€4,50')
+    expect(row('Totaal')).toHaveTextContent('€45,45')
+    fireEvent.click(screen.getByRole('button', { name: 'Verwijderen' }))
+    expect(screen.queryByText('Korting (WELCOME10)')).toBeNull()
   })
 
   it('offers a log-in link when a code needs an account', async () => {
     mockUser = { id: 'u1' }
     fetchMock.mockResolvedValueOnce(reply(401, { valid: false, error: 'Log in to use a discount code.' }))
     await renderPage()
-    fireEvent.change(screen.getByLabelText('Discount code'), { target: { value: 'MEMBERS' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Apply' }))
+    fireEvent.change(screen.getByLabelText('Kortingscode'), { target: { value: 'MEMBERS' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Toepassen' }))
     expect(await screen.findByText(/Log in to use a discount code\./)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/account/login?redirect=/checkout')
+    expect(screen.getByRole('link', { name: 'Inloggen' })).toHaveAttribute('href', '/account/login?redirect=/checkout')
   })
 
   it('posts the cart and the address to the checkout API and shows its error', async () => {
-    fetchMock.mockResolvedValueOnce(reply(409, { error: 'One or more products are not available' }))
+    fetchMock.mockResolvedValueOnce(reply(409, { error: 'Een of meer producten zijn niet verkrijgbaar.' }))
     await renderPage()
     fillAddress()
-    fireEvent.change(screen.getByLabelText('Country'), { target: { value: 'BE' } })
+    fireEvent.change(screen.getByLabelText('Land'), { target: { value: 'BE' } })
     fireEvent.click(screen.getByRole('checkbox'))
-    fireEvent.click(screen.getByRole('button', { name: 'Pay with Stripe' }))
-    expect(await screen.findByText('One or more products are not available')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Betalen' }))
+    expect(await screen.findByText('Een of meer producten zijn niet verkrijgbaar.')).toBeInTheDocument()
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit]
     expect(url).toBe('/api/checkout')
     expect(init.method).toBe('POST')
@@ -129,24 +129,24 @@ describe('checkout page (characterisation)', () => {
 
   it('nudges a guest to log in or register', async () => {
     await renderPage()
-    expect(await screen.findByText(/Checking out as a guest/)).toBeInTheDocument()
+    expect(await screen.findByText(/Je bestelt als gast/)).toBeInTheDocument()
   })
 })
 
 describe('checkout shell', () => {
   it('has the form and a labelled order summary', async () => {
     await renderPage()
-    expect(screen.getByRole('heading', { level: 1, name: 'Checkout' })).toBeInTheDocument()
-    const summary = screen.getByRole('complementary', { name: 'Order summary' })
+    expect(screen.getByRole('heading', { level: 1, name: 'Afrekenen' })).toBeInTheDocument()
+    const summary = screen.getByRole('complementary', { name: 'Je bestelling' })
     expect(summary).toHaveTextContent('Olympian Tee Ocean Unisex')
   })
 
   it('folds the summary away on mobile behind a toggle with the total', async () => {
     await renderPage()
-    const toggle = screen.getByRole('button', { name: /Show order summary/ })
+    const toggle = screen.getByRole('button', { name: /Toon bestelling/ })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    expect(toggle).toHaveTextContent('€49.95')
+    expect(toggle).toHaveTextContent('€49,95')
     fireEvent.click(toggle)
-    expect(screen.getByRole('button', { name: /Hide order summary/ })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: /Verberg bestelling/ })).toHaveAttribute('aria-expanded', 'true')
   })
 })

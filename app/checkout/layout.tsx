@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 // indexed when something links to it: `noindex` is what actually keeps it out.
 // The page itself is a client component, so the directive lives in this layout.
 export const metadata: Metadata = {
-  title: 'Checkout',
+  title: 'Afrekenen',
   robots: { index: false, follow: false, nocache: true },
 }
 

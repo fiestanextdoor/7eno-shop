@@ -38,24 +38,24 @@ describe('OG font', () => {
 describe('ogCardProps', () => {
   it('gives the site-wide card on cream with the navy wordmark', async () => {
     const props = await ogCardProps()
-    expect([props.tone, props.title, props.label]).toEqual(['light', 'Olympian and OLYMPN Sport', 'Pronounced Zeno'])
+    expect([props.tone, props.title, props.label]).toEqual(['light', 'OLYMPN Sport', 'Spreek uit: Zeno'])
     expect([props.logo.width, props.logo.height]).toEqual([WORDMARK.varsity.width, WORDMARK.varsity.height])
     expect(dataUriBytes(props.logo.src).subarray(0, 8).toString('hex')).toBe(PNG_SIGNATURE)
   })
 
   it('gives OLYMPN Sport a navy card with its orange wordmark', async () => {
     const props = await ogCardProps('olympn-sport')
-    expect([props.tone, props.title, props.label]).toEqual(['dark', 'OLYMPN Sport', 'Edition 02'])
+    expect([props.tone, props.title, props.label]).toEqual(['dark', 'OLYMPN Sport', 'Editie 02'])
     expect([props.logo.width, props.logo.height]).toEqual([OLYMPN_SPORT_WORDMARK.width, OLYMPN_SPORT_WORDMARK.height])
   })
 
   it('gives Olympian a cream card', async () => {
     const props = await ogCardProps('olympian')
-    expect([props.tone, props.title, props.label]).toEqual(['light', 'Olympian', 'Edition 01'])
+    expect([props.tone, props.title, props.label]).toEqual(['light', 'Olympian', 'Editie 01'])
   })
 
   it('falls back to the site-wide card for an unknown slug', async () => {
-    expect((await ogCardProps('does-not-exist')).title).toBe('Olympian and OLYMPN Sport')
+    expect((await ogCardProps('does-not-exist')).label).toBe('Spreek uit: Zeno')
   })
 })
 
@@ -63,7 +63,7 @@ describe('OgCard', () => {
   it('renders the title, label and tagline without long dashes', async () => {
     const html = renderToStaticMarkup(<OgCard {...await ogCardProps('olympn-sport')} />)
     expect(html).toContain('OLYMPN Sport')
-    expect(html).toContain('Edition 02')
+    expect(html).toContain('Editie 02')
     expect(html).not.toMatch(/[\u2013\u2014]/)
   })
 })

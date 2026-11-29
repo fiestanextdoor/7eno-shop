@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   title: {
     // Every page sets its own short title; the template keeps the brand (and
     // the "Zeno" spelling) in every SERP entry without repeating it by hand.
-    default: '7ENO (Zeno) · Premium Streetwear Store',
+    default: '7ENO (Zeno) · Streetwear',
     template: '%s · 7ENO (Zeno)',
   },
   // "Zeno" is how the brand name is pronounced; spelling it out in the visible
@@ -64,15 +64,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     siteName: '7ENO',
-    title: '7ENO (Zeno) · Premium Streetwear Store',
+    title: '7ENO (Zeno) · Streetwear',
     description: SITE_DESCRIPTION,
     url: BASE_URL,
     type: 'website',
-    locale: 'en_US',
+    locale: 'nl_NL',
   },
   twitter: {
     card: 'summary_large_image',
-    title: '7ENO (Zeno) · Premium Streetwear Store',
+    title: '7ENO (Zeno) · Streetwear',
     description: SITE_DESCRIPTION,
   },
   // Google Search Console ownership verification (needed for Google OAuth app
@@ -95,7 +95,7 @@ export default function RootLayout({
   const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
   return (
     <html
-      lang="en"
+      lang="nl"
       className={`${ultra.variable} ${archivo.variable}`}
     >
       <head>

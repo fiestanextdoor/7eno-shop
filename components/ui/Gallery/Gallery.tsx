@@ -29,7 +29,7 @@ export default function Gallery({ images, label }: GalleryProps) {
   const slides = useRef<(HTMLLIElement | null)[]>([])
 
   if (images.length === 0) {
-    return <div className={styles.placeholder} role="img" aria-label={`${label}, no image yet`} />
+    return <div className={styles.placeholder} role="img" aria-label={`${label}, nog geen afbeelding`} />
   }
 
   function show(index: number) {
@@ -45,7 +45,7 @@ export default function Gallery({ images, label }: GalleryProps) {
   }
 
   return (
-    <section className={styles.gallery} aria-label={`${label} images`}>
+    <section className={styles.gallery} aria-label={`Afbeeldingen van ${label}`}>
       {images.length > 1 && (
         <ol className={styles.thumbs}>
           {images.map((image, i) => (
@@ -53,7 +53,7 @@ export default function Gallery({ images, label }: GalleryProps) {
               <button
                 type="button"
                 className={styles.thumb}
-                aria-label={`Show image ${i + 1} of ${images.length}`}
+                aria-label={`Toon afbeelding ${i + 1} van ${images.length}`}
                 aria-current={i === active ? 'true' : undefined}
                 onClick={() => show(i)}
               >
@@ -67,7 +67,7 @@ export default function Gallery({ images, label }: GalleryProps) {
         className={styles.track}
         onScroll={onTrackScroll}
         tabIndex={0}
-        aria-label={`${label} images, swipe for more`}
+        aria-label={`Afbeeldingen van ${label}, veeg voor meer`}
       >
         {images.map((image, i) => (
           <li

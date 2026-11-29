@@ -55,7 +55,7 @@ function isAllowedCountry(value: unknown): value is AllowedCountry {
  */
 export function validateShippingAddress(input: unknown): ValidationResult {
   if (typeof input !== 'object' || input === null) {
-    return { ok: false, error: 'Address is required' }
+    return { ok: false, error: 'Vul je adres in.' }
   }
 
   const raw = input as Record<string, unknown>
@@ -68,12 +68,12 @@ export function validateShippingAddress(input: unknown): ValidationResult {
   const postalCode = str(raw.postalCode)
   const country = raw.country
 
-  if (!name) return { ok: false, error: 'Name is required' }
-  if (!line1) return { ok: false, error: 'Address line is required' }
-  if (!city) return { ok: false, error: 'City is required' }
-  if (!postalCode) return { ok: false, error: 'Postal code is required' }
+  if (!name) return { ok: false, error: 'Vul je naam in.' }
+  if (!line1) return { ok: false, error: 'Vul je adres in.' }
+  if (!city) return { ok: false, error: 'Vul je plaats in.' }
+  if (!postalCode) return { ok: false, error: 'Vul je postcode in.' }
   if (!isAllowedCountry(country)) {
-    return { ok: false, error: 'We do not ship to the selected country' }
+    return { ok: false, error: 'We verzenden niet naar het gekozen land.' }
   }
 
   return {

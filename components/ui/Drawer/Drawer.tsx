@@ -10,10 +10,10 @@ export interface DrawerProps {
   side: 'left' | 'right'
   title: string
   children: ReactNode
-  /** Sticky area under the body, e.g. "Show 12 results" or the checkout button. */
+  /** Sticky area under the body, e.g. "Toon 12 resultaten" or the checkout button. */
   footer?: ReactNode
   id?: string
-  /** Accessible name of the close button; defaults to `Close <title>`. */
+  /** Accessible name of the close button; defaults to "Sluiten". */
   closeLabel?: string
 }
 
@@ -29,7 +29,7 @@ export default function Drawer({ open, onClose, side, title, children, footer, i
   useScrollLock(open)
 
   return (
-    <div className={styles.root} data-open={open ? 'true' : 'false'} data-side={side} inert={!open}>
+    <div className={styles.root} data-open={open ? 'true' : 'false'} data-side={side} inert={!open} lang="nl">
       <div className={styles.backdrop} onClick={onClose} aria-hidden="true" data-testid="drawer-backdrop" />
       <div
         ref={panelRef}
@@ -42,7 +42,7 @@ export default function Drawer({ open, onClose, side, title, children, footer, i
       >
         <div className={styles.header}>
           <h2 id={titleId} className={styles.title}>{title}</h2>
-          <button type="button" className={styles.close} onClick={onClose} aria-label={closeLabel ?? `Close ${title.toLowerCase()}`}>
+          <button type="button" className={styles.close} onClick={onClose} aria-label={closeLabel ?? 'Sluiten'}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
             </svg>

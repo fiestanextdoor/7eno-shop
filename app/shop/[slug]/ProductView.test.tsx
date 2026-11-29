@@ -24,8 +24,8 @@ function props(overrides: Partial<ProductViewProps['product']> = {}): ProductVie
     variants: [variant('s', 'S'), variant('m', 'M')],
     galleries: {
       Mocha: [
-        { src: '/drops/olympn-sport/mocha.webp', alt: `${NAME}, front` },
-        { src: '/drops/olympn-sport/dune.webp', alt: `${NAME}, back` },
+        { src: '/drops/olympn-sport/mocha.webp', alt: `${NAME}, voorkant` },
+        { src: '/drops/olympn-sport/dune.webp', alt: `${NAME}, achterkant` },
       ],
     },
     siblings: [],
@@ -53,15 +53,15 @@ describe('ProductView', () => {
   it('lets the sticky bar and the panel share one selection', () => {
     const { container } = render(<ProductView {...props()} />)
     const bar = container.querySelector('[data-sticky-buy]') as HTMLElement
-    expect(within(bar).getByRole('button', { name: 'Select a size' })).toBeInTheDocument()
+    expect(within(bar).getByRole('button', { name: 'Kies een maat' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: 'M' }))
-    fireEvent.click(within(bar).getByRole('button', { name: 'Add to cart' }))
+    fireEvent.click(within(bar).getByRole('button', { name: 'In winkelwagen' }))
     expect(useCartStore.getState().items).toMatchObject([{ variantId: 'm', imageUrl: '/drops/olympn-sport/mocha.webp' }])
   })
 
   it('has no sticky bar for a teaser', () => {
     const { container } = render(
-      <ProductView {...props({ purchasable: false, releaseLabel: '1 November 2026 at 12:00 CET' })} />
+      <ProductView {...props({ purchasable: false, releaseLabel: '1 november 2026 om 12:00 CET' })} />
     )
     expect(container.querySelector('[data-sticky-buy]')).toBeNull()
   })

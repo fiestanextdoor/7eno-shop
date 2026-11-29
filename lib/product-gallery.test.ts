@@ -11,16 +11,16 @@ describe('buildGallery', () => {
         extras: ['/products/x/lifestyle.png'],
       })
     ).toEqual([
-      { src: 'https://cdn.test/front.png', alt: 'OLYMPN Sport Oversized Hoodie Mocha, front' },
-      { src: 'https://cdn.test/back.png', alt: 'OLYMPN Sport Oversized Hoodie Mocha, back' },
-      { src: 'https://cdn.test/model.jpg', alt: 'OLYMPN Sport Oversized Hoodie Mocha, view 3' },
-      { src: '/products/x/lifestyle.png', alt: 'OLYMPN Sport Oversized Hoodie Mocha, view 4' },
+      { src: 'https://cdn.test/front.png', alt: 'OLYMPN Sport Oversized Hoodie Mocha, voorkant' },
+      { src: 'https://cdn.test/back.png', alt: 'OLYMPN Sport Oversized Hoodie Mocha, achterkant' },
+      { src: 'https://cdn.test/model.jpg', alt: 'OLYMPN Sport Oversized Hoodie Mocha, afbeelding 3' },
+      { src: '/products/x/lifestyle.png', alt: 'OLYMPN Sport Oversized Hoodie Mocha, afbeelding 4' },
     ])
   })
 
   it('skips a missing front or back', () => {
     expect(buildGallery({ productName: 'Bag', front: null, back: null, mockups: ['/a.png'], extras: [] })).toEqual([
-      { src: '/a.png', alt: 'Bag, view 1' },
+      { src: '/a.png', alt: 'Bag, afbeelding 1' },
     ])
   })
 })

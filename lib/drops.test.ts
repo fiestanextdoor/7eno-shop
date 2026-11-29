@@ -210,20 +210,20 @@ describe('colour and family', () => {
 
 describe('labels and views', () => {
   it('formats editions and dates in Amsterdam time, whatever the machine zone', () => {
-    expect(formatEdition(2)).toBe('Edition 02')
-    expect(formatDropDate(sport.window.startsAt)).toBe('1 November 2026 at 12:00 CET')
-    expect(formatDropDate(olympian.window.startsAt)).toBe('19 June 2026 at 19:00 CEST')
-    expect(formatDropDay(sport.window.startsAt)).toBe('1 November 2026')
+    expect(formatEdition(2)).toBe('Editie 02')
+    expect(formatDropDate(sport.window.startsAt)).toBe('1 november 2026 om 12:00 CET')
+    expect(formatDropDate(olympian.window.startsAt)).toBe('19 juni 2026 om 19:00 CEST')
+    expect(formatDropDay(sport.window.startsAt)).toBe('1 november 2026')
   })
 
   it('builds a view with status and labels', () => {
     expect(toDropView(sport, BEFORE_SPORT)).toMatchObject({
       id: 'olympn-sport',
-      editionLabel: 'Edition 02',
+      editionLabel: 'Editie 02',
       href: '/collections/olympn-sport',
       status: 'upcoming',
-      startsAtLabel: '1 November 2026 at 12:00 CET',
-      startsOnLabel: '1 November 2026',
+      startsAtLabel: '1 november 2026 om 12:00 CET',
+      startsOnLabel: '1 november 2026',
       tone: 'dark',
     })
   })

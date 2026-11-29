@@ -40,13 +40,13 @@ export default function CartLine({ item, onQuantity, onRemove, onNavigate }: Car
         <Link href={href} className={styles.name} onClick={onNavigate}>
           {item.productName}
         </Link>
-        {size && <p className={styles.meta}>Size {size}</p>}
+        {size && <p className={styles.meta}>Maat {size}</p>}
         <div className={styles.controls}>
-          <div className={styles.stepper} role="group" aria-label={`Quantity of ${item.productName}`}>
+          <div className={styles.stepper} role="group" aria-label={`Aantal ${item.productName}`}>
             <button
               type="button"
               className={styles.step}
-              aria-label="Decrease quantity"
+              aria-label="Aantal verlagen"
               onClick={() => onQuantity(item.quantity - 1)}
             >
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -57,7 +57,7 @@ export default function CartLine({ item, onQuantity, onRemove, onNavigate }: Car
             <button
               type="button"
               className={styles.step}
-              aria-label="Increase quantity"
+              aria-label="Aantal verhogen"
               disabled={item.quantity >= MAX_LINE_QUANTITY}
               onClick={() => onQuantity(item.quantity + 1)}
             >
@@ -66,8 +66,8 @@ export default function CartLine({ item, onQuantity, onRemove, onNavigate }: Car
               </svg>
             </button>
           </div>
-          <button type="button" className={styles.remove} aria-label={`Remove ${item.productName}`} onClick={onRemove}>
-            Remove
+          <button type="button" className={styles.remove} aria-label={`${item.productName} verwijderen`} onClick={onRemove}>
+            Verwijderen
           </button>
         </div>
       </div>

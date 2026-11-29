@@ -5,7 +5,7 @@ import LoopVideo from '@/components/home/LoopVideo'
 import PiecePanel from '@/components/home/PiecePanel'
 import { buttonClasses } from '@/components/ui/Button/Button'
 import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
-import { BEELDMERK, SPORT_ADS } from '@/lib/brand'
+import { SPORT_ADS } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs, getDrop, isDropListed, toDropView } from '@/lib/drops'
 import { isPreviewSession } from '@/lib/preview-session'
@@ -57,20 +57,20 @@ const PIECES = [
     match: 'Oversized',
     name: 'Oversized hoodie',
     colours: [
-      { name: 'Rose Red', src: '/drops/olympn-sport/rose-red.webp' },
-      { name: 'Pistachio', src: '/drops/olympn-sport/pistachio.webp' },
-      { name: 'Mocha', src: '/drops/olympn-sport/mocha.webp' },
-      { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-oversized.webp' },
+      { name: 'Rose Red', src: '/drops/olympn-sport/rose-red.webp', swatch: 'var(--c-swatch-rose-red)' },
+      { name: 'Pistachio', src: '/drops/olympn-sport/pistachio.webp', swatch: 'var(--c-swatch-pistachio)' },
+      { name: 'Mocha', src: '/drops/olympn-sport/mocha.webp', swatch: 'var(--c-swatch-mocha)' },
+      { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-oversized.webp', swatch: 'var(--c-swatch-obsidian)' },
     ],
   },
   {
     match: 'Relaxed',
     name: 'Relaxed hoodie',
     colours: [
-      { name: 'Maritime', src: '/drops/olympn-sport/maritime.webp' },
-      { name: 'Dune', src: '/drops/olympn-sport/dune.webp' },
-      { name: 'Olive', src: '/drops/olympn-sport/olive.webp' },
-      { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-relaxed.webp' },
+      { name: 'Maritime', src: '/drops/olympn-sport/maritime.webp', swatch: 'var(--c-swatch-maritime)' },
+      { name: 'Dune', src: '/drops/olympn-sport/dune.webp', swatch: 'var(--c-swatch-dune)' },
+      { name: 'Olive', src: '/drops/olympn-sport/olive.webp', swatch: 'var(--c-swatch-olive)' },
+      { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-relaxed.webp', swatch: 'var(--c-swatch-obsidian)' },
     ],
   },
 ]
@@ -122,10 +122,10 @@ export default async function HomePage() {
         })}
       </section>
 
-      {/* The brand itself: the lightning 7 large on navy, and the two facts worth knowing. */}
+      {/* The brand itself: a campaign picture on one half, the two facts worth knowing on the other. */}
       <section className={styles.about} data-ground="dark" aria-labelledby="home-about-title">
-        <div className={styles.aboutMark}>
-          <Image src={BEELDMERK.maritime.src} alt="" width={BEELDMERK.maritime.width} height={BEELDMERK.maritime.height} sizes="(min-width: 768px) 28vw, 52vw" className={styles.aboutImage} />
+        <div className={styles.aboutMedia}>
+          <Image src="/brand/ad-dune-hero.jpg" alt="Model in de Relaxed hoodie in Dune" fill sizes="(min-width: 768px) 50vw, 100vw" className={styles.aboutImage} />
         </div>
         <div className={styles.aboutText}>
           <h2 id="home-about-title" className={styles.aboutTitle}>Over 7ENO</h2>

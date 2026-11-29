@@ -90,7 +90,7 @@ function checkoutRequest(lines: ReturnType<typeof line>[], cookie?: string) {
 const BEFORE_SPORT = Date.parse('2026-10-14T10:00:00Z')
 const SPORT_RELEASE = Date.parse('2026-11-01T11:00:00Z')
 const ORIGINAL_ENV = { ...process.env }
-const REFUSED = { error: 'One or more products are not available' }
+const REFUSED = { error: 'Een of meer producten zijn niet verkrijgbaar.' }
 
 beforeEach(() => {
   mockCreateSession.mockReset().mockResolvedValue({ url: 'https://checkout.stripe.test/s/1' })

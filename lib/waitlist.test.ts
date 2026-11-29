@@ -16,19 +16,19 @@ describe('parseWaitlistBody', () => {
   })
 
   it.each([
-    [{}, 'Enter a valid email address.'],
-    [{ email: 'not-an-email' }, 'Enter a valid email address.'],
-    [{ email: 'a@b' }, 'Enter a valid email address.'],
-    [{ email: `${'a'.repeat(250)}@b.nl` }, 'Enter a valid email address.'],
-    [{ email: 'a@b.nl', dropId: 'og' }, 'Unknown drop.'],
-    [{ email: 'a@b.nl', productSlug: '../etc/passwd' }, 'Unknown product.'],
+    [{}, 'Vul een geldig e-mailadres in.'],
+    [{ email: 'not-an-email' }, 'Vul een geldig e-mailadres in.'],
+    [{ email: 'a@b' }, 'Vul een geldig e-mailadres in.'],
+    [{ email: `${'a'.repeat(250)}@b.nl` }, 'Vul een geldig e-mailadres in.'],
+    [{ email: 'a@b.nl', dropId: 'og' }, 'Onbekende drop.'],
+    [{ email: 'a@b.nl', productSlug: '../etc/passwd' }, 'Onbekend product.'],
   ])('rejects %j', (body, error) => {
     expect(parseWaitlistBody(body)).toEqual({ ok: false, reason: 'invalid', error })
   })
 
   it('rejects something that is not an object', () => {
-    expect(parseWaitlistBody('a@b.nl')).toEqual({ ok: false, reason: 'invalid', error: 'Invalid request' })
-    expect(parseWaitlistBody(null)).toEqual({ ok: false, reason: 'invalid', error: 'Invalid request' })
+    expect(parseWaitlistBody('a@b.nl')).toEqual({ ok: false, reason: 'invalid', error: 'Ongeldig verzoek.' })
+    expect(parseWaitlistBody(null)).toEqual({ ok: false, reason: 'invalid', error: 'Ongeldig verzoek.' })
   })
 
   it('flags a filled honeypot before anything else', () => {

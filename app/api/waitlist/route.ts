@@ -6,14 +6,14 @@ const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 })
 
 export async function POST(req: NextRequest) {
   if (!limiter.check(clientIp(req.headers))) {
-    return NextResponse.json({ error: 'Too many attempts. Try again in a few minutes.' }, { status: 429 })
+    return NextResponse.json({ error: 'Te veel pogingen. Probeer het over een paar minuten opnieuw.' }, { status: 429 })
   }
 
   let body: unknown
   try {
     body = await req.json()
   } catch {
-    return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+    return NextResponse.json({ error: 'Ongeldig verzoek.' }, { status: 400 })
   }
 
   const parsed = parseWaitlistBody(body)
@@ -23,10 +23,10 @@ export async function POST(req: NextRequest) {
 
   const result = await addWaitlistContact(parsed.signup)
   if (result === 'unconfigured') {
-    return NextResponse.json({ error: 'The waitlist is not open right now.' }, { status: 503 })
+    return NextResponse.json({ error: 'Aanmelden kan nu niet.' }, { status: 503 })
   }
   if (result === 'failed') {
-    return NextResponse.json({ error: 'Could not join the waitlist. Please try again.' }, { status: 502 })
+    return NextResponse.json({ error: 'Aanmelden lukte niet. Probeer het opnieuw.' }, { status: 502 })
   }
   return NextResponse.json({ ok: true })
 }

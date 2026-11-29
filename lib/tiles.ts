@@ -35,7 +35,7 @@ export interface TileProduct {
   imageAlt: string
   price: string | null
   badges: BadgeKind[]
-  /** "Drops 1 November 2026 at 12:00 CET" on a teaser tile. */
+  /** "Vanaf 1 november 2026 om 12:00 CET" on a teaser tile. */
   note: string | null
   /** For client-side filtering and sorting (lib/shop-query, ShopBrowser). */
   dropId: DropId
@@ -45,7 +45,7 @@ export interface TileProduct {
   quick?: QuickAddData | null
 }
 
-/** At most one badge: Coming soon before Sold out before New in. */
+/** At most one badge: Binnenkort before Uitverkocht before Nieuw. */
 export function tileBadges(p: Pick<ShopProduct, 'status' | 'soldOut' | 'drop'>, now: number): BadgeKind[] {
   if (p.status === 'upcoming') return ['coming']
   if (p.soldOut) return ['sold-out']
@@ -77,7 +77,7 @@ export function toTile(p: ShopProduct, image: string | null, now: number, all: r
     imageAlt: p.name,
     price: formatPrice(p.priceCents, p.currency),
     badges: tileBadges(p, now),
-    note: p.status === 'upcoming' ? `Drops ${formatDropDate(p.drop.window.startsAt)}` : null,
+    note: p.status === 'upcoming' ? `Vanaf ${formatDropDate(p.drop.window.startsAt)}` : null,
     dropId: p.drop.id,
     category: categoryOf(p.name),
     priceCents: typeof p.priceCents === 'number' && p.priceCents > 0 ? p.priceCents : null,

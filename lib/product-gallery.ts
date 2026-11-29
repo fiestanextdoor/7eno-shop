@@ -25,9 +25,9 @@ export function buildGallery({ productName, front, back, mockups, extras }: Gall
     seen.add(src)
     out.push({ src, alt })
   }
-  add(front, `${productName}, front`)
-  add(back, `${productName}, back`)
-  for (const src of [...mockups, ...extras]) add(src, `${productName}, view ${out.length + 1}`)
+  add(front, `${productName}, voorkant`)
+  add(back, `${productName}, achterkant`)
+  for (const src of [...mockups, ...extras]) add(src, `${productName}, afbeelding ${out.length + 1}`)
   return out
 }
 

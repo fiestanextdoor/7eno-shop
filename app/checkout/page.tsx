@@ -13,11 +13,11 @@ import OrderSummary from './OrderSummary'
 import styles from './checkout.module.css'
 
 const ADDRESS_FIELDS: { key: keyof AddressForm; label: string; autoComplete: string; half?: boolean }[] = [
-  { key: 'name', label: 'Full name', autoComplete: 'name' },
-  { key: 'line1', label: 'Address', autoComplete: 'address-line1' },
-  { key: 'line2', label: 'Address line 2 (optional)', autoComplete: 'address-line2' },
-  { key: 'postalCode', label: 'Postal code', autoComplete: 'postal-code', half: true },
-  { key: 'city', label: 'City', autoComplete: 'address-level2', half: true },
+  { key: 'name', label: 'Volledige naam', autoComplete: 'name' },
+  { key: 'line1', label: 'Adres', autoComplete: 'address-line1' },
+  { key: 'line2', label: 'Adresregel 2 (optioneel)', autoComplete: 'address-line2' },
+  { key: 'postalCode', label: 'Postcode', autoComplete: 'postal-code', half: true },
+  { key: 'city', label: 'Plaats', autoComplete: 'address-level2', half: true },
 ]
 
 export default function CheckoutPage() {
@@ -68,26 +68,26 @@ export default function CheckoutPage() {
     useCartTotals(promo)
 
   const shippingNote = promoFreeShipping
-    ? `✓ Free shipping included with code ${appliedCode}.`
+    ? `✓ Gratis verzending met code ${appliedCode}.`
     : freeShipping
-      ? `✓ You qualify for free shipping (orders over €${FREE_SHIPPING_THRESHOLD.toFixed(0)}).`
-      : `Flat €${FLAT_SHIPPING_RATE.toFixed(2)} shipping. Add €${remainingForFree.toFixed(2)} more for free shipping.`
+      ? `✓ Je verzending is gratis (bestellingen vanaf €${FREE_SHIPPING_THRESHOLD.toFixed(0)}).`
+      : `Verzending kost ${formatEuro(FLAT_SHIPPING_RATE)}. Nog ${formatEuro(remainingForFree)} tot gratis verzending.`
 
   if (items.length === 0) {
     return (
-      <main className={styles.page}>
+      <main className={styles.page} lang="nl">
         <div className={styles.emptyState}>
-          <p className={styles.empty}>Your cart is empty.</p>
-          <Link href="/shop" className={styles.textLink}>Back to Shop</Link>
+          <p className={styles.empty}>Je winkelwagen is leeg.</p>
+          <Link href="/shop" className={styles.textLink}>Naar de shop</Link>
         </div>
       </main>
     )
   }
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang="nl">
       <div className={styles.layout}>
-        <aside className={styles.summary} aria-label="Order summary">
+        <aside className={styles.summary} aria-label="Je bestelling">
           <button
             type="button"
             className={styles.summaryToggle}
@@ -95,11 +95,11 @@ export default function CheckoutPage() {
             aria-controls={summaryId}
             onClick={() => setSummaryOpen((open) => !open)}
           >
-            <span>{summaryOpen ? 'Hide order summary' : 'Show order summary'}</span>
+            <span>{summaryOpen ? 'Verberg bestelling' : 'Toon bestelling'}</span>
             <span className={styles.summaryToggleTotal}>{formatEuro(grandTotal)}</span>
           </button>
           <div id={summaryId} className={styles.summaryBody} data-open={summaryOpen ? 'true' : 'false'}>
-            <h2 className={styles.summaryTitle}>Order summary</h2>
+            <h2 className={styles.summaryTitle}>Je bestelling</h2>
             <OrderSummary
               items={items}
               subtotal={subtotal}
@@ -115,9 +115,9 @@ export default function CheckoutPage() {
 
         <div className={styles.form}>
           <div>
-            <h1 className={styles.title}>Checkout</h1>
+            <h1 className={styles.title}>Afrekenen</h1>
             <p className={styles.count}>
-              {items.length} item{items.length > 1 ? 's' : ''}
+              {items.length} {items.length > 1 ? 'artikelen' : 'artikel'}
             </p>
           </div>
 
@@ -127,14 +127,13 @@ export default function CheckoutPage() {
               <path d="M12 7v5l3.5 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <p className={styles.noticeText}>
-              <strong className={styles.noticeTitle}>Pre-sale order</strong>
-              Because pre-sale is active, shipping can run up to <strong>5 working days</strong> longer than the usual
-              estimate. Your order is reserved and ships the moment stock lands.
+              <strong className={styles.noticeTitle}>Voorverkoop</strong>
+              Tijdens de voorverkoop kan de verzending tot <strong>5 werkdagen</strong> langer duren dan normaal.
             </p>
           </div>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Shipping address</h2>
+            <h2 className={styles.sectionTitle}>Verzendadres</h2>
             <div className={styles.fields}>
               {ADDRESS_FIELDS.map((field) => (
                 <label key={field.key} className={field.half ? `${styles.field} ${styles.half}` : styles.field}>
@@ -149,7 +148,7 @@ export default function CheckoutPage() {
                 </label>
               ))}
               <label className={styles.field}>
-                <span className={styles.fieldLabel}>Country</span>
+                <span className={styles.fieldLabel}>Land</span>
                 <select
                   className={styles.input}
                   autoComplete="country"
@@ -167,17 +166,17 @@ export default function CheckoutPage() {
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Discount code</h2>
+            <h2 className={styles.sectionTitle}>Kortingscode</h2>
             {hasBundle ? (
-              <p className={styles.hint}>Discount codes can&apos;t be combined with bundle deals.</p>
+              <p className={styles.hint}>Kortingscodes kun je niet combineren met combi-deals.</p>
             ) : appliedCode ? (
               <div className={styles.promoApplied}>
                 <span>
-                  Code <strong>{appliedCode}</strong> · {promo?.percentOff ?? 0}% off
-                  {promoFreeShipping ? ' · free shipping' : ''}
+                  Code <strong>{appliedCode}</strong> · {promo?.percentOff ?? 0}% korting
+                  {promoFreeShipping ? ' · gratis verzending' : ''}
                 </span>
                 <button type="button" className={styles.textButton} onClick={removePromo}>
-                  Remove
+                  Verwijderen
                 </button>
               </div>
             ) : (
@@ -185,7 +184,7 @@ export default function CheckoutPage() {
                 <input
                   className={styles.input}
                   type="text"
-                  placeholder="Discount code"
+                  placeholder="Kortingscode"
                   value={promoInput}
                   onChange={(e) => changePromoInput(e.target.value)}
                   onKeyDown={(e) => {
@@ -194,14 +193,14 @@ export default function CheckoutPage() {
                       applyPromo()
                     }
                   }}
-                  aria-label="Discount code"
+                  aria-label="Kortingscode"
                 />
                 <Button
                   variant="ghost"
                   onClick={applyPromo}
                   disabled={promoLoading || promoInput.trim() === ''}
                 >
-                  {promoLoading ? '…' : 'Apply'}
+                  {promoLoading ? '…' : 'Toepassen'}
                 </Button>
               </div>
             )}
@@ -212,7 +211,7 @@ export default function CheckoutPage() {
                   <>
                     {' '}
                     <Link href="/account/login?redirect=/checkout" className={styles.textLink}>
-                      Log in
+                      Inloggen
                     </Link>
                   </>
                 )}
@@ -222,15 +221,15 @@ export default function CheckoutPage() {
 
           {loggedIn === false && (
             <p className={styles.guest}>
-              Checking out as a guest.{' '}
+              Je bestelt als gast.{' '}
               <Link href="/account/login?redirect=/checkout" className={styles.textLink}>
                 Log in
               </Link>{' '}
-              or{' '}
+              of{' '}
               <Link href="/account/register" className={styles.textLink}>
-                create an account
+                maak een account aan
               </Link>{' '}
-              to track your order and check out faster next time. You can still pay as a guest below.
+              om je bestelling te volgen. Je kunt hieronder ook als gast betalen.
             </p>
           )}
 
@@ -248,24 +247,24 @@ export default function CheckoutPage() {
               onChange={(e) => changeAgreed(e.target.checked)}
             />
             <span>
-              I agree to the{' '}
+              Ik ga akkoord met de{' '}
               <Link href="/terms" target="_blank" rel="noopener noreferrer" className={styles.textLink}>
-                Terms &amp; Conditions
+                voorwaarden
               </Link>{' '}
-              and{' '}
+              en het{' '}
               <Link href="/returns" target="_blank" rel="noopener noreferrer" className={styles.textLink}>
-                Returns Policy
+                retourbeleid
               </Link>
               .
             </span>
           </label>
 
           <Button variant="primary" size="lg" className={styles.pay} onClick={pay} disabled={!canPay} loading={payLoading}>
-            {payLoading ? 'Redirecting...' : 'Pay with Stripe'}
+            {payLoading ? 'Naar de betaalpagina...' : 'Betalen'}
           </Button>
-          {!addressComplete && <p className={styles.hint}>Fill in your shipping address to continue.</p>}
+          {!addressComplete && <p className={styles.hint}>Vul je verzendadres in om verder te gaan.</p>}
           {addressComplete && !agreed && (
-            <p className={styles.hint}>Please accept the Terms &amp; Conditions and Returns Policy to continue.</p>
+            <p className={styles.hint}>Ga akkoord met de voorwaarden en het retourbeleid om verder te gaan.</p>
           )}
         </div>
       </div>

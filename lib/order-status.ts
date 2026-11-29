@@ -16,21 +16,21 @@ export interface StatusMeta {
   step: number
 }
 
-export const STEP_LABELS = ['Ordered', 'In production', 'Shipped', 'Delivered']
+export const STEP_LABELS = ['Besteld', 'In productie', 'Verzonden', 'Bezorgd']
 
 const META: Record<string, StatusMeta> = {
-  processing: { label: 'Processing', tone: 'default', step: 0 },
-  pending: { label: 'Processing', tone: 'default', step: 0 },
-  on_hold: { label: 'On hold', tone: 'amber', step: 0 },
-  in_production: { label: 'In production', tone: 'default', step: 1 },
-  partially_shipped: { label: 'Partially shipped', tone: 'default', step: 2 },
-  shipped: { label: 'Shipped', tone: 'green', step: 2 },
-  fulfilled: { label: 'Shipped', tone: 'green', step: 2 },
-  completed: { label: 'Completed', tone: 'green', step: 3 },
-  delivered: { label: 'Delivered', tone: 'green', step: 3 },
-  cancelled: { label: 'Cancelled', tone: 'red', step: 0 },
-  failed: { label: 'Needs attention', tone: 'red', step: 0 },
-  fulfillment_failed: { label: 'Needs attention', tone: 'red', step: 0 },
+  processing: { label: 'In behandeling', tone: 'default', step: 0 },
+  pending: { label: 'In behandeling', tone: 'default', step: 0 },
+  on_hold: { label: 'In de wacht', tone: 'amber', step: 0 },
+  in_production: { label: 'In productie', tone: 'default', step: 1 },
+  partially_shipped: { label: 'Deels verzonden', tone: 'default', step: 2 },
+  shipped: { label: 'Verzonden', tone: 'green', step: 2 },
+  fulfilled: { label: 'Verzonden', tone: 'green', step: 2 },
+  completed: { label: 'Afgerond', tone: 'green', step: 3 },
+  delivered: { label: 'Bezorgd', tone: 'green', step: 3 },
+  cancelled: { label: 'Geannuleerd', tone: 'red', step: 0 },
+  failed: { label: 'Vraagt aandacht', tone: 'red', step: 0 },
+  fulfillment_failed: { label: 'Vraagt aandacht', tone: 'red', step: 0 },
 }
 
 export function statusMeta(status: string): StatusMeta {

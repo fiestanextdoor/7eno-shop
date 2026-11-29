@@ -41,7 +41,7 @@ export default function FilterBar({ filters, sort, sortOptions = [], controls, r
   const sortControl = (id: string) =>
     sortOptions.length > 0 ? (
       <div className={styles.sort}>
-        <label htmlFor={id} className={styles.sortLabel}>Sort</label>
+        <label htmlFor={id} className={styles.sortLabel}>Sorteren</label>
         <select id={id} className={styles.select} value={sort} onChange={(e) => onSort(e.target.value)}>
           {sortOptions.map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
@@ -120,8 +120,8 @@ export default function FilterBar({ filters, sort, sortOptions = [], controls, r
           footer={
             <Button size="lg" className={styles.showResults} onClick={() => setOpen(false)}>
               {typeof resultCount === 'number'
-                ? `Show ${resultCount} ${resultCount === 1 ? 'result' : 'results'}`
-                : 'Done'}
+                ? `Toon ${resultCount} ${resultCount === 1 ? 'resultaat' : 'resultaten'}`
+                : 'Klaar'}
             </Button>
           }
         >

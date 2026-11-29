@@ -9,13 +9,13 @@ const ff = (status: string, provider = 'printful'): Fulfillment => ({
 
 describe('statusMeta', () => {
   test('shipped is green at step 2', () => {
-    expect(statusMeta('shipped')).toEqual({ label: 'Shipped', tone: 'green', step: 2 })
+    expect(statusMeta('shipped')).toEqual({ label: 'Verzonden', tone: 'green', step: 2 })
   })
   test('in_production is default at step 1', () => {
-    expect(statusMeta('in_production')).toEqual({ label: 'In production', tone: 'default', step: 1 })
+    expect(statusMeta('in_production')).toEqual({ label: 'In productie', tone: 'default', step: 1 })
   })
   test('delivered is green at step 3', () => {
-    expect(statusMeta('delivered')).toEqual({ label: 'Delivered', tone: 'green', step: 3 })
+    expect(statusMeta('delivered')).toEqual({ label: 'Bezorgd', tone: 'green', step: 3 })
   })
   test('on_hold is amber', () => {
     expect(statusMeta('on_hold').tone).toBe('amber')
@@ -27,14 +27,14 @@ describe('statusMeta', () => {
 
 describe('deriveOrderStatus', () => {
   test('empty fulfillments falls back to top-level status', () => {
-    expect(deriveOrderStatus([], 'processing').label).toBe('Processing')
+    expect(deriveOrderStatus([], 'processing').label).toBe('In behandeling')
   })
   test('picks the least-advanced fulfillment (multi-provider)', () => {
     const r = deriveOrderStatus([ff('shipped'), ff('in_production', 'printify')], 'processing')
-    expect(r.label).toBe('In production')
+    expect(r.label).toBe('In productie')
   })
   test('all shipped → shipped', () => {
-    expect(deriveOrderStatus([ff('shipped'), ff('shipped', 'printify')], 'processing').label).toBe('Shipped')
+    expect(deriveOrderStatus([ff('shipped'), ff('shipped', 'printify')], 'processing').label).toBe('Verzonden')
   })
   test('any failed → needs attention (red)', () => {
     expect(deriveOrderStatus([ff('failed'), ff('shipped', 'printify')], 'processing').tone).toBe('red')
@@ -43,15 +43,15 @@ describe('deriveOrderStatus', () => {
     expect(deriveOrderStatus([ff('processing')], 'fulfillment_failed').tone).toBe('red')
   })
   test('all cancelled → cancelled', () => {
-    expect(deriveOrderStatus([ff('cancelled')], 'processing').label).toBe('Cancelled')
+    expect(deriveOrderStatus([ff('cancelled')], 'processing').label).toBe('Geannuleerd')
   })
   test('cancelled + active → ignores cancelled part', () => {
-    expect(deriveOrderStatus([ff('cancelled'), ff('shipped', 'printify')], 'processing').label).toBe('Shipped')
+    expect(deriveOrderStatus([ff('cancelled'), ff('shipped', 'printify')], 'processing').label).toBe('Verzonden')
   })
 })
 
 test('STEP_LABELS has the four progression steps', () => {
-  expect(STEP_LABELS).toEqual(['Ordered', 'In production', 'Shipped', 'Delivered'])
+  expect(STEP_LABELS).toEqual(['Besteld', 'In productie', 'Verzonden', 'Bezorgd'])
 })
 
 describe('statusRank / isTerminalStatus', () => {

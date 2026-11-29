@@ -23,16 +23,16 @@ const ITEMS: ColourSibling[] = [
 describe('ColourSiblings', () => {
   it('links to the other colours and names the current one', () => {
     render(<ColourSiblings items={ITEMS} />)
-    expect(screen.getByText('Colour')).toBeInTheDocument()
+    expect(screen.getByText('Kleur')).toBeInTheDocument()
     expect(screen.getByText('Mocha')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Rose Red' })).toHaveAttribute('href', '/shop/olympn-sport-oversized-hoodie-rose-red')
-    expect(screen.getByRole('img', { name: 'Mocha, selected' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Mocha, gekozen' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Mocha/ })).toBeNull()
   })
 
   it('keeps a sold-out colour reachable and says so', () => {
     render(<ColourSiblings items={ITEMS} />)
-    const pistachio = screen.getByRole('link', { name: 'Pistachio, sold out' })
+    const pistachio = screen.getByRole('link', { name: 'Pistachio, uitverkocht' })
     expect(pistachio).toHaveAttribute('data-sold-out', 'true')
     expect(pistachio).toHaveAttribute('href', '/shop/olympn-sport-oversized-hoodie-pistachio')
   })

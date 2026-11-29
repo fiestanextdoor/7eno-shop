@@ -43,7 +43,7 @@ export default function ShopBrowser({ tiles, drops, collection }: ShopBrowserPro
   // Filtering on a drop that has not opened yet: point to its waitlist.
   const upcomingDrop = drops.find((d) => d.id === query.collection && d.status === 'upcoming')
   const emptyLink = upcomingDrop
-    ? { href: `/collections/${upcomingDrop.slug}`, label: 'See the drop and join the waitlist' }
+    ? { href: `/collections/${upcomingDrop.slug}`, label: 'Bekijk de drop en meld je aan' }
     : null
 
   const href = collection ? { base: collection.basePath, withCollection: false } : {}
@@ -65,7 +65,7 @@ export default function ShopBrowser({ tiles, drops, collection }: ShopBrowserPro
         sort={query.sort}
         sortOptions={buildSortOptions(query, href)}
         tiles={visible}
-        emptyMessage="No pieces match these filters yet."
+        emptyMessage="Geen producten gevonden met deze filters."
         emptyLink={emptyLink}
         onNavigate={navigate}
       />

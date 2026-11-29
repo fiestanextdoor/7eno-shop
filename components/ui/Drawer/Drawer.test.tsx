@@ -3,7 +3,7 @@ import Drawer from './Drawer'
 
 function renderDrawer(open: boolean, onClose = jest.fn()) {
   render(
-    <Drawer open={open} onClose={onClose} side="left" title="Filters" footer={<button type="button">Show 4 results</button>}>
+    <Drawer open={open} onClose={onClose} side="left" title="Filters" footer={<button type="button">Toon 4 resultaten</button>}>
       <a href="#tees">Tees</a>
     </Drawer>
   )
@@ -19,13 +19,13 @@ describe('Drawer', () => {
 
   it('focuses the close button first when opened', () => {
     renderDrawer(true)
-    expect(screen.getByRole('button', { name: 'Close filters' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Sluiten' })).toHaveFocus()
   })
 
   it('closes on Escape, on the close button and on the backdrop', () => {
     const onClose = renderDrawer(true)
     fireEvent.keyDown(document, { key: 'Escape' })
-    fireEvent.click(screen.getByRole('button', { name: 'Close filters' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
     fireEvent.click(screen.getByTestId('drawer-backdrop'))
     expect(onClose).toHaveBeenCalledTimes(3)
   })
@@ -48,9 +48,9 @@ describe('Drawer', () => {
 
   it('keeps Tab inside the panel', () => {
     renderDrawer(true)
-    screen.getByRole('button', { name: 'Show 4 results' }).focus()
+    screen.getByRole('button', { name: 'Toon 4 resultaten' }).focus()
     fireEvent.keyDown(document, { key: 'Tab' })
-    expect(screen.getByRole('button', { name: 'Close filters' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Sluiten' })).toHaveFocus()
   })
 
   it('is inert and out of the accessibility tree when closed', () => {

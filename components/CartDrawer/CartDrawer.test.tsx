@@ -20,44 +20,44 @@ function openWith(items: CartItem[]) {
 }
 
 const row = (label: string) => screen.getByText(label).parentElement as HTMLElement
-const quantity = () => screen.getByRole('group', { name: `Quantity of ${NAME}` })
+const quantity = () => screen.getByRole('group', { name: `Aantal ${NAME}` })
 
 describe('CartDrawer', () => {
   it('is a labelled dialog with the line, the subtotal and the checkout link', () => {
     openWith([item()])
-    expect(screen.getByRole('dialog', { name: 'Cart' })).toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'Winkelwagen' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: NAME })).toHaveAttribute('href', '/shop/olympn-sport-oversized-hoodie-mocha')
-    expect(screen.getByText('Size M')).toBeInTheDocument()
-    expect(row('Subtotal')).toHaveTextContent('€45.00')
-    expect(screen.getByRole('link', { name: 'Checkout' })).toHaveAttribute('href', '/checkout')
+    expect(screen.getByText('Maat M')).toBeInTheDocument()
+    expect(row('Subtotaal')).toHaveTextContent('€45,00')
+    expect(screen.getByRole('link', { name: 'Afrekenen' })).toHaveAttribute('href', '/checkout')
   })
 
   it('shows how far the order is from free shipping', () => {
     openWith([item()])
-    expect(screen.getByRole('progressbar', { name: 'Progress to free shipping' }).previousElementSibling).toHaveTextContent('€30.00 away from free shipping.')
-    expect(screen.getByRole('progressbar', { name: 'Progress to free shipping' })).toHaveAttribute('aria-valuenow', '60')
+    expect(screen.getByRole('progressbar', { name: 'Voortgang naar gratis verzending' }).previousElementSibling).toHaveTextContent('€30,00 tot gratis verzending.')
+    expect(screen.getByRole('progressbar', { name: 'Voortgang naar gratis verzending' })).toHaveAttribute('aria-valuenow', '60')
   })
 
   it('updates the line, the subtotal and the free-shipping line on plus', () => {
     openWith([item()])
-    fireEvent.click(within(quantity()).getByRole('button', { name: 'Increase quantity' }))
+    fireEvent.click(within(quantity()).getByRole('button', { name: 'Aantal verhogen' }))
     expect(quantity()).toHaveTextContent('2')
-    expect(screen.getByText('Free shipping unlocked.')).toBeInTheDocument()
-    expect(row('Subtotal')).toHaveTextContent('€90.00')
-    expect(screen.getByRole('progressbar', { name: 'Progress to free shipping' })).toHaveAttribute('aria-valuenow', '100')
+    expect(screen.getByText('Je verzending is gratis.')).toBeInTheDocument()
+    expect(row('Subtotaal')).toHaveTextContent('€90,00')
+    expect(screen.getByRole('progressbar', { name: 'Voortgang naar gratis verzending' })).toHaveAttribute('aria-valuenow', '100')
   })
 
   it('removes the line when minus is pressed on a single piece', () => {
     openWith([item()])
-    fireEvent.click(within(quantity()).getByRole('button', { name: 'Decrease quantity' }))
+    fireEvent.click(within(quantity()).getByRole('button', { name: 'Aantal verlagen' }))
     expect(useCartStore.getState().items).toEqual([])
-    expect(screen.getByText('Your cart is empty.')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Shop the drops' })).toHaveAttribute('href', '/shop')
+    expect(screen.getByText('Je winkelwagen is leeg.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Naar de shop' })).toHaveAttribute('href', '/shop')
   })
 
   it('stops at 100 pieces, the checkout limit', () => {
     openWith([item({ quantity: 100 })])
-    const plus = within(quantity()).getByRole('button', { name: 'Increase quantity' })
+    const plus = within(quantity()).getByRole('button', { name: 'Aantal verhogen' })
     expect(plus).toBeDisabled()
     fireEvent.click(plus)
     expect(useCartStore.getState().items[0].quantity).toBe(100)
@@ -65,13 +65,13 @@ describe('CartDrawer', () => {
 
   it('removes a line with its remove button', () => {
     openWith([item(), item({ variantId: 'v2', variantName: `${NAME} / L` })])
-    fireEvent.click(screen.getAllByRole('button', { name: `Remove ${NAME}` })[0])
+    fireEvent.click(screen.getAllByRole('button', { name: `${NAME} verwijderen` })[0])
     expect(useCartStore.getState().items.map((i) => i.variantId)).toEqual(['v2'])
   })
 
   it('closes with the close button and with Escape', () => {
     openWith([item()])
-    fireEvent.click(screen.getByRole('button', { name: 'Close cart' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
     expect(useCartStore.getState().isCartOpen).toBe(false)
     act(() => useCartStore.setState({ isCartOpen: true }))
     fireEvent.keyDown(document, { key: 'Escape' })

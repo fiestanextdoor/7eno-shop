@@ -27,7 +27,7 @@ const DESKTOP_COLUMNS = 4
 
 /** FilterBar plus the 2px-gap grid: four per row from 768px, two below. */
 export default function ShopView({
-  filters, sort, sortOptions, tiles, emptyMessage = 'Nothing here yet.', emptyLink = null, onNavigate,
+  filters, sort, sortOptions, tiles, emptyMessage = 'Hier staat nog niets.', emptyLink = null, onNavigate,
 }: ShopViewProps) {
   const [quickTile, setQuickTile] = useState<TileProduct | null>(null)
   return (

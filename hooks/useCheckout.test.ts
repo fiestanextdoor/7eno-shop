@@ -82,12 +82,12 @@ describe('useCheckout payment', () => {
   })
 
   it('shows the server error, for example the 409 for a product outside a live drop', async () => {
-    fetchMock.mockResolvedValue(respond(409, { error: 'One or more products are not available' }))
+    fetchMock.mockResolvedValue(respond(409, { error: 'Een of meer producten zijn niet verkrijgbaar.' }))
     const { result } = setup()
     fillAddress(result)
     act(() => result.current.changeAgreed(true))
     await act(async () => { await result.current.pay() })
-    expect(result.current.payError).toBe('One or more products are not available')
+    expect(result.current.payError).toBe('Een of meer producten zijn niet verkrijgbaar.')
     expect(redirect).not.toHaveBeenCalled()
   })
 
@@ -97,7 +97,7 @@ describe('useCheckout payment', () => {
     fillAddress(result)
     act(() => result.current.changeAgreed(true))
     await act(async () => { await result.current.pay() })
-    expect(result.current.payError).toBe('Could not start checkout. Please try again.')
+    expect(result.current.payError).toBe('Afrekenen lukte niet. Probeer het opnieuw.')
   })
 
   it('reports a network error and clears it when the form changes', async () => {
@@ -106,7 +106,7 @@ describe('useCheckout payment', () => {
     fillAddress(result)
     act(() => result.current.changeAgreed(true))
     await act(async () => { await result.current.pay() })
-    expect(result.current.payError).toBe('Network error. Please try again.')
+    expect(result.current.payError).toBe('Geen verbinding. Probeer het opnieuw.')
     expect(result.current.payLoading).toBe(false)
     act(() => result.current.updateField('line2', 'Bus 2'))
     expect(result.current.payError).toBeNull()
@@ -128,7 +128,7 @@ describe('useCheckout discount code', () => {
     await act(async () => { await result.current.applyPromo() })
     expect(fetchMock).toHaveBeenCalledWith('/api/promo/validate', expect.objectContaining({ body: JSON.stringify({ code: '7eno-zgsea' }) }))
     expect(result.current.promo).toEqual({ code: '7ENO-ZGSEA', percentOff: 15, freeShipping: true })
-    expect(result.current.promoMsg).toEqual({ type: 'success', text: 'Code 7ENO-ZGSEA applied: 15% off and free shipping.' })
+    expect(result.current.promoMsg).toEqual({ type: 'success', text: 'Code 7ENO-ZGSEA toegepast: 15% korting en gratis verzending.' })
 
     fetchMock.mockResolvedValueOnce(respond(200, { url: 'https://checkout.stripe.test/s/2' }))
     fillAddress(result)
@@ -138,13 +138,13 @@ describe('useCheckout discount code', () => {
   })
 
   it('asks a guest to log in on 401', async () => {
-    fetchMock.mockResolvedValue(respond(401, { error: 'Create an account or log in to use this discount code.' }))
+    fetchMock.mockResolvedValue(respond(401, { error: 'Log in of maak een account aan om deze kortingscode te gebruiken.' }))
     const { result } = setup()
     act(() => result.current.changePromoInput('MAARDANWEL'))
     await act(async () => { await result.current.applyPromo() })
     expect(result.current.promo).toBeNull()
     expect(result.current.promoNeedsLogin).toBe(true)
-    expect(result.current.promoMsg).toEqual({ type: 'error', text: 'Create an account or log in to use this discount code.' })
+    expect(result.current.promoMsg).toEqual({ type: 'error', text: 'Log in of maak een account aan om deze kortingscode te gebruiken.' })
   })
 
   it('keeps an applied code on a network error', async () => {
@@ -155,7 +155,7 @@ describe('useCheckout discount code', () => {
     fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'))
     await act(async () => { await result.current.applyPromo() })
     expect(result.current.promo?.code).toBe('MAARDANWEL')
-    expect(result.current.promoMsg).toEqual({ type: 'error', text: 'Network error. Please try again.' })
+    expect(result.current.promoMsg).toEqual({ type: 'error', text: 'Geen verbinding. Probeer het opnieuw.' })
     expect(result.current.promoLoading).toBe(false)
   })
 
@@ -172,7 +172,7 @@ describe('useCheckout discount code', () => {
   })
 
   it('clears the message when the code is edited', async () => {
-    fetchMock.mockResolvedValue(respond(400, { error: 'This discount code is not valid.' }))
+    fetchMock.mockResolvedValue(respond(400, { error: 'Deze kortingscode is niet geldig.' }))
     const { result } = setup()
     act(() => result.current.changePromoInput('NOPE'))
     await act(async () => { await result.current.applyPromo() })

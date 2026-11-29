@@ -84,13 +84,13 @@ describe('product page metadata', () => {
   it('keeps a teaser product page out of the index and names its drop', async () => {
     const meta = await generateMetadata(params('olympn-sport-oversized-hoodie-mocha'))
     expect(meta.robots).toEqual({ index: false, follow: true, googleBot: { index: false, follow: true } })
-    expect(meta.description).toContain('OLYMPN Sport collection')
+    expect(meta.description).toContain('collectie OLYMPN Sport')
   })
 
   it('leaves a live product page indexable', async () => {
     const meta = await generateMetadata(params('olympian-tee-sand-unisex'))
     expect(meta.robots).toBeUndefined()
-    expect(meta.description).toContain('Olympian collection')
+    expect(meta.description).toContain('collectie Olympian')
   })
 })
 
@@ -113,7 +113,7 @@ describe('product page', () => {
     render(await ProductPage(params('olympn-sport-oversized-hoodie-mocha')))
     const view = document.querySelector('[data-testid="product-view"]')
     expect(view).toHaveAttribute('data-purchasable', 'false')
-    expect(view).toHaveAttribute('data-release', '1 November 2026 at 12:00 CET')
+    expect(view).toHaveAttribute('data-release', '1 november 2026 om 12:00 CET')
     expect(jsonLd('Product').offers).toBeUndefined()
     const rendered = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
       .map((s) => s.textContent ?? '')

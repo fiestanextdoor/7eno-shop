@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <main className={styles.page}>
+      <main className={styles.page} lang="en">
         <div className={styles.inner}>
           <h1 className={styles.title}>Terms &amp; Conditions</h1>
           <p className={styles.meta}>Last updated: May 2026</p>

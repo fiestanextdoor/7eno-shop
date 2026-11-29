@@ -35,25 +35,25 @@ const push = jest.fn()
 
 const FILTERS: FilterGroup[] = [
   {
-    label: 'Collection',
+    label: 'Collectie',
     items: [
-      { label: 'All', href: '/shop?category=hoodies', active: false },
+      { label: 'Alle', href: '/shop?category=hoodies', active: false },
       { label: 'OLYMPN Sport', href: '/shop?collection=olympn-sport&category=hoodies', active: true },
       { label: 'Olympian', href: '/shop?collection=olympian&category=hoodies', active: false },
     ],
   },
   {
-    label: 'Category',
+    label: 'Categorie',
     items: [
-      { label: 'All', href: '/shop?collection=olympn-sport', active: false },
+      { label: 'Alle', href: '/shop?collection=olympn-sport', active: false },
       { label: 'Hoodies', href: '/shop?collection=olympn-sport&category=hoodies', active: true },
     ],
   },
 ]
 
 const SORT_OPTIONS: SortOption[] = [
-  { value: 'featured', label: 'Featured', href: '/shop?collection=olympn-sport&category=hoodies' },
-  { value: 'price-asc', label: 'Price, low to high', href: '/shop?collection=olympn-sport&category=hoodies&sort=price-asc' },
+  { value: 'featured', label: 'Aanbevolen', href: '/shop?collection=olympn-sport&category=hoodies' },
+  { value: 'price-asc', label: 'Prijs, laag naar hoog', href: '/shop?collection=olympn-sport&category=hoodies&sort=price-asc' },
 ]
 
 beforeEach(() => {
@@ -73,7 +73,7 @@ describe('FilterBar', () => {
 
   it('navigates when the sort changes, without jumping to the top', () => {
     render(<FilterBar filters={FILTERS} sort="featured" sortOptions={SORT_OPTIONS} />)
-    const [select] = screen.getAllByRole('combobox', { name: 'Sort' })
+    const [select] = screen.getAllByRole('combobox', { name: 'Sorteren' })
     fireEvent.change(select, { target: { value: 'price-asc' } })
     expect(push).toHaveBeenCalledWith('/shop?collection=olympn-sport&category=hoodies&sort=price-asc', { scroll: false })
   })
@@ -83,7 +83,7 @@ describe('FilterBar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Filters (2)' }))
     const dialog = screen.getByRole('dialog', { name: 'Filters' })
     expect(dialog.closest('[data-open]')).toHaveAttribute('data-open', 'true')
-    expect(within(dialog).getByRole('button', { name: 'Show 4 results' })).toBeInTheDocument()
+    expect(within(dialog).getByRole('button', { name: 'Toon 4 resultaten' })).toBeInTheDocument()
     fireEvent.click(within(dialog).getByRole('link', { name: 'Olympian' }))
     expect(dialog.closest('[data-open]')).toHaveAttribute('data-open', 'false')
   })

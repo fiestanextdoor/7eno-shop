@@ -73,7 +73,7 @@ export default async function ShopPage({ searchParams }: Props) {
   ])
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang="nl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <Suspense fallback={null}>

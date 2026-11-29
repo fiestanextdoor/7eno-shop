@@ -25,18 +25,18 @@ function FreeShippingProgress({ total }: { total: number }) {
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M2 7.5l3.2 3L12 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
             </svg>
-            Free shipping unlocked.
+            Je verzending is gratis.
           </>
         ) : (
           <>
-            <strong className={styles.amount}>{formatEuro(remaining)}</strong> away from free shipping.
+            Nog <strong className={styles.amount}>{formatEuro(remaining)}</strong> tot gratis verzending.
           </>
         )}
       </p>
       <div
         className={styles.track}
         role="progressbar"
-        aria-label="Progress to free shipping"
+        aria-label="Voortgang naar gratis verzending"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
@@ -89,28 +89,28 @@ export default function CartDrawer() {
       <div className={styles.footer}>
         {bundleDiscountCents > 0 && (
           <p className={styles.row}>
-            <span>Combi-deal discount</span>
+            <span>Combikorting</span>
             <span className={styles.amount}>-{formatEuro(bundleDiscountCents / 100)}</span>
           </p>
         )}
         <p className={styles.row}>
-          <span>Subtotal</span>
+          <span>Subtotaal</span>
           <span className={styles.amount}>{formatEuro(discountedTotal)}</span>
         </p>
-        <p className={styles.note}>Taxes included. Shipping is calculated at checkout.</p>
+        <p className={styles.note}>Inclusief btw. Verzendkosten zie je bij het afrekenen.</p>
         <a href="/checkout" className={`${buttonClasses('primary', 'lg')} ${styles.checkout}`} onClick={closeCart}>
-          Checkout
+          Afrekenen
         </a>
       </div>
     ) : undefined
 
   return (
-    <Drawer open={isOpen} onClose={closeCart} side="right" title="Cart" closeLabel="Close cart" footer={footer}>
+    <Drawer open={isOpen} onClose={closeCart} side="right" title="Winkelwagen" closeLabel="Sluiten" footer={footer}>
       {items.length === 0 ? (
         <div className={styles.empty}>
-          <p className={styles.emptyText}>Your cart is empty.</p>
+          <p className={styles.emptyText}>Je winkelwagen is leeg.</p>
           <Link href="/shop" className={buttonClasses('ghost')} onClick={closeCart}>
-            Shop the drops
+            Naar de shop
           </Link>
         </div>
       ) : (

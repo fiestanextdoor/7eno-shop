@@ -113,15 +113,15 @@ export function useCheckout(items: CartItem[], { redirect = goTo }: UseCheckoutO
         setPromo({ code: data.code, percentOff: data.percentOff, freeShipping: Boolean(data.freeShipping) })
         setPromoMsg({
           type: 'success',
-          text: `Code ${data.code} applied: ${data.percentOff}% off${data.freeShipping ? ' and free shipping' : ''}.`,
+          text: `Code ${data.code} toegepast: ${data.percentOff}% korting${data.freeShipping ? ' en gratis verzending' : ''}.`,
         })
       } else {
         setPromo(null)
         setPromoNeedsLogin(res.status === 401)
-        setPromoMsg({ type: 'error', text: data.error ?? 'Could not apply this code.' })
+        setPromoMsg({ type: 'error', text: data.error ?? 'Deze code kon niet worden toegepast.' })
       }
     } catch {
-      setPromoMsg({ type: 'error', text: 'Network error. Please try again.' })
+      setPromoMsg({ type: 'error', text: 'Geen verbinding. Probeer het opnieuw.' })
     } finally {
       setPromoLoading(false)
     }
@@ -148,10 +148,10 @@ export function useCheckout(items: CartItem[], { redirect = goTo }: UseCheckoutO
       if (data.url) {
         redirect(data.url)
       } else {
-        setPayError(data.error ?? 'Could not start checkout. Please try again.')
+        setPayError(data.error ?? 'Afrekenen lukte niet. Probeer het opnieuw.')
       }
     } catch {
-      setPayError('Network error. Please try again.')
+      setPayError('Geen verbinding. Probeer het opnieuw.')
     } finally {
       setPayLoading(false)
     }

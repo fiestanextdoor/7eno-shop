@@ -23,11 +23,11 @@ export async function POST(req: NextRequest) {
     address = body.address
     promoCode = body.promoCode
   } catch {
-    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
+    return NextResponse.json({ error: 'Ongeldig verzoek.' }, { status: 400 })
   }
 
   if (!Array.isArray(items) || items.length === 0) {
-    return NextResponse.json({ error: 'Cart is empty' }, { status: 400 })
+    return NextResponse.json({ error: 'Je winkelwagen is leeg.' }, { status: 400 })
   }
 
   // Validate identifiers and quantities. Prices, currency and shipping cost are
@@ -36,13 +36,13 @@ export async function POST(req: NextRequest) {
   for (const item of items) {
     if (typeof item.variantId !== 'string' || typeof item.productId !== 'string'
       || item.variantId === '' || item.productId === '') {
-      return NextResponse.json({ error: 'Invalid item' }, { status: 400 })
+      return NextResponse.json({ error: 'Ongeldig artikel.' }, { status: 400 })
     }
     if (item.provider !== 'printful' && item.provider !== 'printify') {
-      return NextResponse.json({ error: 'Invalid item provider' }, { status: 400 })
+      return NextResponse.json({ error: 'Ongeldig artikel.' }, { status: 400 })
     }
     if (!Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 100) {
-      return NextResponse.json({ error: 'Invalid item quantity' }, { status: 400 })
+      return NextResponse.json({ error: 'Ongeldig aantal.' }, { status: 400 })
     }
   }
 
@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
     }
   } catch (err) {
     console.error('[Checkout] Failed to resolve product prices:', err)
-    return NextResponse.json({ error: 'Could not verify product prices' }, { status: 502 })
+    return NextResponse.json({ error: 'De prijzen konden niet worden gecontroleerd. Probeer het opnieuw.' }, { status: 502 })
   }
 
   // Build line items and the cart metadata from server-trusted data only.
@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
     const found = variantLookup.get(`${item.provider}:${item.variantId}`)
     if (!found) {
       return NextResponse.json(
-        { error: 'One or more products are no longer available' },
+        { error: 'Een of meer producten zijn niet meer verkrijgbaar.' },
         { status: 400 }
       )
     }
@@ -110,14 +110,14 @@ export async function POST(req: NextRequest) {
     const drop = matchDrop({ id: found.variant.productId, provider: found.variant.provider, name: found.productName })
     if (!isPurchasable(drop, now, { preview })) {
       return NextResponse.json(
-        { error: 'One or more products are not available' },
+        { error: 'Een of meer producten zijn niet verkrijgbaar.' },
         { status: 409 }
       )
     }
 
     const unitAmount = found.variant.priceCents
     if (!Number.isFinite(unitAmount) || unitAmount <= 0) {
-      return NextResponse.json({ error: 'Product price unavailable' }, { status: 502 })
+      return NextResponse.json({ error: 'De prijs van een product is niet beschikbaar.' }, { status: 502 })
     }
 
     // Assert a single currency across the whole cart, so the bundle coupon's
@@ -127,7 +127,7 @@ export async function POST(req: NextRequest) {
     if (cartMeta.length === 0) {
       currency = itemCurrency
     } else if (itemCurrency !== currency) {
-      return NextResponse.json({ error: 'Mixed-currency cart is not supported' }, { status: 502 })
+      return NextResponse.json({ error: 'Een winkelwagen met meerdere valuta kan niet worden afgerekend.' }, { status: 502 })
     }
     subtotalCents += unitAmount * item.quantity
 
@@ -174,7 +174,7 @@ export async function POST(req: NextRequest) {
   // Stripe metadata values are limited to 500 characters.
   if (cartJson.length > 500) {
     return NextResponse.json(
-      { error: 'Cart too large. Please reduce the number of items or contact support.' },
+      { error: 'Je winkelwagen is te groot. Haal artikelen weg of mail info@7eno.shop.' },
       { status: 400 }
     )
   }
@@ -207,17 +207,17 @@ export async function POST(req: NextRequest) {
   if (typeof promoCode === 'string' && promoCode.trim() !== '') {
     const promo = findPromoCode(promoCode)
     if (!promo) {
-      return NextResponse.json({ error: 'This discount code is not valid.' }, { status: 400 })
+      return NextResponse.json({ error: 'Deze kortingscode is niet geldig.' }, { status: 400 })
     }
     if (bundleMembers.length > 0) {
       return NextResponse.json(
-        { error: "Discount codes can't be combined with bundle deals." },
+        { error: 'Kortingscodes kun je niet combineren met combi-deals.' },
         { status: 400 }
       )
     }
     if (!user) {
       return NextResponse.json(
-        { error: 'Create an account or log in to use this discount code.' },
+        { error: 'Log in of maak een account aan om deze kortingscode te gebruiken.' },
         { status: 401 }
       )
     }
@@ -229,7 +229,7 @@ export async function POST(req: NextRequest) {
       .maybeSingle()
     if (redeemed) {
       return NextResponse.json(
-        { error: 'You have already used this discount code.' },
+        { error: 'Je hebt deze kortingscode al gebruikt.' },
         { status: 409 }
       )
     }
@@ -307,6 +307,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: session.url })
   } catch (err) {
     console.error('[Stripe] checkout session creation failed:', err)
-    return NextResponse.json({ error: 'Failed to create checkout session' }, { status: 500 })
+    return NextResponse.json({ error: 'Afrekenen lukte niet. Probeer het opnieuw.' }, { status: 500 })
   }
 }

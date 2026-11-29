@@ -25,7 +25,7 @@ function isBlank(value: unknown): boolean {
 
 export function parseWaitlistBody(body: unknown): WaitlistParse {
   if (body === null || typeof body !== 'object') {
-    return { ok: false, reason: 'invalid', error: 'Invalid request' }
+    return { ok: false, reason: 'invalid', error: 'Ongeldig verzoek.' }
   }
   const input = body as Record<string, unknown>
 
@@ -34,14 +34,14 @@ export function parseWaitlistBody(body: unknown): WaitlistParse {
 
   const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : ''
   if (email.length === 0 || email.length > 254 || !EMAIL.test(email)) {
-    return { ok: false, reason: 'invalid', error: 'Enter a valid email address.' }
+    return { ok: false, reason: 'invalid', error: 'Vul een geldig e-mailadres in.' }
   }
 
   const rawDrop = input.dropId
   let dropId: string | null = null
   if (!isBlank(rawDrop)) {
     if (typeof rawDrop !== 'string' || !DROPS.some((d) => d.id === rawDrop)) {
-      return { ok: false, reason: 'invalid', error: 'Unknown drop.' }
+      return { ok: false, reason: 'invalid', error: 'Onbekende drop.' }
     }
     dropId = rawDrop
   }
@@ -50,7 +50,7 @@ export function parseWaitlistBody(body: unknown): WaitlistParse {
   let productSlug: string | null = null
   if (!isBlank(rawSlug)) {
     if (typeof rawSlug !== 'string' || rawSlug.length > 120 || !SLUG.test(rawSlug)) {
-      return { ok: false, reason: 'invalid', error: 'Unknown product.' }
+      return { ok: false, reason: 'invalid', error: 'Onbekend product.' }
     }
     productSlug = rawSlug
   }

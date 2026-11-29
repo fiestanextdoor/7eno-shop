@@ -10,7 +10,7 @@ export interface ProductTileProps {
   eager?: boolean
   /** h2 when the tiles sit directly under the page h1 (shop, collections). */
   headingLevel?: 'h2' | 'h3'
-  /** Given, and the tile carries quick-add data: an "Add to cart" button opens the quick-add dialog. */
+  /** Given, and the tile carries quick-add data: an "In winkelwagen" button opens the quick-add dialog. */
   onQuickAdd?(): void
 }
 
@@ -55,8 +55,8 @@ export default function ProductTile({ product, eager = false, headingLevel = 'h3
           className={styles.quick}
           onClick={onQuickAdd}
           aria-haspopup="dialog"
-          aria-label={`Add ${product.name} to cart`}
-          title="Add to cart"
+          aria-label={`${product.name} in winkelwagen`}
+          title="In winkelwagen"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />

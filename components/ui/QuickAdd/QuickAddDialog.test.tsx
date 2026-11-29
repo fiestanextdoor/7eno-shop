@@ -13,7 +13,7 @@ function variant(id: string, size: string, inStock = true): NormalizedVariant {
 
 function tile(slug: string, name: string, extra: Partial<TileProduct> = {}): TileProduct {
   return {
-    slug, href: `/shop/${slug}`, name, image: null, imageAlt: name, price: '€34.95', badges: [], note: null,
+    slug, href: `/shop/${slug}`, name, image: null, imageAlt: name, price: '€34,95', badges: [], note: null,
     dropId: 'olympian', category: 'tees', priceCents: 3495,
     quick: {
       provider: 'printful', productId: slug, variants: [variant(`${slug}-s`, 'S'), variant(`${slug}-m`, 'M'), variant(`${slug}-l`, 'L', false)],
@@ -44,13 +44,13 @@ describe('QuickAddDialog', () => {
     const onClose = jest.fn()
     render(<QuickAddDialog tile={SAND} tiles={[SAND, OCEAN]} onClose={onClose} onSwitch={jest.fn()} />)
     const dialog = screen.getByRole('dialog', { hidden: true })
-    expect(within(dialog).getByRole('button', { name: 'Select a size' })).toBeDisabled()
+    expect(within(dialog).getByRole('button', { name: 'Kies een maat' })).toBeDisabled()
     fireEvent.click(within(dialog).getByRole('radio', { name: 'M' }))
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Add to cart' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'In winkelwagen' }))
     expect(useCartStore.getState().items).toEqual([expect.objectContaining({ variantId: 'tee-sand-m', quantity: 1 })])
-    expect(within(dialog).getByText('Added to cart')).toBeInTheDocument()
-    expect(within(dialog).getByText('Size M')).toBeInTheDocument()
-    fireEvent.click(within(dialog).getByRole('button', { name: 'View cart' }))
+    expect(within(dialog).getByText('Toegevoegd aan winkelwagen')).toBeInTheDocument()
+    expect(within(dialog).getByText('Maat M')).toBeInTheDocument()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Bekijk winkelwagen' }))
     expect(onClose).toHaveBeenCalled()
     expect(useCartStore.getState().isCartOpen).toBe(true)
   })
@@ -67,7 +67,7 @@ describe('QuickAddDialog', () => {
   it('sends a sold-out piece to its page for the waitlist', () => {
     const soldOut = tile('tee-sand', 'Olympian Tee Sand Unisex', { quick: { ...SAND.quick!, soldOut: true } })
     render(<QuickAddDialog tile={soldOut} tiles={[soldOut]} onClose={jest.fn()} onSwitch={jest.fn()} />)
-    expect(screen.getByRole('link', { name: /Sold out/, hidden: true })).toHaveAttribute('href', '/shop/tee-sand')
-    expect(screen.queryByRole('button', { name: 'Add to cart', hidden: true })).toBeNull()
+    expect(screen.getByRole('link', { name: /Uitverkocht/, hidden: true })).toHaveAttribute('href', '/shop/tee-sand')
+    expect(screen.queryByRole('button', { name: 'In winkelwagen', hidden: true })).toBeNull()
   })
 })

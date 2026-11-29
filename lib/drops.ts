@@ -5,7 +5,7 @@ export type DropId = 'olympian' | 'olympn-sport'
 
 export interface Drop {
   id: DropId
-  /** 1, 2: shown as "Edition 02". */
+  /** 1, 2: shown as "Editie 02". */
   edition: number
   /** "OLYMPN Sport" */
   title: string
@@ -65,7 +65,7 @@ export const DROPS: readonly Drop[] = [
     match: { printfulSyncIds: [], namePrefixes: ['Olympian '] },
     hero: {
       image: '/olympian/olympian-teal-model.jpg',
-      alt: 'Model wearing the Olympian knitted tee in Ocean',
+      alt: 'Model in de Olympian knitted tee in Ocean',
       video: '/olympian-trailer.mp4',
       poster: '/olympian/hero-poster.jpg',
       lineup: [
@@ -76,7 +76,7 @@ export const DROPS: readonly Drop[] = [
       ],
     },
     intro:
-      'Ringer tees, knitted tees and backpacks in four colourways: Ocean, Coconut, Sand and Flamingo. Made to order.',
+      'Ringer tees, gebreide tees en rugzakken in vier kleuren: Ocean, Coconut, Sand en Flamingo.',
     waitlist: false,
     teaser: false,
     tone: 'light',
@@ -91,7 +91,7 @@ export const DROPS: readonly Drop[] = [
     match: { printfulSyncIds: [], namePrefixes: ['OLYMPN Sport '] },
     hero: {
       image: '/brand/model-dune.webp',
-      alt: 'Model wearing the OLYMPN Sport Relaxed Hoodie in Dune',
+      alt: 'Model in de OLYMPN Sport Relaxed Hoodie in Dune',
       video: '/brand/ad-dune.mp4',
       poster: '/brand/ad-dune-poster.jpg',
       lineup: [
@@ -106,7 +106,7 @@ export const DROPS: readonly Drop[] = [
       ],
     },
     intro:
-      'Oversized heavyweight and relaxed hoodies, eight pieces, finished with the OLYMPN SPORT gradient print. Made to order.',
+      'Twee hoodies, oversized en relaxed, elk in vier kleuren: acht stuks.',
     waitlist: true,
     teaser: true,
     tone: 'dark',
@@ -182,10 +182,10 @@ export function getDropBySlug(slug: string): Drop | null {
 }
 
 export function formatEdition(edition: number): string {
-  return `Edition ${String(edition).padStart(2, '0')}`
+  return `Editie ${String(edition).padStart(2, '0')}`
 }
 
-const DATE_TIME = new Intl.DateTimeFormat('en-GB', {
+const DATE_TIME = new Intl.DateTimeFormat('nl-NL', {
   timeZone: 'Europe/Amsterdam',
   day: 'numeric',
   month: 'long',
@@ -196,19 +196,19 @@ const DATE_TIME = new Intl.DateTimeFormat('en-GB', {
   timeZoneName: 'short',
 })
 
-const DAY = new Intl.DateTimeFormat('en-GB', {
+const DAY = new Intl.DateTimeFormat('nl-NL', {
   timeZone: 'Europe/Amsterdam',
   day: 'numeric',
   month: 'long',
   year: 'numeric',
 })
 
-/** "1 November 2026 at 12:00 CET": the static text next to every countdown. */
+/** "1 november 2026 om 12:00 CET": the static text next to every countdown. */
 export function formatDropDate(iso: string): string {
   return DATE_TIME.format(new Date(iso))
 }
 
-/** "1 November 2026" */
+/** "1 november 2026" */
 export function formatDropDay(iso: string): string {
   return DAY.format(new Date(iso))
 }

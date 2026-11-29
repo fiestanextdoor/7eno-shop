@@ -20,18 +20,18 @@ function reveal(id: string, selector: string) {
 }
 
 /**
- * Mobile "Add to cart" bar. Sticky at the bottom of the product block, so it
+ * Mobile "In winkelwagen" bar. Sticky at the bottom of the product block, so it
  * stops above the footer instead of covering it; hidden from 1024px, where
  * the buy panel itself is sticky.
  */
 export default function StickyBuyBar({ name, purchase, anchors }: StickyBuyBarProps) {
-  let label = purchase.added ? 'Added to cart' : 'Add to cart'
+  let label = purchase.added ? 'Toegevoegd aan winkelwagen' : 'In winkelwagen'
   let onClick: () => void = purchase.addToCart
   if (purchase.selectionSoldOut) {
-    label = 'Notify me'
+    label = 'Houd me op de hoogte'
     onClick = () => reveal(anchors.notify, 'input[type="email"]')
   } else if (purchase.needsSize) {
-    label = 'Select a size'
+    label = 'Kies een maat'
     onClick = () => reveal(anchors.sizes, '[role="radio"][tabindex="0"]')
   }
 

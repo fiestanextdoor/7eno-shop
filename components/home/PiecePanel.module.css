@@ -1,33 +1,29 @@
 .piece {
   display: grid;
-  gap: var(--l-grid-gap);
   align-content: start;
 }
 
 /* A flat ground instead of a white card: the piece sits on the page. */
-.lead,
-.colour {
+.lead {
   position: relative;
   display: block;
+  aspect-ratio: 4 / 5;
   background: var(--c-ground);
   overflow: hidden;
-}
-
-.lead {
-  aspect-ratio: 4 / 5;
 }
 
 .image {
   object-fit: contain;
 }
 
-/* Name and price on one line, straight under the large picture. */
+/* Under the picture, like a shop tile: name and price on one line, then the
+   swatches with the name of the colour on show. */
 .info {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s-4);
-  padding: var(--s-4) var(--l-gutter);
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-4) var(--l-gutter) var(--s-8);
 }
 
 .name {
@@ -50,49 +46,50 @@
   text-underline-offset: 6px;
 }
 
-.meta {
+.price {
   margin: 0;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .colours {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--l-grid-gap);
+  grid-column: 1;
+  display: flex;
+  gap: var(--s-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The colour on show carries a line under its picture. */
-.colour {
-  width: 100%;
-  aspect-ratio: 1;
+/* The swatch on show gets a ring, set off from the colour by the page ground. */
+.swatch {
+  display: block;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--c-border-strong);
   cursor: pointer;
 }
 
-.colour::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: var(--c-text);
-  opacity: 0;
+.swatch[aria-pressed='true'] {
+  outline: 2px solid var(--c-text);
+  outline-offset: 2px;
 }
 
-.colour[aria-pressed='true']::after {
-  opacity: 1;
+.colourName {
+  grid-column: 2;
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--c-text-muted);
+  white-space: nowrap;
 }
 
-.lead:focus-visible,
-.colour:focus-visible {
+.lead:focus-visible {
   outline: 2px solid var(--c-focus);
   outline-offset: -2px;
 }
 
+.swatch:focus-visible,
 .nameLink:focus-visible {
   outline: 2px solid var(--c-focus);
   outline-offset: 3px;

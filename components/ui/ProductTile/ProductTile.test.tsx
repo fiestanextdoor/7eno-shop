@@ -8,9 +8,9 @@ const tile: TileProduct = {
   name: 'OLYMPN Sport Oversized Hoodie Mocha',
   image: '/drops/olympn-sport/mocha.webp',
   imageAlt: 'OLYMPN Sport Oversized Hoodie Mocha',
-  price: '€64.95',
+  price: '€64,95',
   badges: ['coming'],
-  note: 'Drops 1 November 2026 at 12:00 CET',
+  note: 'Vanaf 1 november 2026 om 12:00 CET',
   dropId: 'olympn-sport',
   category: 'hoodies',
   priceCents: 6495,
@@ -40,9 +40,9 @@ describe('ProductTile', () => {
 
   it('shows price, badge and release note', () => {
     render(<ProductTile product={tile} />)
-    expect(screen.getByText('€64.95')).toBeInTheDocument()
-    expect(screen.getByText('Coming soon')).toBeInTheDocument()
-    expect(screen.getByText('Drops 1 November 2026 at 12:00 CET')).toBeInTheDocument()
+    expect(screen.getByText('€64,95')).toBeInTheDocument()
+    expect(screen.getByText('Binnenkort')).toBeInTheDocument()
+    expect(screen.getByText('Vanaf 1 november 2026 om 12:00 CET')).toBeInTheDocument()
   })
 
   it('keeps the 4:5 frame with a placeholder when there is no image', () => {
@@ -59,7 +59,7 @@ describe('ProductTile', () => {
     const { rerender } = render(<ProductTile product={tile} onQuickAdd={onQuickAdd} />)
     expect(screen.queryByRole('button')).toBeNull()
     rerender(<ProductTile product={{ ...tile, quick }} onQuickAdd={onQuickAdd} />)
-    const button = screen.getByRole('button', { name: `Add ${tile.name} to cart` })
+    const button = screen.getByRole('button', { name: `${tile.name} in winkelwagen` })
     expect(button.closest('a')).toBeNull()
     fireEvent.click(button)
     expect(onQuickAdd).toHaveBeenCalled()

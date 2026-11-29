@@ -57,7 +57,7 @@ function product(id: string, name: string, drop = olympian): ShopProduct {
 
 const TILE: TileProduct = {
   slug: 'olympian-tee-sand-unisex', href: '/shop/olympian-tee-sand-unisex', name: 'Olympian Tee Sand Unisex',
-  image: '/olympian/olympian-wheat-model.jpg', imageAlt: 'Olympian Tee Sand Unisex', price: '€34.95', badges: [], note: null, dropId: 'olympian', category: 'tees', priceCents: 3495,
+  image: '/olympian/olympian-wheat-model.jpg', imageAlt: 'Olympian Tee Sand Unisex', price: '€34,95', badges: [], note: null, dropId: 'olympian', category: 'tees', priceCents: 3495,
 }
 
 beforeEach(() => {
@@ -84,7 +84,7 @@ describe('/collections/[slug]', () => {
 
   it('gives every collection its own title and canonical', async () => {
     const meta = await generateMetadata(params('olympn-sport'))
-    expect(meta.title).toBe('OLYMPN Sport · Edition 02')
+    expect(meta.title).toBe('OLYMPN Sport · Editie 02')
     expect(meta.description).toBe(collectionDescription(sport))
     expect(meta.alternates?.canonical).toBe('/collections/olympn-sport')
   })
@@ -102,9 +102,9 @@ describe('/collections/[slug]', () => {
   it('shows the countdown, the waitlist and the line-up of a teaser drop without products', async () => {
     render(await CollectionPage(params('olympn-sport')))
     expect(screen.getByRole('heading', { level: 1, name: 'OLYMPN Sport' })).toBeInTheDocument()
-    expect(screen.getByText('1 November 2026 at 12:00 CET')).toBeInTheDocument()
+    expect(screen.getByText('1 november 2026 om 12:00 CET')).toBeInTheDocument()
     expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
-    expect(screen.getAllByRole('img', { name: /OLYMPN Sport line-up/ })).toHaveLength(8)
+    expect(screen.getAllByRole('img', { name: /OLYMPN Sport, stuk/ })).toHaveLength(8)
   })
 
   it('shows the grid of the drop, and only that drop, once it has products', async () => {
@@ -113,13 +113,13 @@ describe('/collections/[slug]', () => {
     render(await CollectionPage(params('olympian')))
     expect(mockToTiles.mock.calls[0][0].map((p: ShopProduct) => p.drop.id)).toEqual(['olympian'])
     expect(screen.getByRole('link', { name: /Olympian Tee Sand Unisex/ })).toHaveAttribute('href', '/shop/olympian-tee-sand-unisex')
-    expect(screen.queryByRole('img', { name: /line-up/ })).toBeNull()
+    expect(screen.queryByRole('img', { name: /, stuk / })).toBeNull()
   })
 
   it('treats the drop as live in preview', async () => {
     mockIsPreviewSession.mockResolvedValue(true)
     render(await CollectionPage(params('olympn-sport')))
-    expect(screen.getByText('Live now')).toBeInTheDocument()
+    expect(screen.getByText('Nu verkrijgbaar')).toBeInTheDocument()
     expect(mockGetShopProducts).toHaveBeenCalledWith(BEFORE, { preview: true })
   })
 })

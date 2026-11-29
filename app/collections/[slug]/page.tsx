@@ -30,7 +30,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const drop = getDropBySlug(slug)
-  if (!drop) return { title: 'Collection not found' }
+  if (!drop) return { title: 'Collectie niet gevonden' }
   const title = `${drop.title} · ${formatEdition(drop.edition)}`
   const url = `/collections/${drop.slug}`
   const description = collectionDescription(drop)
@@ -68,7 +68,7 @@ export default async function CollectionPage({ params }: Props) {
   ])
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang="nl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <DropBlock drop={view} now={now} as="h1" withIntro withLink={false} />
       {tiles.length > 0 ? (
@@ -76,13 +76,13 @@ export default async function CollectionPage({ params }: Props) {
           <ShopBrowser tiles={tiles} drops={[]} collection={{ id: drop.id, basePath: `/collections/${drop.slug}` }} />
         </Suspense>
       ) : (
-        <section className={styles.lineup} aria-label={`${drop.title} line-up`}>
+        <section className={styles.lineup} aria-label={`Line-up ${drop.title}`}>
           <ul className={styles.lineupGrid} data-reveal="stagger">
             {drop.hero.lineup.map((src, i) => (
               <li key={src} className={styles.lineupItem}>
                 <Image
                   src={src}
-                  alt={`${drop.title} line-up, piece ${i + 1} of ${drop.hero.lineup.length}`}
+                  alt={`${drop.title}, stuk ${i + 1} van ${drop.hero.lineup.length}`}
                   fill
                   sizes="(min-width: 768px) 25vw, 50vw"
                   loading={i < 4 ? 'eager' : 'lazy'}

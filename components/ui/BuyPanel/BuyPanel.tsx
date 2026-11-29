@@ -24,7 +24,7 @@ export interface BuyPanelProduct {
   purchasable: boolean
   /** Every variant out of stock. */
   soldOut: boolean
-  /** "1 November 2026 at 12:00 CET", shown on a teaser. */
+  /** "1 november 2026 om 12:00 CET", shown on a teaser. */
   releaseLabel?: string
 }
 
@@ -65,12 +65,12 @@ export default function BuyPanel({ product, drop, siblings, purchase, sizeGuide,
       sizeLabels={sizeGuide.sizeLabels}
     />
   ) : null
-  const ctaLabel = purchase.added ? 'Added to cart' : purchase.needsSize ? 'Select a size' : 'Add to cart'
+  const ctaLabel = purchase.added ? 'Toegevoegd aan winkelwagen' : purchase.needsSize ? 'Kies een maat' : 'In winkelwagen'
   const cut = fitFromName(product.name)
   const fit =
     cut || modelNote ? (
       <p className={styles.fit} data-testid="fit">
-        <span className={styles.fitLabel}>Fit</span>
+        <span className={styles.fitLabel}>Pasvorm</span>
         <span className={styles.fitText}>
           {cut && <span>{cut}</span>}
           {modelNote && <span>{modelNote}</span>}
@@ -82,7 +82,7 @@ export default function BuyPanel({ product, drop, siblings, purchase, sizeGuide,
   const shippingNudge =
     purchase.added && subtotal > 0 ? (
       <p className={styles.nudge} aria-live="polite">
-        {remainingForFree > 0 ? `${formatEuro(remainingForFree)} away from free shipping.` : 'Free shipping unlocked.'}
+        {remainingForFree > 0 ? `Nog ${formatEuro(remainingForFree)} tot gratis verzending.` : 'Je verzending is gratis.'}
       </p>
     ) : null
 
@@ -96,7 +96,7 @@ export default function BuyPanel({ product, drop, siblings, purchase, sizeGuide,
       <div className={styles.priceRow}>
         {purchase.price && (
           <p className={styles.price}>
-            <span>{purchase.price}</span> <span className={styles.tax}>incl. tax</span>
+            <span>{purchase.price}</span> <span className={styles.tax}>incl. btw</span>
           </p>
         )}
         {!product.purchasable && <Badge kind="coming" />}
@@ -109,7 +109,7 @@ export default function BuyPanel({ product, drop, siblings, purchase, sizeGuide,
         <>
           {purchase.colours.length > 1 && (
             <SizeSelector
-              label="Colour"
+              label="Kleur"
               sizes={purchase.colours}
               value={purchase.selectedColour}
               onChange={purchase.selectColour}
@@ -131,12 +131,12 @@ export default function BuyPanel({ product, drop, siblings, purchase, sizeGuide,
           {purchase.selectionSoldOut ? (
             <div id={anchors.notify} tabIndex={-1} className={styles.notify}>
               <p className={styles.notifyText}>
-                {purchase.sizes.length > 1 && !product.soldOut ? 'This size is sold out.' : 'Sold out.'}
+                {purchase.sizes.length > 1 && !product.soldOut ? 'Deze maat is uitverkocht.' : 'Uitverkocht.'}
               </p>
               <WaitlistForm
                 productSlug={product.slug}
-                label="Email me when it is back"
-                doneMessage="You're on the list. We'll email you when it is back."
+                label="Mail mij als het er weer is"
+                doneMessage="Je staat op de lijst. Je krijgt een mail zodra het er weer is."
               />
             </div>
           ) : (
@@ -156,7 +156,7 @@ export default function BuyPanel({ product, drop, siblings, purchase, sizeGuide,
         </>
       ) : (
         <div className={styles.teaser}>
-          {product.releaseLabel && <p className={styles.teaserDate}>Drops {product.releaseLabel}</p>}
+          {product.releaseLabel && <p className={styles.teaserDate}>Vanaf {product.releaseLabel}</p>}
           {fit}
           <WaitlistForm productSlug={product.slug} />
         </div>

@@ -17,26 +17,24 @@ beforeEach(() => {
 describe('DropBlock', () => {
   it('shows edition, title, countdown and waitlist before the release', () => {
     render(<DropBlock drop={toDropView(sport, BEFORE)} now={BEFORE} />)
-    expect(screen.getByText('Edition 02')).toBeInTheDocument()
+    expect(screen.getByText('Editie 02')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'OLYMPN Sport' })).toBeInTheDocument()
-    expect(screen.getByText('Something is coming.')).toBeInTheDocument()
-    expect(screen.getByText('1 November 2026 at 12:00 CET')).toBeInTheDocument()
+    expect(screen.getByText('1 november 2026 om 12:00 CET')).toBeInTheDocument()
     expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Shop the drop' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Bekijk de drop' })).toBeNull()
   })
 
   it('shows Live now and a link to the drop once it is out', () => {
     render(<DropBlock drop={toDropView(sport, AFTER)} now={AFTER} />)
-    expect(screen.getByText('Live now')).toBeInTheDocument()
-    expect(screen.getByText('New in')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Shop the drop' })).toHaveAttribute('href', '/collections/olympn-sport')
-    expect(screen.queryByText('Something is coming.')).toBeNull()
+    expect(screen.getByText('Nu verkrijgbaar')).toBeInTheDocument()
+    expect(screen.getByText('Nieuw')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Bekijk de drop' })).toHaveAttribute('href', '/collections/olympn-sport')
   })
 
   it('drops the New in badge once the drop is older than 30 days', () => {
     render(<DropBlock drop={toDropView(olympian, AFTER)} now={AFTER} />)
-    expect(screen.getByText('Live now')).toBeInTheDocument()
-    expect(screen.queryByText('New in')).toBeNull()
+    expect(screen.getByText('Nu verkrijgbaar')).toBeInTheDocument()
+    expect(screen.queryByText('Nieuw')).toBeNull()
   })
 
   it('can be the page heading with the intro and without the self-link', () => {
@@ -54,6 +52,6 @@ describe('DropBlock', () => {
   it('says a closed edition is closed', () => {
     const closed: Drop = { ...olympian, window: { startsAt: olympian.window.startsAt, endsAt: '2026-09-01T00:00:00+02:00' } }
     render(<DropBlock drop={toDropView(closed, AFTER)} now={AFTER} />)
-    expect(screen.getByText('Released 19 June 2026. This edition is closed.')).toBeInTheDocument()
+    expect(screen.getByText('Uitgebracht op 19 juni 2026. Deze editie is gesloten.')).toBeInTheDocument()
   })
 })

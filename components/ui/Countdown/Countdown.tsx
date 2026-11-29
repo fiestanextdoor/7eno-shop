@@ -68,8 +68,8 @@ export default function Countdown({ target, label }: CountdownProps) {
 
   const parts = remaining === null ? null : splitRemaining(remaining)
   const units: [string, number | undefined][] = [
-    ['Days', parts?.days],
-    ['Hrs', parts?.hours],
+    ['Dagen', parts?.days],
+    ['Uur', parts?.hours],
     ['Min', parts?.minutes],
     ['Sec', parts?.seconds],
   ]
@@ -77,7 +77,7 @@ export default function Countdown({ target, label }: CountdownProps) {
   return (
     <div className={styles.countdown}>
       <p className={styles.date}>
-        Drops <time dateTime={target}>{label ?? formatDropDate(target)}</time>
+        Vanaf <time dateTime={target}>{label ?? formatDropDate(target)}</time>
       </p>
       <div className={styles.clock} aria-hidden="true">
         {units.map(([unit, value]) => (
@@ -87,7 +87,7 @@ export default function Countdown({ target, label }: CountdownProps) {
           </div>
         ))}
       </div>
-      {done && <p className={styles.live}>Live now</p>}
+      {done && <p className={styles.live}>Nu verkrijgbaar</p>}
     </div>
   )
 }

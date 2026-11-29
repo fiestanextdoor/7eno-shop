@@ -9,7 +9,7 @@ describe('web app manifest', () => {
   it('uses the house style off white and crimson', () => {
     expect(m.background_color).toBe('#F2F0EA')
     expect(m.theme_color).toBe('#6E1A1F')
-    expect(m.description).toContain('Olympian and OLYMPN Sport')
+    expect(m.description).toContain('Zeno')
   })
 
   it('declares a 192 and a 512 icon plus a maskable one, never sizes "any" on a PNG', () => {

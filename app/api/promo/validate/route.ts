@@ -15,19 +15,19 @@ export async function POST(req: NextRequest) {
   try {
     code = (await req.json())?.code
   } catch {
-    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
+    return NextResponse.json({ error: 'Ongeldig verzoek.' }, { status: 400 })
   }
 
   const promo = typeof code === 'string' ? findPromoCode(code) : null
   if (!promo) {
-    return NextResponse.json({ error: 'This discount code is not valid.' }, { status: 400 })
+    return NextResponse.json({ error: 'Deze kortingscode is niet geldig.' }, { status: 400 })
   }
 
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) {
     return NextResponse.json(
-      { error: 'Create an account or log in to use this discount code.' },
+      { error: 'Log in of maak een account aan om deze kortingscode te gebruiken.' },
       { status: 401 }
     )
   }
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
 
   if (existing) {
     return NextResponse.json(
-      { error: 'You have already used this discount code.' },
+      { error: 'Je hebt deze kortingscode al gebruikt.' },
       { status: 409 }
     )
   }

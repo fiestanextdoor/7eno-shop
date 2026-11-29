@@ -4,9 +4,9 @@ import styles from './Badge.module.css'
 export type BadgeKind = 'new' | 'coming' | 'sold-out' | 'edition'
 
 export const BADGE_LABELS: Record<Exclude<BadgeKind, 'edition'>, string> = {
-  new: 'New in',
-  coming: 'Coming soon',
-  'sold-out': 'Sold out',
+  new: 'Nieuw',
+  coming: 'Binnenkort',
+  'sold-out': 'Uitverkocht',
 }
 
 /** Small mono label on tiles and the product page. Colour is never the only signal: every badge carries text. */

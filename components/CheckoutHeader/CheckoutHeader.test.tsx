@@ -31,7 +31,7 @@ describe('CheckoutHeader', () => {
   it('takes the shopper back to the shop with the cart open', () => {
     useCartStore.setState({ items: [], isCartOpen: false })
     render(<CheckoutHeader />)
-    const back = screen.getByRole('link', { name: 'Back to cart' })
+    const back = screen.getByRole('link', { name: 'Terug naar winkelwagen' })
     expect(back).toHaveAttribute('href', '/shop')
     fireEvent.click(back)
     expect(useCartStore.getState().isCartOpen).toBe(true)

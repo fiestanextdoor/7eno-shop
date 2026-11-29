@@ -34,13 +34,13 @@ describe('Countdown', () => {
   it('always carries the date, time and zone as text', () => {
     jest.setSystemTime(new Date('2026-10-31T11:00:00Z'))
     render(<Countdown target={TARGET} />)
-    expect(screen.getByText('1 November 2026 at 12:00 CET')).toHaveAttribute('datetime', TARGET)
+    expect(screen.getByText('1 november 2026 om 12:00 CET')).toHaveAttribute('datetime', TARGET)
   })
 
   it('prefers the label the server formatted', () => {
     jest.setSystemTime(new Date('2026-10-31T11:00:00Z'))
-    render(<Countdown target={TARGET} label="1 November 2026 at 12:00 CET (server)" />)
-    expect(screen.getByText('1 November 2026 at 12:00 CET (server)')).toBeInTheDocument()
+    render(<Countdown target={TARGET} label="1 november 2026 om 12:00 CET (server)" />)
+    expect(screen.getByText('1 november 2026 om 12:00 CET (server)')).toBeInTheDocument()
   })
 
   it('keeps the ticking digits away from screen readers', () => {
@@ -64,11 +64,11 @@ describe('Countdown', () => {
   it('shows Live now at the release second and refreshes the page exactly once', () => {
     jest.setSystemTime(new Date('2026-11-01T10:59:59Z'))
     render(<Countdown target={TARGET} />)
-    expect(screen.queryByText('Live now')).toBeNull()
+    expect(screen.queryByText('Nu verkrijgbaar')).toBeNull()
     act(() => {
       jest.advanceTimersByTime(1000)
     })
-    expect(screen.getByText('Live now')).toBeInTheDocument()
+    expect(screen.getByText('Nu verkrijgbaar')).toBeInTheDocument()
     act(() => {
       jest.advanceTimersByTime(5000)
     })

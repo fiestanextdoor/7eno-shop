@@ -41,7 +41,7 @@ describe('ShopBrowser', () => {
   it('shows every tile and the plain title without filters', () => {
     withParams('')
     render(<ShopBrowser tiles={TILES} drops={DROPS} />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Shop all')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Alle producten')
     expect(names()).toEqual(['Olympian Tee Sand', 'Olympian Knitted Tee Ocean', 'Olympian Backpack'])
   })
 
@@ -52,14 +52,14 @@ describe('ShopBrowser', () => {
     expect(names()).toEqual(['Olympian Knitted Tee Ocean', 'Olympian Tee Sand', 'Olympian Backpack'])
     withParams('category=knits')
     render(<ShopBrowser tiles={TILES} drops={DROPS} />)
-    expect(screen.getAllByRole('heading', { level: 1 })[1]).toHaveTextContent('Knits')
+    expect(screen.getAllByRole('heading', { level: 1 })[1]).toHaveTextContent('Gebreid')
   })
 
   it('applies a chip by rewriting the URL instead of navigating', () => {
     withParams('')
     render(<ShopBrowser tiles={TILES} drops={DROPS} />)
     const bar = screen.getByRole('navigation', { name: 'Filters' })
-    fireEvent.click(within(bar).getByRole('link', { name: 'Knits' }))
+    fireEvent.click(within(bar).getByRole('link', { name: 'Gebreid' }))
     expect(window.history.pushState).toHaveBeenCalledWith(null, '', '/shop?category=knits')
     expect(useRouter().push).not.toHaveBeenCalled()
   })
@@ -67,7 +67,7 @@ describe('ShopBrowser', () => {
   it('applies the sort the same way', () => {
     withParams('category=tees')
     render(<ShopBrowser tiles={TILES} drops={DROPS} />)
-    const [select] = screen.getAllByRole('combobox', { name: 'Sort' })
+    const [select] = screen.getAllByRole('combobox', { name: 'Sorteren' })
     fireEvent.change(select, { target: { value: 'price-asc' } })
     expect(window.history.pushState).toHaveBeenCalledWith(null, '', '/shop?category=tees&sort=price-asc')
   })
@@ -75,7 +75,7 @@ describe('ShopBrowser', () => {
   it('points an empty upcoming collection to its waitlist', () => {
     withParams('collection=olympn-sport')
     render(<ShopBrowser tiles={TILES} drops={DROPS} />)
-    expect(screen.getByText('No pieces match these filters yet.')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'See the drop and join the waitlist' })).toHaveAttribute('href', '/collections/olympn-sport')
+    expect(screen.getByText('Geen producten gevonden met deze filters.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Bekijk de drop en meld je aan' })).toHaveAttribute('href', '/collections/olympn-sport')
   })
 })

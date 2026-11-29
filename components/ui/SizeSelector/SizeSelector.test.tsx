@@ -34,8 +34,8 @@ const radio = (name: string) => screen.getByRole('radio', { name })
 describe('SizeSelector', () => {
   it('is a labelled radio group with the sizes as text', () => {
     render(<Controlled />)
-    const group = screen.getByRole('radiogroup', { name: 'Size' })
-    expect(within(group).getAllByRole('radio').map((r) => r.textContent)).toEqual(['S', 'M', 'L (sold out)', 'XL'])
+    const group = screen.getByRole('radiogroup', { name: 'Maat' })
+    expect(within(group).getAllByRole('radio').map((r) => r.textContent)).toEqual(['S', 'M', 'L (uitverkocht)', 'XL'])
   })
 
   it('has one tab stop: the checked size, or the first when none is checked', () => {
@@ -49,12 +49,12 @@ describe('SizeSelector', () => {
   it('selects a sold-out size too, struck through', () => {
     const onChange = jest.fn()
     render(<Controlled onChange={onChange} />)
-    const l = radio('L (sold out)')
+    const l = radio('L (uitverkocht)')
     expect(l).toHaveAttribute('data-sold-out', 'true')
     fireEvent.click(l)
     expect(onChange).toHaveBeenCalledWith('l')
     expect(l).toHaveAttribute('aria-checked', 'true')
-    expect(screen.getByText('L, sold out')).toBeInTheDocument()
+    expect(screen.getByText('L, uitverkocht')).toBeInTheDocument()
   })
 
   it('moves and selects with the arrow keys, wrapping at both ends', () => {
@@ -91,12 +91,12 @@ describe('SizeSelector', () => {
         sizes={SIZES}
         value={null}
         onChange={() => {}}
-        label="Colour"
+        label="Kleur"
         id="colours"
-        aside={<a href="#guide">Size guide</a>}
+        aside={<a href="#guide">Maattabel</a>}
       />
     )
-    expect(screen.getByRole('radiogroup', { name: 'Colour' })).toHaveAttribute('id', 'colours')
-    expect(screen.getByRole('link', { name: 'Size guide' })).toBeInTheDocument()
+    expect(screen.getByRole('radiogroup', { name: 'Kleur' })).toHaveAttribute('id', 'colours')
+    expect(screen.getByRole('link', { name: 'Maattabel' })).toBeInTheDocument()
   })
 })

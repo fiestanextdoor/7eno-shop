@@ -13,7 +13,7 @@ const GUIDE: SizeGuide = {
 
 function setup(props: Partial<SizeGuideDialogProps> = {}) {
   render(<SizeGuideDialog category="Hoodies" guide={GUIDE} {...props} />)
-  const trigger = screen.getByRole('button', { name: 'Size guide' })
+  const trigger = screen.getByRole('button', { name: 'Maattabel' })
   const dialog = document.querySelector('dialog') as HTMLDialogElement
   return { trigger, dialog }
 }
@@ -26,16 +26,16 @@ describe('SizeGuideDialog', () => {
     expect(dialog).not.toHaveAttribute('open')
     fireEvent.click(trigger)
     expect(dialog).toHaveAttribute('open')
-    const d = screen.getByRole('dialog', { name: 'Hoodies size guide' })
-    expect(within(d).getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Size', 'S', 'M', 'L'])
+    const d = screen.getByRole('dialog', { name: 'Maattabel Hoodies' })
+    expect(within(d).getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Maat', 'S', 'M', 'L'])
     expect(within(d).getByRole('row', { name: /Length/ })).toHaveTextContent('Length7072-')
-    expect(within(d).getByText('Body measurements in cm')).toBeInTheDocument()
+    expect(within(d).getByText('Lichaamsmaten in cm')).toBeInTheDocument()
   })
 
   it('closes with the close button and returns focus to the trigger', () => {
     const { trigger, dialog } = setup()
     fireEvent.click(trigger)
-    fireEvent.click(screen.getByRole('button', { name: 'Close size guide' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
     expect(dialog).not.toHaveAttribute('open')
     expect(trigger).toHaveFocus()
   })
@@ -74,7 +74,7 @@ describe('SizeGuideDialog', () => {
       const { trigger } = setup()
       fireEvent.click(trigger)
       expect(showModal).toHaveBeenCalledTimes(1)
-      fireEvent.click(screen.getByRole('button', { name: 'Close size guide' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
       expect(close).toHaveBeenCalledTimes(1)
     } finally {
       delete proto.showModal
@@ -85,23 +85,23 @@ describe('SizeGuideDialog', () => {
   it('shows the model note and display labels such as EU sizes', () => {
     const { trigger } = setup({ modelNote: 'Model is 1,85 m and wears L', sizeLabels: { S: 'EU 40' } })
     fireEvent.click(trigger)
-    const d = screen.getByRole('dialog', { name: 'Hoodies size guide' })
+    const d = screen.getByRole('dialog', { name: 'Maattabel Hoodies' })
     expect(within(d).getByRole('columnheader', { name: 'EU 40' })).toBeInTheDocument()
     expect(within(d).getByText('Model is 1,85 m and wears L')).toBeInTheDocument()
   })
   it('shows a sentence instead of a header-only table for an empty guide', () => {
     const { trigger } = setup({ guide: { unit: 'cm', sizes: [], rows: [] } })
     fireEvent.click(trigger)
-    const d = screen.getByRole('dialog', { name: 'Hoodies size guide' })
+    const d = screen.getByRole('dialog', { name: 'Maattabel Hoodies' })
     expect(within(d).queryByRole('table')).toBeNull()
-    expect(within(d).getByText('No size guide available for this product.')).toBeInTheDocument()
+    expect(within(d).getByText('Voor dit product is geen maattabel beschikbaar.')).toBeInTheDocument()
   })
 
   it('treats a guide with sizes but no rows as empty', () => {
     const { trigger } = setup({ guide: { unit: 'cm', sizes: ['S'], rows: [] } })
     fireEvent.click(trigger)
     expect(screen.queryByRole('table')).toBeNull()
-    expect(screen.getByText('No size guide available for this product.')).toBeInTheDocument()
+    expect(screen.getByText('Voor dit product is geen maattabel beschikbaar.')).toBeInTheDocument()
   })
 
   it('locks body scroll while open and restores it on close', () => {
@@ -110,7 +110,7 @@ describe('SizeGuideDialog', () => {
       const { trigger } = setup()
       fireEvent.click(trigger)
       expect(document.body.style.overflow).toBe('hidden')
-      fireEvent.click(screen.getByRole('button', { name: 'Close size guide' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
       expect(document.body.style.overflow).toBe('scroll')
       fireEvent.click(trigger)
       expect(document.body.style.overflow).toBe('hidden')

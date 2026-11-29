@@ -39,7 +39,7 @@ export default function OrderSummary({
             <div className={styles.lineInfo}>
               <p className={styles.lineName}>{item.productName}</p>
               <p className={styles.lineVariant}>
-                {item.variantName} &middot; qty {item.quantity}
+                {item.variantName} &middot; aantal {item.quantity}
               </p>
             </div>
             <p className={styles.linePrice}>{formatEuro((parseFloat(item.price) || 0) * item.quantity)}</p>
@@ -48,21 +48,21 @@ export default function OrderSummary({
       </ul>
       <dl className={styles.totals}>
         <div className={styles.row}>
-          <dt>Subtotal</dt>
+          <dt>Subtotaal</dt>
           <dd>{formatEuro(subtotal)}</dd>
         </div>
         {discount > 0 && (
           <div className={styles.row}>
-            <dt>Discount ({appliedCode})</dt>
+            <dt>Korting ({appliedCode})</dt>
             <dd>-{formatEuro(discount)}</dd>
           </div>
         )}
         <div className={styles.row}>
-          <dt>Shipping</dt>
-          <dd>{freeShipping ? 'Free' : formatEuro(shippingCost)}</dd>
+          <dt>Verzending</dt>
+          <dd>{freeShipping ? 'Gratis' : formatEuro(shippingCost)}</dd>
         </div>
         <div className={`${styles.row} ${styles.totalRow}`}>
-          <dt>Total</dt>
+          <dt>Totaal</dt>
           <dd>{formatEuro(grandTotal)}</dd>
         </div>
       </dl>

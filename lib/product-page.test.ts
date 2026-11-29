@@ -106,7 +106,7 @@ describe('loadProductMedia', () => {
     expect(getCatalogProduct).toHaveBeenCalledWith('printful', '101')
     expect(media.variants).toEqual([])
     expect(media.galleries).toEqual({
-      '': [{ src: 'https://cdn.test/thumb.png#cut', alt: 'OLYMPN Sport Oversized Hoodie Mocha, front' }],
+      '': [{ src: 'https://cdn.test/thumb.png#cut', alt: 'OLYMPN Sport Oversized Hoodie Mocha, voorkant' }],
     })
     errorSpy.mockRestore()
   })

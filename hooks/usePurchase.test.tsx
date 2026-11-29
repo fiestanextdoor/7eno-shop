@@ -129,16 +129,16 @@ describe('usePurchase', () => {
 
   it('shows the price of the chosen size', () => {
     const { result } = setup({ variants: [variant('m', '', 'M', true, 4500), variant('xl', '', 'XL', true, 5000)] })
-    expect(result.current.price).toBe('€45.00')
+    expect(result.current.price).toBe('€45,00')
     act(() => result.current.selectSize('xl'))
-    expect(result.current.price).toBe('€50.00')
+    expect(result.current.price).toBe('€50,00')
   })
 
   it('never takes the displayed price from a hidden size', () => {
     const { result } = setup({
       variants: [variant('b-4xl', 'Black', '4XL', true, 9900), variant('b-m', 'Black', 'M', true, 4500), variant('b-l', 'Black', 'L')],
     })
-    expect(result.current.price).toBe('€45.00')
+    expect(result.current.price).toBe('€45,00')
   })
 
   it('says Added to cart for a moment', () => {

@@ -4,10 +4,7 @@ import { notFoundLinks } from '@/lib/not-found'
 import styles from './not-found.module.css'
 
 export default function NotFound() {
-  // Olympian and the archive are no longer offered here; lib/not-found still lists them.
-  const links = notFoundLinks(currentTimeMs()).filter(
-    (link) => link.href !== '/collections/olympian' && link.href !== '/archive',
-  )
+  const links = notFoundLinks(currentTimeMs())
   return (
     <main className={styles.page} lang="nl">
       <div className={styles.inner}>

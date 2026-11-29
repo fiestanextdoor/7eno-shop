@@ -8,6 +8,8 @@ import styles from './PiecePanel.module.css'
 export interface PieceColour {
   name: string
   src: string
+  /** CSS colour of the swatch, a --c-swatch token. */
+  swatch: string
 }
 
 export interface PiecePanelProps {
@@ -19,9 +21,9 @@ export interface PiecePanelProps {
 }
 
 /**
- * One piece on the home page: a large picture, the name and price under it,
- * and its colours as small pictures. Pointing at or choosing a colour shows it
- * large, the way a shop's colour swatches do.
+ * One piece on the home page, built like a shop tile: a large picture, the
+ * name and price under it, and its colours as swatches. Pointing at or
+ * choosing a swatch shows that colour in the picture.
  */
 export default function PiecePanel({ name, href, price, colours }: PiecePanelProps) {
   const [active, setActive] = useState(0)
@@ -36,25 +38,25 @@ export default function PiecePanel({ name, href, price, colours }: PiecePanelPro
         <h2 className={styles.name}>
           <Link href={href} className={styles.nameLink}>{name}</Link>
         </h2>
-        <p className={styles.meta}>{price ?? shown.name}</p>
+        {price && <p className={styles.price}>{price}</p>}
+        <ul className={styles.colours} aria-label={`Kleuren van de ${name.toLowerCase()}`}>
+          {colours.map((colour, i) => (
+            <li key={colour.name}>
+              <button
+                type="button"
+                className={styles.swatch}
+                style={{ background: colour.swatch }}
+                aria-pressed={i === active}
+                aria-label={colour.name}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onClick={() => setActive(i)}
+              />
+            </li>
+          ))}
+        </ul>
+        <p className={styles.colourName}>{shown.name}</p>
       </div>
-      <ul className={styles.colours} aria-label={`Kleuren van de ${name.toLowerCase()}`}>
-        {colours.map((colour, i) => (
-          <li key={colour.name}>
-            <button
-              type="button"
-              className={styles.colour}
-              aria-pressed={i === active}
-              aria-label={colour.name}
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              onClick={() => setActive(i)}
-            >
-              <Image src={colour.src} alt="" fill sizes="(min-width: 768px) 12vw, 25vw" className={styles.image} />
-            </button>
-          </li>
-        ))}
-      </ul>
     </article>
   )
 }
