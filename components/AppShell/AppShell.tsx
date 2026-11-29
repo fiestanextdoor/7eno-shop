@@ -7,11 +7,10 @@ import CartDrawer from '@/components/CartDrawer/CartDrawer'
 import CheckoutHeader from '@/components/CheckoutHeader/CheckoutHeader'
 import StoreHydration from '@/components/StoreHydration/StoreHydration'
 import CookieBanner from '@/components/CookieBanner/CookieBanner'
-import AnnouncementBar from '@/components/ui/AnnouncementBar/AnnouncementBar'
 import SiteHeader from '@/components/ui/SiteHeader/SiteHeader'
 import MobileNav from '@/components/ui/MobileNav/MobileNav'
 import SiteFooter from '@/components/ui/SiteFooter/SiteFooter'
-import { ANNOUNCEMENTS, MAIN_NAV } from '@/lib/nav'
+import { MAIN_NAV } from '@/lib/nav'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useCartStore } from '@/store/cart'
 import styles from './AppShell.module.css'
@@ -98,7 +97,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className={styles.skipLink}>Naar de inhoud</a>
       <CookieBanner />
       <div className={styles.chrome} data-announce-hidden={announceHidden ? 'true' : 'false'}>
-        <AnnouncementBar messages={ANNOUNCEMENTS} />
         <SiteHeader
           nav={MAIN_NAV}
           cartCount={cartCount}

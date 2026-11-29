@@ -35,7 +35,6 @@
 }
 
 .or,
-.register,
 .who {
   margin: 0;
   font-size: var(--fs-small);
@@ -83,16 +82,36 @@
   outline-offset: 2px;
 }
 
-/* Fallback when the Google button cannot load: an outline button in the house style. */
-.google {
-  min-height: 48px;
-  width: 100%;
-  border: 1px solid var(--c-text);
-  border-radius: var(--r-0);
-  background: transparent;
-  color: var(--c-text);
-  font-family: var(--f-label);
+.hint {
+  margin: 0;
+  font-size: var(--fs-label);
+  color: var(--c-text-muted);
+}
+
+.switch {
+  margin: 0;
   font-size: var(--fs-small);
+  color: var(--c-text-muted);
+}
+
+/* Reads as a link: it swaps the form, it does not submit it. */
+.switchButton {
+  padding: var(--s-1) 0;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  font: inherit;
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
   cursor: pointer;
+}
+
+.switchButton:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.wide {
+  width: 100%;
 }

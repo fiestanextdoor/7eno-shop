@@ -1,4 +1,4 @@
-import { ANNOUNCEMENTS, HELP_NAV, LEGAL_NAV, MAIN_NAV, isActivePath } from './nav'
+import { HELP_NAV, LEGAL_NAV, MAIN_NAV, isActivePath } from './nav'
 
 describe('MAIN_NAV', () => {
   it('lists the three destinations in order', () => {
@@ -24,12 +24,6 @@ describe('HELP_NAV and LEGAL_NAV', () => {
       { label: 'Voorwaarden', href: '/terms' },
       { label: 'privacy', href: '/privacy' },
     ])
-  })
-})
-
-describe('ANNOUNCEMENTS', () => {
-  it('names the free-shipping threshold from the shipping rules', () => {
-    expect(ANNOUNCEMENTS[0]).toBe('Gratis verzending vanaf €75')
   })
 })
 

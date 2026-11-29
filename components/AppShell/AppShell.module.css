@@ -11,9 +11,28 @@
   transition: transform var(--m-slow) var(--m-ease);
 }
 
-/* Scrolled: the announcement bar slides up out of view, the header stays. */
-.chrome[data-announce-hidden='true'] {
-  transform: translateY(calc(var(--l-announce) * -1));
+/* On a page with a full-bleed hero (data-overlay-hero) the header is part of
+   the hero: it stays where it is and scrolls away with the picture. Once the
+   hero is past (HeroWatch sets data-past-hero) the crimson header slides down
+   from the top and stays. */
+:global(html:has([data-overlay-hero]):not([data-past-hero])) .chrome {
+  position: absolute;
+}
+
+:global(html[data-past-hero]) .chrome {
+  animation: chrome-in var(--m-slow) var(--m-ease-out);
+}
+
+@keyframes chrome-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-past-hero]) .chrome {
+    animation: none;
+  }
 }
 
 .page {

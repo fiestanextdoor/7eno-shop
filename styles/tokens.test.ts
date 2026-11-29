@@ -69,7 +69,7 @@ const TOKENS: [string, string][] = [
   ['--s-8', '64px'],
   ['--s-9', '96px'],
   ['--s-10', '128px'],
-  ['--r-ui', '25px'],
+  ['--r-ui', '0'],
   ['--r-0', 'var(--r-ui)'],
   ['--r-1', 'var(--r-ui)'],
   ['--l-gutter', '16px'],
@@ -77,7 +77,7 @@ const TOKENS: [string, string][] = [
   ['--l-max', '1600px'],
   ['--l-text-max', '68ch'],
   ['--l-nav', '56px'],
-  ['--l-announce', '32px'],
+  ['--l-announce', '0px'],
   ['--l-chrome', 'calc(var(--l-announce) + var(--l-nav))'],
   ['--m-fast', '120ms'],
   ['--m-base', '200ms'],
@@ -97,13 +97,11 @@ describe('styles/tokens.css', () => {
     expect(block(css, '@media (min-width: 1200px)')).toContain('--l-gutter: 32px;')
   })
 
-  it('collapses every duration and stops the announcement bar under reduced motion', () => {
+  it('collapses every duration under reduced motion', () => {
     const reduced = block(css, '@media (prefers-reduced-motion: reduce)')
     for (const name of ['--m-fast', '--m-base', '--m-slow']) {
       expect(reduced).toContain(`${name}: 0.01ms;`)
     }
-    expect(reduced).toContain('[data-announcement-track]')
-    expect(reduced).toContain('animation: none')
   })
 
   it('declares only the v2 prefixes (c, f, fs, s, r, l, m)', () => {

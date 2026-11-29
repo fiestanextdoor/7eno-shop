@@ -4,6 +4,7 @@ import AccountDrawer from './AccountDrawer'
 const mockRefresh = jest.fn()
 const mockGetUser = jest.fn()
 const mockSignIn = jest.fn()
+const mockSignUp = jest.fn()
 const mockSignOut = jest.fn()
 
 // jest.mock takes relative paths: SWC rewrites '@/' in imports only.
@@ -17,6 +18,7 @@ jest.mock('../../lib/supabase/client', () => ({
       getUser: mockGetUser,
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe: jest.fn() } } }),
       signInWithPassword: mockSignIn,
+      signUp: mockSignUp,
       signOut: mockSignOut,
     },
   }),
@@ -45,14 +47,54 @@ beforeEach(() => {
 })
 
 describe('AccountDrawer signed out', () => {
-  it('shows the sign-in form and a link to register', async () => {
+  it('shows the sign-in form and a way to register', async () => {
     render(<AccountDrawer open onClose={jest.fn()} />)
     await waitFor(() => expect(mockGetUser).toHaveBeenCalled())
     expect(screen.getByRole('dialog', { name: 'Inloggen' })).toBeInTheDocument()
     expect(screen.getByLabelText('E-mailadres')).toHaveAttribute('type', 'email')
     expect(screen.getByLabelText('Wachtwoord')).toHaveAttribute('type', 'password')
     expect(screen.getByRole('button', { name: 'Inloggen' })).toHaveAttribute('type', 'submit')
-    expect(screen.getByRole('link', { name: 'Registreren' })).toHaveAttribute('href', '/account/register')
+    // Registering happens in the panel: a button that swaps the form, not a link to a page.
+    expect(screen.getByRole('button', { name: 'Registreren' })).toHaveAttribute('type', 'button')
+    expect(screen.queryByRole('link', { name: 'Registreren' })).toBeNull()
+  })
+
+  it('registers in the panel and then asks to confirm the address', async () => {
+    mockSignUp.mockResolvedValue({ error: null })
+    render(<AccountDrawer open onClose={jest.fn()} />)
+    await waitFor(() => expect(mockGetUser).toHaveBeenCalled())
+    fireEvent.click(screen.getByRole('button', { name: 'Registreren' }))
+    expect(screen.getByRole('dialog', { name: 'Account aanmaken' })).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Naam'), { target: { value: 'Sam Klant' } })
+    fireEvent.change(screen.getByLabelText('E-mailadres'), { target: { value: 'sam@voorbeeld.nl' } })
+    fireEvent.change(screen.getByLabelText('Wachtwoord'), { target: { value: 'geheim123' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Account aanmaken' }))
+    await waitFor(() => expect(mockSignUp).toHaveBeenCalledTimes(1))
+    expect(mockSignUp.mock.calls[0][0]).toMatchObject({
+      email: 'sam@voorbeeld.nl', password: 'geheim123', options: { data: { full_name: 'Sam Klant' } },
+    })
+    expect(await screen.findByRole('dialog', { name: 'Bevestig je e-mailadres' })).toHaveTextContent('sam@voorbeeld.nl')
+  })
+
+  it('refuses a short password without calling the server', async () => {
+    render(<AccountDrawer open onClose={jest.fn()} />)
+    await waitFor(() => expect(mockGetUser).toHaveBeenCalled())
+    fireEvent.click(screen.getByRole('button', { name: 'Registreren' }))
+    fireEvent.change(screen.getByLabelText('Naam'), { target: { value: 'Sam Klant' } })
+    fireEvent.change(screen.getByLabelText('E-mailadres'), { target: { value: 'sam@voorbeeld.nl' } })
+    fireEvent.change(screen.getByLabelText('Wachtwoord'), { target: { value: 'kort' } })
+    fireEvent.submit(screen.getByRole('button', { name: 'Account aanmaken' }).closest('form')!)
+    expect(await screen.findByRole('alert')).toHaveTextContent('minstens 8 tekens')
+    expect(mockSignUp).not.toHaveBeenCalled()
+  })
+
+  it('goes back from registering to signing in', async () => {
+    render(<AccountDrawer open onClose={jest.fn()} />)
+    await waitFor(() => expect(mockGetUser).toHaveBeenCalled())
+    fireEvent.click(screen.getByRole('button', { name: 'Registreren' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Inloggen' }))
+    expect(screen.getByRole('dialog', { name: 'Inloggen' })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Naam')).toBeNull()
   })
 
   it('shows an error when signing in fails', async () => {

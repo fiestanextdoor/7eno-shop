@@ -138,15 +138,23 @@
   outline-offset: 2px;
 }
 
-/* Wide: the menu sits top left, the wordmark in the middle, the icons right. */
+/* Wide: the wordmark top left, the menu straight after it, the icons right. */
 @media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--s-7);
+  }
+
   .menuButton {
     display: none;
   }
 
+  .logo {
+    justify-self: start;
+  }
+
   .nav {
     display: block;
-    order: -1;
     justify-self: start;
   }
 }

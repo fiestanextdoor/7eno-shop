@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import SocialBand from '@/components/ui/SocialBand/SocialBand'
+import { buttonClasses } from '@/components/ui/Button/Button'
 import { SPORT_ADS } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs, getDrop, isDropListed, toDropView } from '@/lib/drops'
@@ -97,10 +98,10 @@ export default async function HomeProposal() {
             <LoopVideo src={adRight.src} poster={HERO_POSTER[adRight.src] ?? adRight.poster} label="Model in de Relaxed hoodie, Dune" className={styles.cover} />
           </div>
         </div>
-        <div className={styles.heroCopy}>
+        <div className={styles.heroCopy} data-ground="dark">
           <h1 id="proposal-hero-title" className={styles.heroTitle}>OLYMPN Sport</h1>
           <div className={styles.heroActions}>
-            <Link href={dropHref} className={styles.cta}>Bekijk de hoodies</Link>
+            <Link href={dropHref} className={buttonClasses('primary', 'lg')}>Bekijk de hoodies</Link>
             <HeroPause className={styles.pause} />
           </div>
         </div>

@@ -35,7 +35,6 @@ function mockHeader(p: HeaderMockProps) {
 }
 
 jest.mock('next/navigation', () => ({ usePathname: jest.fn() }))
-jest.mock('../ui/AnnouncementBar/AnnouncementBar', () => ({ __esModule: true, default: () => mockChrome('announcement-bar') }))
 jest.mock('../ui/SiteHeader/SiteHeader', () => ({ __esModule: true, default: (p: HeaderMockProps) => mockHeader(p) }))
 jest.mock('../ui/MobileNav/MobileNav', () => ({
   __esModule: true,
@@ -78,7 +77,7 @@ describe('AppShell route chrome', () => {
     'renders the full v2 chrome on %s',
     (path) => {
       renderAt(path)
-      for (const id of ['store-hydration', 'cookie-banner', 'announcement-bar', 'site-header', 'mobile-nav', 'cart-drawer', 'account-drawer', 'footer']) {
+      for (const id of ['store-hydration', 'cookie-banner', 'site-header', 'mobile-nav', 'cart-drawer', 'account-drawer', 'footer']) {
         expect(present(id)).toBe(true)
       }
       expect(present('checkout-header')).toBe(false)
@@ -102,7 +101,7 @@ describe('AppShell route chrome', () => {
     renderAt('/checkout')
     expect(present('store-hydration')).toBe(true)
     expect(present('checkout-header')).toBe(true)
-    for (const id of ['announcement-bar', 'site-header', 'mobile-nav', 'cart-drawer', 'account-drawer', 'footer', 'cookie-banner']) {
+    for (const id of ['site-header', 'mobile-nav', 'cart-drawer', 'account-drawer', 'footer', 'cookie-banner']) {
       expect(present(id)).toBe(false)
     }
     expect(screen.getByText('page content')).toBeInTheDocument()

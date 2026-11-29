@@ -1,5 +1,3 @@
-import { FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
-
 export interface NavItem {
   label: string
   href: string
@@ -24,12 +22,6 @@ export const HELP_NAV: NavItem[] = [
 export const LEGAL_NAV: NavItem[] = [
   { label: 'Voorwaarden', href: '/terms' },
   { label: 'privacy', href: '/privacy' },
-]
-
-/** Announcement bar USPs. Facts only: the threshold comes from lib/shipping. */
-export const ANNOUNCEMENTS: string[] = [
-  `Gratis verzending vanaf €${FREE_SHIPPING_THRESHOLD}`,
-  '14 dagen retourneren',
 ]
 
 /** True when `path` is `href` itself or a page below it. */

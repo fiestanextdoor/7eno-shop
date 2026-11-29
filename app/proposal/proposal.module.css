@@ -3,11 +3,8 @@
 .page {
   --seam: 2px;
   --ground: color-mix(in srgb, var(--c-stone) 45%, var(--c-bg));
-  /* No rounded corners anywhere on this page, the social band included. */
-  --r-ui: 0;
   min-height: 100vh;
-  /* The header floats over the hero; only the announcement bar takes room. */
-  padding-top: var(--l-announce);
+  /* No top padding: the header lies over the hero. */
   background: var(--c-bg);
   color: var(--c-text);
 }
@@ -25,7 +22,7 @@
 /* Hero: three upright panels side by side, the title across all of them. */
 .hero {
   position: relative;
-  height: calc(100svh - var(--l-announce));
+  height: 100svh;
   min-height: 560px;
   background: var(--c-obsidian);
   color: var(--c-cream);
@@ -123,29 +120,6 @@
   text-transform: uppercase;
 }
 
-.cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 52px;
-  padding: 0 var(--s-7);
-  background: var(--c-cream);
-  color: var(--c-brand);
-  font-family: var(--f-label);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition:
-    background-color var(--m-base) var(--m-ease),
-    color var(--m-base) var(--m-ease);
-}
-
-.cta:hover {
-  background: var(--c-obsidian);
-  color: var(--c-cream);
-}
-
 .heroActions {
   display: flex;
   gap: var(--seam);
@@ -168,7 +142,6 @@
   background: var(--c-obsidian);
 }
 
-.cta:focus-visible,
 .pause:focus-visible,
 .pieceLead:focus-visible,
 .pieceColourLink:focus-visible {

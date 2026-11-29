@@ -60,8 +60,8 @@
   --s-9: 96px;
   --s-10: 128px;
 
-  /* Radius: one knob. Set --r-ui to 0 to go back to hard edges everywhere. */
-  --r-ui: 25px;
+  /* Radius: one knob. Hard edges everywhere: buttons, fields, tiles and panels. */
+  --r-ui: 0;
   --r-0: var(--r-ui);
   --r-1: var(--r-ui);
 
@@ -71,7 +71,7 @@
   --l-max: 1600px;
   --l-text-max: 68ch;
   --l-nav: 56px;
-  --l-announce: 32px;
+  --l-announce: 0px;
   --l-chrome: calc(var(--l-announce) + var(--l-nav));
   /* Offset for sticky elements under the chrome; shrinks to the header once
      the announcement bar has slid away (AppShell sets data-announce-hidden). */
@@ -121,10 +121,5 @@
     --m-fast: 0.01ms;
     --m-base: 0.01ms;
     --m-slow: 0.01ms;
-  }
-
-  [data-announcement-track] {
-    animation: none !important;
-    transform: none !important;
   }
 }
