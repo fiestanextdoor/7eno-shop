@@ -1,19 +1,23 @@
 {
-  "7eno-wordmark-cream.png": {
-    "width": 444,
-    "height": 342
+  "7eno-tile.png": {
+    "width": 750,
+    "height": 750
   },
-  "7eno-wordmark-navy.png": {
-    "width": 444,
-    "height": 342
+  "7eno-wordmark-maritime.png": {
+    "width": 720,
+    "height": 235
   },
-  "beeldmerk-cream.png": {
-    "width": 512,
-    "height": 528
+  "7eno-wordmark-varsity.png": {
+    "width": 720,
+    "height": 235
   },
-  "beeldmerk-navy.png": {
-    "width": 512,
-    "height": 528
+  "beeldmerk-maritime.png": {
+    "width": 378,
+    "height": 512
+  },
+  "beeldmerk-varsity.png": {
+    "width": 378,
+    "height": 512
   },
   "icon-192.png": {
     "width": 192,

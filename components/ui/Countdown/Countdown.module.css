@@ -5,7 +5,7 @@
 
 .date {
   margin: 0;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-small);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -24,28 +24,28 @@
 }
 
 .value {
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-h1);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .unitLabel {
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* Orange digits only on navy (spec section 2: never orange text on cream). */
+/* Sky digits on navy; crimson would not read there. */
 :global([data-tone='dark']) .value {
-  color: var(--c-live);
+  color: var(--c-accent);
 }
 
 .live {
   margin: 0;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-small);
   letter-spacing: 0.08em;
   text-transform: uppercase;

@@ -1,50 +1,28 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google'
+import { Archivo, Ultra } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import AppShell from '@/components/AppShell/AppShell'
 import { BASE_URL, BRAND_KEYWORDS, SITE_DESCRIPTION, THEME_COLOR, organizationJsonLd, webSiteJsonLd } from '@/lib/seo'
 import '@/styles/globals.css'
 import '@/styles/tokens.css'
 
-// Rebrand v2 type (spec section 2). Archivo is loaded as a variable font with
-// the width axis, so the display face can run at wdth 125 / wght 900.
-// adjustFontFallback keeps the swap from shifting the layout (CLS).
-// Self-hosted by next/font, so the CSP stays `font-src 'self'`.
-const archivo = Archivo({
+// House style type: Ultra for headings (one upright weight, set in capitals),
+// Archivo for text and labels (400 and 600). adjustFontFallback keeps the swap
+// from shifting the layout (CLS). Self-hosted by next/font, so the CSP stays
+// `font-src 'self'`.
+const ultra = Ultra({
   subsets: ['latin'],
-  style: ['normal'],
-  axes: ['wdth'],
-  variable: '--font-archivo',
+  weight: '400',
+  variable: '--font-ultra',
   display: 'swap',
   preload: true,
   adjustFontFallback: true,
 })
 
-// The italic cut is only used for drop and edition titles (DropBlock,
-// EditionCard, home band, 404, success), so it is not preloaded on every page;
-// the browser fetches it when an italic title renders. Used via
-// --f-display-italic in styles/tokens.css.
-const archivoItalic = Archivo({
+const archivo = Archivo({
   subsets: ['latin'],
-  style: ['italic'],
-  axes: ['wdth'],
-  variable: '--font-archivo-italic',
-  display: 'swap',
-  preload: false,
-  adjustFontFallback: true,
-})
-
-const instrumentSans = Instrument_Sans({
-  subsets: ['latin'],
-  variable: '--font-instrument',
-  display: 'swap',
-  adjustFontFallback: true,
-})
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-plex-mono',
+  style: ['normal', 'italic'],
+  variable: '--font-archivo',
   display: 'swap',
   adjustFontFallback: true,
 })
@@ -118,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${archivoItalic.variable} ${instrumentSans.variable} ${plexMono.variable}`}
+      className={`${ultra.variable} ${archivo.variable}`}
     >
       <head>
         {supabaseOrigin && <link rel="preconnect" href={supabaseOrigin} crossOrigin="anonymous" />}

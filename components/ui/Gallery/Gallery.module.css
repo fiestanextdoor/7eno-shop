@@ -80,7 +80,7 @@
   margin: 0;
   padding: var(--s-1) var(--s-2);
   background: var(--c-surface);
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;

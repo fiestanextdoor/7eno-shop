@@ -70,8 +70,7 @@
   margin: 0;
   font-family: var(--f-display);
   font-size: var(--fs-h3);
-  font-weight: 900;
-  font-variation-settings: 'wdth' 125;
+  font-weight: 400;
   line-height: 0.95;
   text-transform: uppercase;
 }
@@ -101,7 +100,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-small);
   font-variant-numeric: tabular-nums;
 }
@@ -124,14 +123,14 @@
 
 .table thead th {
   font-size: var(--fs-label);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .table th[scope='row'] {
   text-align: left;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .empty {

@@ -1,18 +1,17 @@
-// Builds the v2 brand files in public/brand (and app/apple-icon.png and
-// app/favicon.ico) from the sources in docs/brand (spec section 8). Deterministic: run it again after a
-// source changes, with `npm run brand:assets`. PNG until Joep delivers the SVG
-// exports; then the wordmark and mark files are replaced and this script goes.
-import { mkdir, writeFile } from 'node:fs/promises'
+// Builds the brand files in public/brand (and app/apple-icon.png and
+// app/favicon.ico) from the 2027 house style in docs/brand/huisstijl-v2027.
+// Deterministic: run it again after a source changes, with `npm run brand:assets`.
+// The sources are final exports, so this only resizes and composes; nothing is redrawn.
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
-import { alphaBounds, brightestPixel, hexToRgb, knockout, recolour } from './lib/brand-pixels.mjs'
 
 const ROOT = process.cwd()
+const SRC = path.join(ROOT, 'docs/brand/huisstijl-v2027')
 const OUT = path.join(ROOT, 'public/brand')
-const NAVY_HEX = '#2D3A4F'
-const TONES = { navy: hexToRgb(NAVY_HEX), cream: hexToRgb('#F7F1DA') }
-const TILE = path.join(ROOT, 'docs/brand/olympn-marketing-3/instagram logo nieuw.png')
-const MARK = path.join(ROOT, 'docs/brand/source/beeldmerk.png')
+// Varsity is the brand (logo, icons); Maritime is the calm base of the site.
+const CRIMSON = '#6E1A1F'
+const COLLECTIONS = ['varsity', 'maritime']
 
 /** File name to pixel size, written to lib/brand-assets.json for lib/brand.ts. */
 const sizes = {}
@@ -22,59 +21,35 @@ async function save(name, pipeline) {
   sizes[name] = { width: info.width, height: info.height }
 }
 
-/** The 7ENO wordmark, lifted off its periwinkle-on-navy tile. */
-async function wordmarks() {
-  const { data, info } = await sharp(TILE).removeAlpha().raw().toBuffer({ resolveWithObject: true })
-  const tile = [data[0], data[1], data[2]]
-  const logo = brightestPixel(data, info.channels)
-  for (const [tone, rgb] of Object.entries(TONES)) {
-    const rgba = knockout(data, info.channels, tile, logo, rgb)
-    const box = alphaBounds(rgba, info.width, info.height)
-    const raw = { raw: { width: info.width, height: info.height, channels: 4 } }
-    await save(`7eno-wordmark-${tone}.png`, sharp(rgba, raw).extract(box))
+/** Wordmark and mark with their outline and shadow, on a transparent ground. */
+async function logos() {
+  for (const name of COLLECTIONS) {
+    await save(`7eno-wordmark-${name}.png`, sharp(path.join(SRC, `woordmerk/7ENO_woordmerk_${name}.png`)).resize({ width: 720 }))
+    await save(`beeldmerk-${name}.png`, sharp(path.join(SRC, `beeldmerk/7ENO_beeldmerk_${name}.png`)).resize({ height: 512 }))
   }
 }
 
-/** The 7 with the lightning bolt, black on transparent in the source. */
-async function marks() {
-  const { data, info } = await sharp(MARK).ensureAlpha().resize({ width: 512 }).raw().toBuffer({ resolveWithObject: true })
-  for (const [tone, rgb] of Object.entries(TONES)) {
-    const raw = { raw: { width: info.width, height: info.height, channels: 4 } }
-    await save(`beeldmerk-${tone}.png`, sharp(recolour(data, rgb), raw))
-  }
+/** `markFile` centred on a crimson square; `share` is the mark height over the side. */
+async function square(markFile, size, share) {
+  const mark = await sharp(markFile).resize({ height: Math.round(size * share) }).png().toBuffer()
+  return sharp({ create: { width: size, height: size, channels: 4, background: CRIMSON } }).composite([{ input: mark, gravity: 'center' }])
 }
 
-/** Cream mark centred on a navy square; `share` is the mark height over the side. */
 async function icon(file, size, share) {
-  const mark = await sharp(path.join(OUT, 'beeldmerk-cream.png'))
-    .resize({ height: Math.round(size * share) })
-    .png()
-    .toBuffer()
-  const info = await sharp({ create: { width: size, height: size, channels: 4, background: NAVY_HEX } })
-    .composite([{ input: mark, gravity: 'center' }])
-    .png({ compressionLevel: 9 })
-    .toFile(file)
+  const info = await (await square(path.join(OUT, 'beeldmerk-varsity.png'), size, share)).png({ compressionLevel: 9 }).toFile(file)
   return { width: info.width, height: info.height }
 }
 
 /**
- * app/favicon.ico: the cream mark on navy at 16, 32 and 48 px, stored as
- * PNG frames in a minimal ICO container (ICONDIR, one ICONDIRENTRY per frame,
- * then the PNG payloads). Every current browser reads PNG-in-ICO.
+ * app/favicon.ico: the one-colour cream mark on crimson at 16, 32 and 48 px
+ * (the outline and shadow turn to mud that small), stored as PNG frames in a
+ * minimal ICO container (ICONDIR, one ICONDIRENTRY per frame, then the PNG
+ * payloads). Every current browser reads PNG-in-ICO.
  */
 async function favicon(file, sides) {
   const frames = []
   for (const side of sides) {
-    const mark = await sharp(path.join(OUT, 'beeldmerk-cream.png'))
-      .resize({ height: Math.round(side * 0.7) })
-      .png()
-      .toBuffer()
-    frames.push(
-      await sharp({ create: { width: side, height: side, channels: 4, background: NAVY_HEX } })
-        .composite([{ input: mark, gravity: 'center' }])
-        .png({ compressionLevel: 9 })
-        .toBuffer(),
-    )
+    frames.push(await (await square(path.join(SRC, 'eenkleur/7ENO_beeldmerk_cream.png'), side, 0.74)).png({ compressionLevel: 9 }).toBuffer())
   }
   const header = Buffer.alloc(6)
   header.writeUInt16LE(0, 0) // reserved
@@ -98,14 +73,36 @@ async function favicon(file, sides) {
   await writeFile(file, Buffer.concat([header, entries, ...frames]))
 }
 
+/** Square tile for schema.org and social cards: the Varsity wordmark on crimson. */
+async function tile() {
+  const mark = await sharp(path.join(OUT, '7eno-wordmark-varsity.png')).resize({ width: 520 }).png().toBuffer()
+  await save('7eno-tile.png', sharp({ create: { width: 750, height: 750, channels: 4, background: CRIMSON } }).composite([{ input: mark, gravity: 'center' }]))
+}
+
+/**
+ * Pattern of olive wreath and lightning 7 for behind the brand bands. The
+ * source lights up a few shapes in cream; behind text those would fight the
+ * copy, so every shape gets the darker tone and the pattern stays tone on tone.
+ */
+async function patterns() {
+  const LIGHT = { varsity: '#F1E6D2', maritime: '#F2F0EA' }
+  const TONE = { varsity: '#5A1418', maritime: '#18293F' }
+  for (const name of COLLECTIONS) {
+    const svg = await readFile(path.join(SRC, `patroon/7ENO_patroon_olijf_bliksem7_${name}_16x9.svg`), 'utf8')
+    if (!svg.includes(LIGHT[name])) throw new Error(`No ${LIGHT[name]} shapes in the ${name} pattern; check the source`)
+    await writeFile(path.join(OUT, `patroon-${name}.svg`), svg.replaceAll(LIGHT[name], TONE[name]))
+  }
+}
+
 await mkdir(OUT, { recursive: true })
-await wordmarks()
-await marks()
-sizes['icon-192.png'] = await icon(path.join(OUT, 'icon-192.png'), 192, 0.62)
-sizes['icon-512.png'] = await icon(path.join(OUT, 'icon-512.png'), 512, 0.62)
+await logos()
+await tile()
+await patterns()
+sizes['icon-192.png'] = await icon(path.join(OUT, 'icon-192.png'), 192, 0.66)
+sizes['icon-512.png'] = await icon(path.join(OUT, 'icon-512.png'), 512, 0.66)
 // Maskable icons are cropped to a circle of 80% of the side: keep the mark at half.
 sizes['icon-maskable-512.png'] = await icon(path.join(OUT, 'icon-maskable-512.png'), 512, 0.5)
-await icon(path.join(ROOT, 'app/apple-icon.png'), 180, 0.62)
+await icon(path.join(ROOT, 'app/apple-icon.png'), 180, 0.66)
 await favicon(path.join(ROOT, 'app/favicon.ico'), [16, 32, 48])
 
 const sorted = Object.fromEntries(Object.entries(sizes).sort(([a], [b]) => a.localeCompare(b)))

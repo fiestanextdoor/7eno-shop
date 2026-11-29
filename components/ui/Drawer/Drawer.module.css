@@ -64,9 +64,9 @@
 
 .title {
   margin: 0;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

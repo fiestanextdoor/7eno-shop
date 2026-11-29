@@ -6,7 +6,7 @@
 
 .edition {
   justify-self: start;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -27,8 +27,7 @@
   margin: 0;
   font-family: var(--f-display);
   font-size: var(--fs-h2);
-  font-weight: 900;
-  font-variation-settings: 'wdth' 125;
+  font-weight: 400;
   line-height: 0.95;
   text-transform: uppercase;
 }
@@ -42,7 +41,7 @@
 
 .price {
   margin: 0;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-body);
   font-variant-numeric: tabular-nums;
 }
@@ -70,7 +69,7 @@
 
 .fitLabel {
   flex: none;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -85,7 +84,7 @@
 
 .nudge {
   margin: calc(-1 * var(--s-3)) 0 0;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.04em;
   text-align: center;
@@ -113,7 +112,7 @@
 .notifyText,
 .teaserDate {
   margin: 0;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-small);
   letter-spacing: 0.08em;
   text-transform: uppercase;

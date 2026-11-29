@@ -11,7 +11,7 @@
 }
 
 .labelText {
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;

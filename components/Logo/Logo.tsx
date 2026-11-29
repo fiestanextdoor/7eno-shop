@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { BEELDMERK, WORDMARK, widthAt, type BrandTone } from '@/lib/brand'
 import styles from './Logo.module.css'
 
-/** Navy on cream surfaces, cream on navy ones. */
+/** Varsity on light and crimson surfaces, Maritime on navy ones. */
 export type LogoVariant = BrandTone
 
 interface BadgeProps {
@@ -22,7 +22,7 @@ function eager(priority: boolean) {
   return priority ? ({ loading: 'eager', fetchPriority: 'high' } as const) : {}
 }
 
-export function LogoBadge({ variant = 'navy', size = 64, priority = false }: BadgeProps) {
+export function LogoBadge({ variant = 'varsity', size = 64, priority = false }: BadgeProps) {
   const mark = BEELDMERK[variant]
   return (
     <div className={styles.wrap} style={{ width: size, height: size }}>
@@ -38,7 +38,7 @@ export function LogoBadge({ variant = 'navy', size = 64, priority = false }: Bad
   )
 }
 
-export function LogoWordmark({ variant = 'navy', height = 36, priority = false, align = 'left' }: WordmarkProps) {
+export function LogoWordmark({ variant = 'varsity', height = 36, priority = false, align = 'left' }: WordmarkProps) {
   const mark = WORDMARK[variant]
   const width = widthAt(mark, height)
   // Explicit width and height reserve the box before the file loads. The
@@ -72,6 +72,6 @@ export function LogoWordmark({ variant = 'navy', height = 36, priority = false, 
   )
 }
 
-export default function Logo({ variant = 'navy', height = 32 }: WordmarkProps) {
+export default function Logo({ variant = 'varsity', height = 32 }: WordmarkProps) {
   return <LogoWordmark variant={variant} height={height} />
 }

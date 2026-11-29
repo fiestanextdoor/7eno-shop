@@ -36,7 +36,7 @@ function PlayGlyph() {
 /** Navy band: follow buttons for Instagram and TikTok, and the newest posts. */
 export default function SocialBand({ posts }: SocialBandProps) {
   return (
-    <section className={styles.band} data-band="social" aria-labelledby="social-band-title">
+    <section className={styles.band} data-band="social" data-ground="dark" aria-labelledby="social-band-title">
       <div className={styles.inner}>
         <div className={styles.head} data-reveal="up">
           <p className={styles.label}>Behind the drop</p>

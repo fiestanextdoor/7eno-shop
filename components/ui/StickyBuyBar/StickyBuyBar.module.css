@@ -27,7 +27,7 @@
 
 .price {
   margin: 0;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-small);
   font-variant-numeric: tabular-nums;
 }

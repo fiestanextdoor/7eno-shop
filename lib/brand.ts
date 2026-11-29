@@ -1,19 +1,24 @@
 /**
- * The v2 brand outside CSS: palette values and the files in public/brand, with
- * their pixel sizes. Mail, the manifest, the favicon, the OG images and the
- * logo component read from here, so a new export from Joep changes one place.
- * Generated sizes come from scripts/build-brand-assets.mjs.
+ * The 2027 house style outside CSS: palette values and the files in
+ * public/brand, with their pixel sizes. Mail, the manifest, the favicon, the
+ * OG images and the logo component read from here, so a new export from Joep
+ * changes one place. Generated sizes come from scripts/build-brand-assets.mjs.
+ * Varsity (crimson, cream, obsidian) is the brand; Maritime (navy, sky, off
+ * white) is the calm base of the site.
  */
 import generated from './brand-assets.json'
 
 export const BRAND_COLOURS = {
-  navy: '#2D3A4F',
-  cream: '#F7F1DA',
-  periwinkle: '#7995C7',
-  orange: '#FEAB27',
+  crimson: '#6E1A1F',
+  cream: '#F1E6D2',
+  obsidian: '#141414',
+  maritime: '#1F3550',
+  sky: '#9DB7D5',
+  offWhite: '#F2F0EA',
 } as const
 
-export type BrandTone = 'navy' | 'cream'
+/** Varsity on light and crimson grounds, Maritime on navy ones. */
+export type BrandTone = 'varsity' | 'maritime'
 
 export interface BrandImage {
   src: string
@@ -34,16 +39,22 @@ function generatedImage(name: keyof typeof generated): BrandImage {
   return { src: `/brand/${name}`, width: generated[name].width, height: generated[name].height }
 }
 
-/** The 7ENO wordmark on a transparent ground: navy on cream, cream on navy. */
+/** The 7ENO wordmark with its outline and shadow, on a transparent ground. */
 export const WORDMARK: Record<BrandTone, BrandImage> = {
-  navy: generatedImage('7eno-wordmark-navy.png'),
-  cream: generatedImage('7eno-wordmark-cream.png'),
+  varsity: generatedImage('7eno-wordmark-varsity.png'),
+  maritime: generatedImage('7eno-wordmark-maritime.png'),
 }
 
 /** The 7 with the lightning bolt, the favicon and footer mark. */
 export const BEELDMERK: Record<BrandTone, BrandImage> = {
-  navy: generatedImage('beeldmerk-navy.png'),
-  cream: generatedImage('beeldmerk-cream.png'),
+  varsity: generatedImage('beeldmerk-varsity.png'),
+  maritime: generatedImage('beeldmerk-maritime.png'),
+}
+
+/** Tone-on-tone pattern of olive wreath and lightning 7, behind the brand bands. */
+export const PATTERN: Record<BrandTone, string> = {
+  varsity: '/brand/patroon-varsity.svg',
+  maritime: '/brand/patroon-maritime.svg',
 }
 
 export const APP_ICONS: BrandIcon[] = [
@@ -56,8 +67,8 @@ export const OLYMPN_SPORT_WORDMARK: BrandImage = { src: '/brand/olympn-sport-wor
 export const OLYMPN_BADGE: BrandImage = { src: '/brand/olympn-badge-orange.png', width: 800, height: 238 }
 export const SOMETHING_IS_COMING: BrandImage = { src: '/brand/something-is-coming.webp', width: 1080, height: 1080 }
 export const MODEL_DUNE: BrandImage = { src: '/brand/model-dune.webp', width: 1381, height: 2000 }
-/** Square 7ENO tile (periwinkle on navy): the schema.org organisation logo. */
-export const SEVENO_TILE: BrandImage = { src: '/brand/instagram-logo-nieuw.webp', width: 750, height: 750 }
+/** Square 7ENO tile (Varsity wordmark on crimson): the schema.org organisation logo. */
+export const SEVENO_TILE: BrandImage = generatedImage('7eno-tile.png')
 
 export const SPORT_ADS: BrandVideo[] = [
   { src: '/brand/ad-dune.mp4', poster: '/brand/ad-dune-poster.jpg', width: 720, height: 1280, label: 'OLYMPN Sport ad in Dune' },

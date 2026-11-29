@@ -42,7 +42,7 @@ test('escapes html in customer-provided fields', () => {
 
 test('renders in the official palette with the new wordmark and no v1 leftovers', () => {
   const { html, text } = renderOrderShipped(data)
-  expect(html).toContain('#2D3A4F')
+  expect(html).toContain('#1F3550')
   expect(html).toContain(EMAIL_WORDMARK.src)
   expect(html).not.toMatch(/#111111|#5C1A1B|Georgia|\/logos\/|font-style:italic/)
   expect(html + text).not.toContain('Divine Authority')

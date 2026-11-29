@@ -118,7 +118,7 @@ describe('renderOrderConfirmation', () => {
 describe('v2 brand', () => {
   it('renders in the official palette with the new wordmark', () => {
     const { html } = renderOrderConfirmation(baseOrder)
-    for (const hex of ['#2D3A4F', '#F7F1DA', '#FFFFFF', '#C4C4B5']) expect(html).toContain(hex)
+    for (const hex of ['#1F3550', '#F2F0EA', '#FFFFFF', '#D5D1C6']) expect(html).toContain(hex)
     expect(html).toContain(`${EMAIL_WORDMARK.src}" width="120" height="${EMAIL_WORDMARK.height}"`)
     expect(html).not.toMatch(/#111111|#5C1A1B|#F6F3EC|#EDE8DD|#8A8275|Georgia|\/logos\//)
   })
@@ -129,10 +129,10 @@ describe('v2 brand', () => {
     expect(html).not.toContain('font-style:italic')
   })
 
-  it('never uses periwinkle as a text colour', () => {
+  it('never uses sky as a text colour', () => {
     const { html } = renderOrderConfirmation(baseOrder)
-    expect(html).toContain('#3E5A8F')
-    expect(html).not.toMatch(/color:#7995C7/i)
+    expect(html).toContain('#6E1A1F')
+    expect(html).not.toMatch(/color:#9DB7D5/i)
   })
 
   it('drops the v1 tagline and the long dashes', () => {

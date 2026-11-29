@@ -14,11 +14,9 @@
 
 .code {
   margin: 0;
-  font-family: var(--f-display-italic);
+  font-family: var(--f-display);
   font-size: clamp(6rem, 28vw, 20rem);
-  font-style: italic;
-  font-weight: 900;
-  font-variation-settings: 'wdth' 125;
+  font-weight: 400;
   line-height: 0.85;
   font-variant-numeric: tabular-nums;
 }
@@ -45,7 +43,7 @@
   padding: 0 var(--s-5);
   border: 1px solid var(--c-text);
   border-radius: var(--r-0);
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;

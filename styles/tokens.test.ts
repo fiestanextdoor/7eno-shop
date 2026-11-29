@@ -22,23 +22,24 @@ function block(source: string, selector: string): string {
 const root = block(css, ':root')
 
 const TOKENS: [string, string][] = [
-  ['--c-bg', '#F7F1DA'],
+  ['--c-bg', '#F2F0EA'],
   ['--c-surface', '#FFFFFF'],
-  ['--c-stone', '#C4C4B5'],
-  ['--c-text', '#2D3A4F'],
-  ['--c-text-muted', '#5B5A58'],
-  ['--c-border-strong', '#8A897F'],
-  ['--c-accent', '#7995C7'],
-  ['--c-accent-ink', '#3E5A8F'],
-  ['--c-live', '#FEAB27'],
-  ['--c-sage', '#BACCB1'],
-  ['--c-rose', '#E8697D'],
-  ['--c-peach', '#F5C190'],
-  ['--c-inverse-bg', '#2D3A4F'],
-  ['--c-inverse-text', '#F7F1DA'],
+  ['--c-stone', '#D5D1C6'],
+  ['--c-text', '#1F3550'],
+  ['--c-text-muted', '#55606E'],
+  ['--c-border-strong', '#7C8590'],
+  ['--c-accent', '#9DB7D5'],
+  ['--c-brand', '#6E1A1F'],
+  ['--c-cream', '#F1E6D2'],
+  ['--c-obsidian', '#141414'],
+  ['--c-accent-ink', 'var(--c-brand)'],
+  ['--c-live', 'var(--c-brand)'],
+  ['--c-on-live', 'var(--c-cream)'],
+  ['--c-inverse-bg', '#1F3550'],
+  ['--c-inverse-text', '#F2F0EA'],
   ['--c-success', '#3E5A2E'],
   ['--c-error', '#A32020'],
-  ['--c-focus', '#2D3A4F'],
+  ['--c-focus', '#1F3550'],
   ['--c-swatch-rose-red', '#621926'],
   ['--c-swatch-pistachio', '#9CAF92'],
   ['--c-swatch-mocha', '#9E7551'],
@@ -46,13 +47,12 @@ const TOKENS: [string, string][] = [
   ['--c-swatch-dune', '#C3B99C'],
   ['--c-swatch-olive', '#3C3D2E'],
   ['--c-swatch-maritime', '#071429'],
-  ['--f-display', "var(--font-archivo), 'Archivo Black', 'Arial Black', sans-serif"],
-  ['--f-display-italic', 'var(--font-archivo-italic), var(--f-display)'],
-  ['--f-body', 'var(--font-instrument), system-ui, sans-serif'],
-  ['--f-mono', 'var(--font-plex-mono), ui-monospace, monospace'],
-  ['--fs-display', 'clamp(2.75rem, 8vw, 7.5rem)'],
-  ['--fs-h1', 'clamp(2rem, 5vw, 4rem)'],
-  ['--fs-h2', 'clamp(1.5rem, 3vw, 2.25rem)'],
+  ['--f-display', "var(--font-ultra), 'Rockwell Extra Bold', Georgia, serif"],
+  ['--f-body', 'var(--font-archivo), system-ui, sans-serif'],
+  ['--f-label', 'var(--font-archivo), system-ui, sans-serif'],
+  ['--fs-display', 'clamp(2.5rem, 6.4vw, 6rem)'],
+  ['--fs-h1', 'clamp(1.875rem, 4.2vw, 3.5rem)'],
+  ['--fs-h2', 'clamp(1.375rem, 2.6vw, 2rem)'],
   ['--fs-h3', '1.25rem'],
   ['--fs-body', '1rem'],
   ['--fs-small', '0.875rem'],
@@ -110,24 +110,29 @@ describe('styles/tokens.css', () => {
     for (const name of declared) expect(name).toMatch(/^--(c|f|fs|s|r|l|m)-/)
   })
 
-  it('loads Archivo italic as its own font without a preload', () => {
-    const italic = layout.slice(layout.indexOf('const archivoItalic = Archivo('))
-    const options = italic.slice(0, italic.indexOf('})'))
-    expect(options).toContain("style: ['italic']")
-    expect(options).toContain('preload: false')
-    expect(options).toContain("variable: '--font-archivo-italic'")
-    expect(layout).toMatch(/const archivo = Archivo\(\{[^}]*style: \['normal'\][^}]*preload: true/)
-    expect(layout).toContain('${archivoItalic.variable}')
+  it('loads Ultra for headings and Archivo with a real italic for text', () => {
+    expect(layout).toMatch(/const ultra = Ultra\(\{[^}]*weight: '400'[^}]*variable: '--font-ultra'[^}]*preload: true/)
+    expect(layout).toMatch(/const archivo = Archivo\(\{[^}]*style: \['normal', 'italic'\][^}]*variable: '--font-archivo'/)
+    expect(layout).toContain('${ultra.variable} ${archivo.variable}')
   })
 
-  it.each([
-    'app/not-found.module.css', 'app/page.module.css', 'app/success/success.module.css',
-    'components/ui/DropBlock/DropBlock.module.css', 'components/ui/EditionCard/EditionCard.module.css',
-  ])('%s sets italic display text in --f-display-italic', (file) => {
-    const source = readFileSync(path.join(process.cwd(), file), 'utf8')
-    const rules = source.match(/\{[^{}]*font-style: italic[^{}]*\}/g) ?? []
-    expect(rules.length).toBeGreaterThan(0)
-    for (const rule of rules) expect(rule).toContain('font-family: var(--f-display-italic)')
+  it('never fakes a bold or an italic: Ultra has one upright weight', () => {
+    expect(root).toContain('font-synthesis: none;')
+    const files = ['app/not-found.module.css', 'app/page.module.css', 'components/ui/DropBlock/DropBlock.module.css']
+    for (const file of files) {
+      const source = readFileSync(path.join(process.cwd(), file), 'utf8')
+      const rules = source.match(/\{[^{}]*font-family: var\(--f-display\)[^{}]*\}/g) ?? []
+      expect(rules.length).toBeGreaterThan(0)
+      for (const rule of rules) expect(rule).not.toMatch(/font-style: italic|font-weight: 900|wdth/)
+    }
+  })
+
+  it('turns the accent light on dark grounds, where crimson does not read', () => {
+    const dark = block(css, "[data-ground='dark']")
+    expect(css).toContain("[data-tone='dark'],\n[data-ground='dark'] {")
+    expect(dark).toContain('--c-live: var(--c-cream);')
+    expect(dark).toContain('--c-on-live: var(--c-brand);')
+    expect(dark).toContain('--c-accent-ink: var(--c-accent);')
   })
 
   it('is imported after globals.css in the root layout', () => {

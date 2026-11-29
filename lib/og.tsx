@@ -5,14 +5,14 @@ import { BRAND_COLOURS, OLYMPN_SPORT_WORDMARK, WORDMARK, widthAt, type BrandImag
 import { formatEdition, getDropBySlug } from './drops'
 
 export const OG_SIZE = { width: 1200, height: 630 }
-export const OG_FONT_FILE = 'app/_fonts/Archivo-ExpandedBlackItalic.ttf'
-export const OG_FONT_FAMILY = 'Archivo'
+export const OG_FONT_FILE = 'app/_fonts/Ultra-Regular.ttf'
+export const OG_FONT_FAMILY = 'Ultra'
 
 export interface OgFont {
   name: string
   data: Buffer
-  weight: 900
-  style: 'italic'
+  weight: 400
+  style: 'normal'
 }
 
 export interface OgCardProps {
@@ -31,7 +31,7 @@ async function inline(image: BrandImage): Promise<BrandImage> {
 
 export async function loadOgFont(): Promise<OgFont> {
   const data = await readFile(path.join(process.cwd(), OG_FONT_FILE))
-  return { name: OG_FONT_FAMILY, data, weight: 900, style: 'italic' }
+  return { name: OG_FONT_FAMILY, data, weight: 400, style: 'normal' }
 }
 
 /** What the card for `slug` shows; the site-wide card when the slug is not an edition. */
@@ -43,10 +43,10 @@ export async function ogCardProps(slug?: string): Promise<OgCardProps> {
       title: 'Olympian and OLYMPN Sport',
       tagline: 'Numbered streetwear editions by Abra Entertainment',
       tone: 'light',
-      logo: await inline(WORDMARK.navy),
+      logo: await inline(WORDMARK.varsity),
     }
   }
-  const logo = drop.id === 'olympn-sport' ? OLYMPN_SPORT_WORDMARK : drop.tone === 'dark' ? WORDMARK.cream : WORDMARK.navy
+  const logo = drop.id === 'olympn-sport' ? OLYMPN_SPORT_WORDMARK : drop.tone === 'dark' ? WORDMARK.maritime : WORDMARK.varsity
   return {
     label: formatEdition(drop.edition),
     title: drop.title,
@@ -59,8 +59,8 @@ export async function ogCardProps(slug?: string): Promise<OgCardProps> {
 /** The 1200x630 card: logo top left, edition label, big title, tagline, a colour bar. Flexbox only. */
 export function OgCard({ label, title, tagline, tone, logo }: OgCardProps): ReactElement {
   const dark = tone === 'dark'
-  const background = dark ? BRAND_COLOURS.navy : BRAND_COLOURS.cream
-  const colour = dark ? BRAND_COLOURS.cream : BRAND_COLOURS.navy
+  const background = dark ? BRAND_COLOURS.maritime : BRAND_COLOURS.offWhite
+  const colour = dark ? BRAND_COLOURS.offWhite : BRAND_COLOURS.maritime
   const logoHeight = logo.width / logo.height > 2 ? 96 : 120
   return (
     <div
@@ -75,8 +75,6 @@ export function OgCard({ label, title, tagline, tone, logo }: OgCardProps): Reac
         background,
         color: colour,
         fontFamily: OG_FONT_FAMILY,
-        fontStyle: 'italic',
-        fontWeight: 900,
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img */}
@@ -94,7 +92,7 @@ export function OgCard({ label, title, tagline, tone, logo }: OgCardProps): Reac
           bottom: 0,
           height: 16,
           display: 'flex',
-          background: dark ? BRAND_COLOURS.orange : BRAND_COLOURS.periwinkle,
+          background: dark ? BRAND_COLOURS.sky : BRAND_COLOURS.crimson,
         }}
       />
     </div>

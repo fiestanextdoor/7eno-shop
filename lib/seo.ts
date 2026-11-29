@@ -43,9 +43,9 @@ export const BRAND_KEYWORDS = [
 export const SITE_DESCRIPTION =
   '7ENO (pronounced "Zeno") is the official online streetwear store by Abra Entertainment. Shop the Olympian and OLYMPN Sport editions, with free shipping over €75.'
 
-/** Official navy (browser chrome) and cream (splash screen), spec section 2. */
-export const THEME_COLOR = '#2D3A4F'
-export const BACKGROUND_COLOR = '#F7F1DA'
+/** Crimson (browser chrome, matches the announcement bar) and off white (splash screen). */
+export const THEME_COLOR = '#6E1A1F'
+export const BACKGROUND_COLOR = '#F2F0EA'
 
 /** Meta description for a collection page: edition, brand, intro, shipping. */
 export function collectionDescription(drop: Pick<Drop, 'title' | 'edition' | 'intro'>): string {

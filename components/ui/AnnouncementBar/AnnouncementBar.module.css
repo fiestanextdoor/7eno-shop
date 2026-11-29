@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   height: var(--l-announce);
-  background: var(--c-inverse-bg);
-  color: var(--c-inverse-text);
+  background: var(--c-brand);
+  color: var(--c-cream);
 }
 
 .viewport {
@@ -40,7 +40,7 @@
 
 .item {
   padding: 0 var(--s-7);
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   line-height: var(--l-announce);

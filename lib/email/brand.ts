@@ -5,16 +5,16 @@
 
 import { BEELDMERK, WORDMARK, heightAt, type BrandImage } from '../brand'
 
-// Brand palette for mail, the official v2 values from styles/tokens.css (mail
-// clients cannot read CSS variables). Periwinkle fails text contrast on white
-// and cream, so text that needs the accent uses ACCENT_INK.
-export const INK = '#2D3A4F' // --c-text: all text, primary button
-export const BONE = '#F7F1DA' // --c-bg: outer background, text on navy
+// Brand palette for mail, the house style values from styles/tokens.css (mail
+// clients cannot read CSS variables). Sky fails text contrast on white and off
+// white, so text that needs the accent uses ACCENT_INK (crimson).
+export const INK = '#1F3550' // --c-text: all text, primary button
+export const BONE = '#F2F0EA' // --c-bg: outer background, text on navy
 export const SURFACE = '#FFFFFF' // --c-surface: the card
-export const ACCENT = '#7995C7' // --c-accent: bars and rules, never text
-export const ACCENT_INK = '#3E5A8F' // --c-accent-ink: references, labels, links
-export const MUTED = '#5B5A58' // --c-text-muted
-export const RULE = '#C4C4B5' // --c-stone: hairlines and borders
+export const ACCENT = '#9DB7D5' // --c-accent: bars and rules, never text
+export const ACCENT_INK = '#6E1A1F' // --c-accent-ink: references, labels, links
+export const MUTED = '#55606E' // --c-text-muted
+export const RULE = '#D5D1C6' // --c-stone: hairlines and borders
 // Web-safe faces (spec section 8): the brand fonts do not load in mail clients.
 export const DISPLAY = "'Arial Black', Arial, sans-serif"
 export const BODY = 'Arial, Helvetica, sans-serif'
@@ -40,10 +40,10 @@ export function emailBaseUrl(): string {
 }
 
 /** Header wordmark sized for a 600px column; fixed attributes stop Outlook from scaling it. */
-export const EMAIL_WORDMARK: BrandImage = { src: WORDMARK.navy.src, width: 120, height: heightAt(WORDMARK.navy, 120) }
+export const EMAIL_WORDMARK: BrandImage = { src: WORDMARK.varsity.src, width: 120, height: heightAt(WORDMARK.varsity, 120) }
 
 /** Footer mark. */
-export const EMAIL_MARK: BrandImage = { src: BEELDMERK.navy.src, width: 28, height: heightAt(BEELDMERK.navy, 28) }
+export const EMAIL_MARK: BrandImage = { src: BEELDMERK.varsity.src, width: 28, height: heightAt(BEELDMERK.varsity, 28) }
 
 export interface RenderedEmail {
   subject: string

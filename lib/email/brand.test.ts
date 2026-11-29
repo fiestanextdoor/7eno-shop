@@ -6,8 +6,8 @@ import {
 describe('email brand', () => {
   it('uses the official palette, with a darker accent for text', () => {
     expect({ INK, BONE, SURFACE, ACCENT, ACCENT_INK, MUTED, RULE }).toEqual({
-      INK: '#2D3A4F', BONE: '#F7F1DA', SURFACE: '#FFFFFF', ACCENT: '#7995C7',
-      ACCENT_INK: '#3E5A8F', MUTED: '#5B5A58', RULE: '#C4C4B5',
+      INK: '#1F3550', BONE: '#F2F0EA', SURFACE: '#FFFFFF', ACCENT: '#9DB7D5',
+      ACCENT_INK: '#6E1A1F', MUTED: '#55606E', RULE: '#D5D1C6',
     })
   })
 
@@ -19,9 +19,9 @@ describe('email brand', () => {
 
   it('sizes the logos for a 600px mail column, keeping their ratio', () => {
     expect(EMAIL_WORDMARK).toEqual({
-      src: WORDMARK.navy.src, width: 120, height: Math.round((120 * WORDMARK.navy.height) / WORDMARK.navy.width),
+      src: WORDMARK.varsity.src, width: 120, height: Math.round((120 * WORDMARK.varsity.height) / WORDMARK.varsity.width),
     })
-    expect(EMAIL_MARK.src).toBe(BEELDMERK.navy.src)
+    expect(EMAIL_MARK.src).toBe(BEELDMERK.varsity.src)
     expect(EMAIL_MARK.width).toBe(28)
   })
 

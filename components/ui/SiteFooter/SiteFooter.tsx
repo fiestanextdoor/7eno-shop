@@ -17,11 +17,11 @@ function FooterLink({ item }: { item: NavItem }) {
 
 export default function SiteFooter({ nav }: SiteFooterProps) {
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-ground="dark">
       <div className={styles.grid}>
         <div className={styles.brand}>
           <div className={styles.wordmark}>
-            <LogoWordmark variant="cream" height={48} />
+            <LogoWordmark variant="varsity" height={48} />
           </div>
           <p className={styles.tagline}>Numbered editions by Abra Entertainment. Made to order.</p>
         </div>

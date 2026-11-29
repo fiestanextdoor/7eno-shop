@@ -6,9 +6,9 @@ import manifest from './manifest'
 describe('web app manifest', () => {
   const m = manifest()
 
-  it('uses the official cream and navy', () => {
-    expect(m.background_color).toBe('#F7F1DA')
-    expect(m.theme_color).toBe('#2D3A4F')
+  it('uses the house style off white and crimson', () => {
+    expect(m.background_color).toBe('#F2F0EA')
+    expect(m.theme_color).toBe('#6E1A1F')
     expect(m.description).toContain('Olympian and OLYMPN Sport')
   })
 

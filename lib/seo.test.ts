@@ -14,14 +14,14 @@ describe('seo', () => {
     expect(webSiteJsonLd().description).toBe(SITE_DESCRIPTION)
   })
 
-  it('uses the official navy and cream', () => {
-    expect(THEME_COLOR).toBe('#2D3A4F')
-    expect(BACKGROUND_COLOR).toBe('#F7F1DA')
+  it('uses the house style crimson and off white', () => {
+    expect(THEME_COLOR).toBe('#6E1A1F')
+    expect(BACKGROUND_COLOR).toBe('#F2F0EA')
   })
 
   it('points the organisation logo at the square 7ENO tile', () => {
     const org = organizationJsonLd()
-    expect(org.logo.url).toMatch(/\/brand\/instagram-logo-nieuw\.webp$/)
+    expect(org.logo.url).toMatch(/\/brand\/7eno-tile\.png$/)
     expect(org.image).toBe(org.logo.url)
   })
 

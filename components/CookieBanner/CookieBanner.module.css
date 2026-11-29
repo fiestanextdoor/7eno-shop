@@ -41,7 +41,7 @@
   padding: 0 var(--s-4);
   border: 1px solid var(--c-inverse-text);
   border-radius: var(--r-0);
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;

@@ -6,10 +6,9 @@ import { BEELDMERK, BRAND_COLOURS } from '@/lib/brand'
 export const size = { width: 64, height: 64 }
 export const contentType = 'image/png'
 
-// Favicon: the cream 7ENO mark on navy. Rendered once at build time. PNG until
-// Joep delivers the SVG exports (spec section 8 and 10).
+// Favicon: the Varsity 7 on crimson. Rendered once at build time.
 export default function Icon() {
-  const mark = readFileSync(join(process.cwd(), 'public', BEELDMERK.cream.src))
+  const mark = readFileSync(join(process.cwd(), 'public', BEELDMERK.varsity.src))
   return new ImageResponse(
     (
       <div
@@ -19,7 +18,7 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: BRAND_COLOURS.navy,
+          background: BRAND_COLOURS.crimson,
         }}
       >
         <img

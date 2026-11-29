@@ -25,7 +25,7 @@
 .teaser,
 .live {
   margin: 0;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-small);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -33,11 +33,9 @@
 
 .title {
   margin: 0;
-  font-family: var(--f-display-italic);
+  font-family: var(--f-display);
   font-size: var(--fs-display);
-  font-style: italic;
-  font-weight: 900;
-  font-variation-settings: 'wdth' 125;
+  font-weight: 400;
   line-height: 0.95;
   text-transform: uppercase;
 }
@@ -70,9 +68,13 @@
   gap: var(--s-2);
 }
 
-/* Orange text only on navy; on cream the dot carries the colour. */
+/* Sky on navy; on off white the crimson dot carries the colour. */
 .block[data-tone='dark'] .live {
-  color: var(--c-live);
+  color: var(--c-accent);
+}
+
+.block[data-tone='dark'] .dot {
+  background: var(--c-accent);
 }
 
 .dot {

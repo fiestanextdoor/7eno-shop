@@ -30,9 +30,9 @@ describe('SiteFooter', () => {
     expect(screen.getByLabelText('Email for drop alerts')).toBeInTheDocument()
   })
 
-  it('carries the cream v2 wordmark on the navy footer', () => {
+  it('carries the Varsity wordmark on the crimson footer', () => {
     render(<SiteFooter nav={MAIN_NAV} />)
     const img = screen.getByRole('img', { name: '7ENO' })
-    expect(decodeURIComponent(img.getAttribute('src') ?? '')).toContain('/brand/7eno-wordmark-cream.png')
+    expect(decodeURIComponent(img.getAttribute('src') ?? '')).toContain('/brand/7eno-wordmark-varsity.png')
   })
 })

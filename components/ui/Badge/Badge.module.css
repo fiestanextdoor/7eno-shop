@@ -5,9 +5,9 @@
   min-height: 22px;
   padding: 0 var(--s-2);
   border-radius: var(--r-1);
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1;
   text-transform: uppercase;
@@ -16,18 +16,18 @@
 }
 
 .new {
-  background: var(--c-peach);
+  background: var(--c-live);
+  color: var(--c-on-live);
 }
 
 .coming {
-  background: var(--c-sage);
+  background: var(--c-accent);
 }
 
-/* Rose on its own is too light for small navy text (spec section 2), so the
-   sold-out badge is a white chip with a rose marker plus the text. */
+/* The sold-out badge is a white chip with a crimson marker plus the text. */
 .sold-out {
   background: var(--c-surface);
-  border: 1px solid var(--c-rose);
+  border: 1px solid var(--c-live);
 }
 
 .sold-out::before {
@@ -35,7 +35,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--c-rose);
+  background: var(--c-live);
 }
 
 .edition {

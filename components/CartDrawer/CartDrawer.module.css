@@ -9,7 +9,7 @@
 }
 
 .groupTitle {
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -75,7 +75,7 @@
 }
 
 .progress[data-unlocked='true'] .fill {
-  background: var(--c-accent-ink);
+  background: var(--c-text);
 }
 
 .row {
@@ -86,7 +86,7 @@
 }
 
 .amount {
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-variant-numeric: tabular-nums;
 }
 

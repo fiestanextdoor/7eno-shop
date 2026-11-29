@@ -24,14 +24,14 @@ describe('OG font', () => {
     expect(font + logo * 1.34).toBeLessThan(500_000)
   })
 
-  it('loads as Archivo, weight 900, italic', async () => {
+  it('loads as Ultra, weight 400, upright', async () => {
     const font = await loadOgFont()
-    expect([font.name, font.weight, font.style]).toEqual(['Archivo', 900, 'italic'])
+    expect([font.name, font.weight, font.style]).toEqual(['Ultra', 400, 'normal'])
     expect(font.data.length).toBeGreaterThan(50_000)
   })
 
   it('ships the licence next to the font', () => {
-    expect(readFileSync(path.join(process.cwd(), 'app/_fonts/OFL.txt'), 'utf8')).toContain('SIL Open Font License')
+    expect(readFileSync(path.join(process.cwd(), 'app/_fonts/LICENSE.txt'), 'utf8')).toContain('Apache License')
   })
 })
 
@@ -39,7 +39,7 @@ describe('ogCardProps', () => {
   it('gives the site-wide card on cream with the navy wordmark', async () => {
     const props = await ogCardProps()
     expect([props.tone, props.title, props.label]).toEqual(['light', 'Olympian and OLYMPN Sport', 'Pronounced Zeno'])
-    expect([props.logo.width, props.logo.height]).toEqual([WORDMARK.navy.width, WORDMARK.navy.height])
+    expect([props.logo.width, props.logo.height]).toEqual([WORDMARK.varsity.width, WORDMARK.varsity.height])
     expect(dataUriBytes(props.logo.src).subarray(0, 8).toString('hex')).toBe(PNG_SIGNATURE)
   })
 

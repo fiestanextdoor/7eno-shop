@@ -32,7 +32,7 @@
 }
 
 .label {
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -63,8 +63,7 @@
 .link {
   font-family: var(--f-display);
   font-size: var(--fs-h1);
-  font-weight: 900;
-  font-variation-settings: 'wdth' 125;
+  font-weight: 400;
   line-height: 0.95;
   text-transform: uppercase;
   color: var(--c-text);
@@ -86,7 +85,7 @@
 }
 
 .secondaryLink {
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;

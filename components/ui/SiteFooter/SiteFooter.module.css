@@ -1,12 +1,16 @@
 /* Rounded top corners over whatever is above: the page colour, or a band
-   that tucks itself under the footer (home waitlist). */
+   that tucks itself under the footer (home waitlist). The footer is the
+   Varsity moment of the site: crimson, cream, and the olive wreath pattern
+   tone on tone. */
 .footer {
   position: relative;
   z-index: 1;
   border-radius: var(--r-ui) var(--r-ui) 0 0;
-  background: var(--c-inverse-bg);
-  color: var(--c-inverse-text);
+  background: var(--c-brand) url('/brand/patroon-varsity.svg') center / cover;
+  color: var(--c-cream);
   font-family: var(--f-body);
+  --c-inverse-text: var(--c-cream);
+  --c-accent-ink: var(--c-cream);
 }
 
 .grid {
@@ -32,7 +36,7 @@
 
 .colTitle {
   margin: 0 0 var(--s-4);
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -71,12 +75,12 @@
   max-width: var(--l-max);
   margin: 0 auto;
   padding: var(--s-5) var(--l-gutter);
-  border-top: 1px solid var(--c-text-muted);
+  border-top: 1px solid color-mix(in srgb, var(--c-cream) 35%, transparent);
 }
 
 .legal {
   margin: 0;
-  font-family: var(--f-mono);
+  font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;

@@ -1,27 +1,30 @@
 /*
- * 7ENO rebrand v2 design tokens (spec section 2). New prefixes only, so they
- * sit next to the old tokens in globals.css without clashing. New components
- * use these tokens and nothing else.
+ * 7ENO design tokens, 2027 house style (docs/brand/huisstijl-v2027). Maritime
+ * is the calm base of the site: off white ground, navy text, sky accent.
+ * Varsity is the brand: crimson for the announcement bar, footer, calls to
+ * action and links, cream on top of it. Components use these tokens and
+ * nothing else.
  */
 :root {
   /* Colour */
-  --c-bg: #F7F1DA;
+  --c-bg: #F2F0EA;
   --c-surface: #FFFFFF;
-  --c-stone: #C4C4B5;
-  --c-text: #2D3A4F;
-  --c-text-muted: #5B5A58;
-  --c-border-strong: #8A897F;
-  --c-accent: #7995C7;
-  --c-accent-ink: #3E5A8F;
-  --c-live: #FEAB27;
-  --c-sage: #BACCB1;
-  --c-rose: #E8697D;
-  --c-peach: #F5C190;
-  --c-inverse-bg: #2D3A4F;
-  --c-inverse-text: #F7F1DA;
+  --c-stone: #D5D1C6;
+  --c-text: #1F3550;
+  --c-text-muted: #55606E;
+  --c-border-strong: #7C8590;
+  --c-accent: #9DB7D5;
+  --c-brand: #6E1A1F;
+  --c-cream: #F1E6D2;
+  --c-accent-ink: var(--c-brand);
+  --c-live: var(--c-brand);
+  --c-on-live: var(--c-cream);
+  --c-obsidian: #141414;
+  --c-inverse-bg: #1F3550;
+  --c-inverse-text: #F2F0EA;
   --c-success: #3E5A2E;
   --c-error: #A32020;
-  --c-focus: #2D3A4F;
+  --c-focus: #1F3550;
   --c-swatch-rose-red: #621926;
   --c-swatch-pistachio: #9CAF92;
   --c-swatch-mocha: #9E7551;
@@ -30,14 +33,14 @@
   --c-swatch-olive: #3C3D2E;
   --c-swatch-maritime: #071429;
 
-  /* Type */
-  --f-display: var(--font-archivo), 'Archivo Black', 'Arial Black', sans-serif;
-  --f-display-italic: var(--font-archivo-italic), var(--f-display);
-  --f-body: var(--font-instrument), system-ui, sans-serif;
-  --f-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --fs-display: clamp(2.75rem, 8vw, 7.5rem);
-  --fs-h1: clamp(2rem, 5vw, 4rem);
-  --fs-h2: clamp(1.5rem, 3vw, 2.25rem);
+  /* Type: Ultra has one upright weight, so nothing may fake a bold or an italic. */
+  font-synthesis: none;
+  --f-display: var(--font-ultra), 'Rockwell Extra Bold', Georgia, serif;
+  --f-body: var(--font-archivo), system-ui, sans-serif;
+  --f-label: var(--font-archivo), system-ui, sans-serif;
+  --fs-display: clamp(2.5rem, 6.4vw, 6rem);
+  --fs-h1: clamp(1.875rem, 4.2vw, 3.5rem);
+  --fs-h2: clamp(1.375rem, 2.6vw, 2rem);
   --fs-h3: 1.25rem;
   --fs-body: 1rem;
   --fs-small: 0.875rem;
@@ -78,6 +81,15 @@
   --m-slow: 400ms;
   --m-ease: cubic-bezier(0.2, 0, 0, 1);
   --m-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark grounds (navy bands, the crimson footer): crimson does not read there,
+   so the accent fill turns cream and accent text turns sky. */
+[data-tone='dark'],
+[data-ground='dark'] {
+  --c-live: var(--c-cream);
+  --c-on-live: var(--c-brand);
+  --c-accent-ink: var(--c-accent);
 }
 
 :root[data-announce-hidden] {

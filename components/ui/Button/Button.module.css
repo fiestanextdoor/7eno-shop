@@ -1,6 +1,6 @@
-/* Buttons: mono label, hard edges, a 1px border and a solid fill that swaps
-   on hover. Primary is navy, accent is the orange from the drop clock (navy on
-   orange is 7.7:1, so it works at label size), ghost is an outline. */
+/* Buttons: Archivo label in capitals, a 1px border and a solid fill that swaps
+   on hover. Primary is navy, accent is Varsity crimson with cream on it (9.9:1),
+   ghost is an outline. */
 .button {
   position: relative;
   display: inline-flex;
@@ -9,8 +9,8 @@
   gap: var(--s-2);
   border: 1px solid var(--c-text);
   border-radius: var(--r-0);
-  font-family: var(--f-mono);
-  font-weight: 500;
+  font-family: var(--f-label);
+  font-weight: 600;
   font-size: var(--fs-small);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -57,18 +57,18 @@
 .primary:hover:not(:disabled) {
   background: var(--c-live);
   border-color: var(--c-live);
-  color: var(--c-text);
+  color: var(--c-on-live);
 }
 
 .accent {
   background: var(--c-live);
   border-color: var(--c-live);
-  color: var(--c-text);
+  color: var(--c-on-live);
 }
 
 .accent:hover:not(:disabled) {
-  background: var(--c-text);
-  border-color: var(--c-text);
+  background: var(--c-on-live);
+  border-color: var(--c-on-live);
   color: var(--c-live);
 }
 
