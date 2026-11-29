@@ -1,8 +1,9 @@
-/* Text pages (About, FAQ, Size guide, Returns, Terms, Privacy): one text
-   column under a big heading, v2 tokens only (spec section 5, Content). */
+/* Text pages (About, FAQ, Contact, Size guide, Returns, Terms, Privacy): a
+   full-width navy heading band like the bands on the home page, then the text
+   in sections. Wide screens set each section as heading left, text right. */
 
 .page {
-  padding: calc(var(--l-chrome) + var(--s-8)) var(--l-gutter) var(--s-9);
+  padding-bottom: var(--s-9);
   background: var(--c-bg);
   color: var(--c-text);
   font-family: var(--f-body);
@@ -10,16 +11,25 @@
   line-height: 1.5;
 }
 
-.inner {
-  max-width: var(--l-text-max);
-  margin: 0 auto;
+/* Everything keeps the page gutter; only the heading band runs edge to edge. */
+.inner > * {
+  margin-inline: var(--l-gutter);
+}
+
+.inner > .hero {
+  margin-inline: 0;
 }
 
 .hero {
   display: grid;
   gap: var(--s-4);
-  padding-bottom: var(--s-7);
-  border-bottom: 1px solid var(--c-stone);
+  padding: calc(var(--l-chrome) + var(--s-9)) var(--l-gutter) var(--s-8);
+  background: var(--c-inverse-bg) url('/brand/patroon-maritime.svg') center top / 660px auto repeat;
+  color: var(--c-inverse-text);
+  /* A dark ground: the accent fill turns cream, accent text turns sky. */
+  --c-live: var(--c-cream);
+  --c-on-live: var(--c-brand);
+  --c-accent-ink: var(--c-accent);
 }
 
 .eyebrow,
@@ -33,22 +43,29 @@
   color: var(--c-text-muted);
 }
 
+.hero .eyebrow,
+.hero .meta {
+  color: var(--c-accent);
+}
+
 .meta {
   margin-top: var(--s-3);
 }
 
 .title {
+  max-width: 18ch;
   margin: 0;
   font-family: var(--f-display);
-  font-size: var(--fs-h1);
+  font-size: clamp(2.5rem, 7vw, 6rem);
   font-weight: 400;
-  line-height: 1;
+  line-height: 0.92;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 
 .lead,
 .intro {
+  max-width: var(--l-text-max);
   margin: 0;
   font-size: 1.125rem;
 }
@@ -63,8 +80,34 @@
   padding-top: var(--s-7);
 }
 
+.section + .section {
+  margin-top: var(--s-7);
+  border-top: 1px solid var(--c-stone);
+}
+
 .section p {
   margin: 0;
+}
+
+.section > * {
+  max-width: var(--l-text-max);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--s-8);
+  }
+
+  .section > * {
+    grid-column: 2;
+  }
+
+  .section > .h2,
+  .section > .heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }
 
 .h2,
@@ -144,6 +187,21 @@
   color: var(--c-text);
 }
 
+.hero .ctaGhost {
+  border-color: currentColor;
+  color: inherit;
+}
+
+.hero .ctaGhost:hover {
+  border-color: var(--c-cream);
+  background: var(--c-cream);
+  color: var(--c-brand);
+}
+
+.hero .link {
+  color: inherit;
+}
+
 .cta:hover {
   background: var(--c-live-hover);
   border-color: var(--c-live-hover);
@@ -173,16 +231,20 @@
 .related {
   display: grid;
   gap: var(--l-grid-gap);
-  background: var(--c-stone);
 }
 
 .relatedCard {
   display: grid;
   gap: var(--s-2);
   padding: var(--s-5);
-  background: var(--c-surface);
+  background: var(--c-ground);
   color: var(--c-text);
   text-decoration: none;
+}
+
+.relatedCard:hover .relatedTitle {
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 .relatedTitle {

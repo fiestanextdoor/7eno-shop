@@ -68,7 +68,7 @@ export default async function CollectionPage({ params }: Props) {
   ])
 
   return (
-    <main className={styles.page} data-tone={drop.tone}>
+    <main className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <DropBlock drop={view} now={now} as="h1" withIntro withLink={false} />
       {tiles.length > 0 ? (

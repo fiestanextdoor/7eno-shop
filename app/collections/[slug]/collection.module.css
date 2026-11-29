@@ -1,21 +1,12 @@
 .page {
   min-height: 100vh;
   padding-top: var(--l-chrome);
-  /* Room between the last tiles and the rounded footer. */
-  padding-bottom: calc(var(--s-9) + var(--r-ui));
   background: var(--c-bg);
   color: var(--c-text);
 }
 
-.page[data-tone='dark'] {
-  background: var(--c-inverse-bg);
-  color: var(--c-inverse-text);
-}
-
 .lineup {
-  max-width: var(--l-max);
-  margin: 0 auto;
-  padding-bottom: var(--s-9);
+  padding-top: var(--l-grid-gap);
 }
 
 .lineupGrid {
@@ -31,7 +22,6 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: var(--r-ui);
   background: var(--c-ground);
 }
 
