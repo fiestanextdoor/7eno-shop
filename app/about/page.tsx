@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { MODEL_DUNE } from '@/lib/brand'
 import { absoluteUrl, BASE_URL, BRAND, breadcrumbJsonLd } from '@/lib/seo'
 import styles from './about.module.css'
 
@@ -57,7 +56,7 @@ export default function AboutPage() {
             <Image src="/brand/ad-pistachio-hero.jpg" alt="Model in de Oversized hoodie in Pistachio" fill sizes="(min-width: 1024px) 490px, 50vw" loading="eager" />
           </div>
           <div className={styles.photo}>
-            <Image src={MODEL_DUNE.src} alt="Model in de Relaxed hoodie in Dune" fill sizes="(min-width: 1024px) 490px, 50vw" loading="eager" />
+            <Image src="/brand/ad-dune-worn.jpg" alt="Model in de Relaxed hoodie in Dune" fill sizes="(min-width: 1024px) 490px, 50vw" loading="eager" />
           </div>
         </div>
 

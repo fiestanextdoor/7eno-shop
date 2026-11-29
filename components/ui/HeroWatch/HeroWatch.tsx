@@ -13,9 +13,10 @@ export default function HeroWatch() {
     if (!hero) return
     const root = document.documentElement
     const update = () => {
-      // Switch once the hero has left the screen: the header that rode on it is
-      // out of view by then, and the crimson one can slide in.
-      root.toggleAttribute('data-past-hero', window.scrollY > hero.offsetTop + hero.offsetHeight - 8)
+      // Switch once only a header's height of the hero is left: a jump to the
+      // section below it (#shop) stops exactly there, and must get the crimson header.
+      const header = document.querySelector<HTMLElement>('header')?.offsetHeight ?? 0
+      root.toggleAttribute('data-past-hero', window.scrollY > hero.offsetTop + hero.offsetHeight - header - 8)
     }
     update()
     window.addEventListener('scroll', update, { passive: true })

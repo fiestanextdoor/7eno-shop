@@ -70,7 +70,6 @@ export default function PiecePanel({ name, colours, flip = false }: PiecePanelPr
                   aria-label={colour.name}
                   onMouseEnter={() => setPreview(i)}
                   onMouseLeave={() => setPreview(null)}
-                  onFocus={() => setChosen(i)}
                   onClick={() => setChosen(i)}
                 />
               </li>

@@ -102,7 +102,7 @@ describe('home', () => {
   it('promotes the account under its own name and opens the panel on registering', async () => {
     render(await HomePage())
     const members = screen.getByRole('region', { name: MEMBERS_NAME })
-    expect(members).toHaveTextContent(`${MEMBERS_NAME} is je account bij 7ENO. Daarmee volg je je bestellingen.`)
+    expect(members).toHaveTextContent(`${MEMBERS_NAME} spreek je uit als zone. Het is je account bij 7ENO, daarmee volg je je bestellingen.`)
     const opened = jest.fn()
     window.addEventListener(ACCOUNT_OPEN_EVENT, (event) => opened((event as CustomEvent).detail))
     fireEvent.click(within(members).getByRole('button', { name: 'Account aanmaken' }))

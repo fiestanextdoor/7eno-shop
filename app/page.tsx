@@ -70,7 +70,7 @@ const PIECES = [
     match: 'Relaxed',
     name: 'Relaxed hoodie',
     colours: [
-      { name: 'Dune', src: '/drops/olympn-sport/dune.webp', swatch: 'var(--c-swatch-dune)', worn: MODEL_DUNE.src },
+      { name: 'Dune', src: '/drops/olympn-sport/dune.webp', swatch: 'var(--c-swatch-dune)', worn: '/brand/ad-dune-worn.jpg' },
       { name: 'Maritime', src: '/drops/olympn-sport/maritime.webp', swatch: 'var(--c-swatch-maritime)' },
       { name: 'Olive', src: '/drops/olympn-sport/olive.webp', swatch: 'var(--c-swatch-olive)' },
       { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-relaxed.webp', swatch: 'var(--c-swatch-obsidian)' },
@@ -142,7 +142,7 @@ export default async function HomePage() {
       <section className={styles.members} data-ground="dark" aria-labelledby="home-members-title">
         <h2 id="home-members-title" className={styles.membersTitle}>{MEMBERS_NAME}</h2>
         <div className={styles.membersText}>
-          <p className={styles.membersLine}>{MEMBERS_NAME} is je account bij 7ENO. Daarmee volg je je bestellingen.</p>
+          <p className={styles.membersLine}>{MEMBERS_NAME} spreek je uit als zone. Het is je account bij 7ENO, daarmee volg je je bestellingen.</p>
           <AccountCta>Account aanmaken</AccountCta>
         </div>
       </section>

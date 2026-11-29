@@ -155,6 +155,8 @@
   padding: var(--s-9) var(--l-gutter);
   background: var(--c-obsidian);
   color: var(--c-cream);
+  /* An obsidian shadow would not show on obsidian. */
+  --c-shadow: var(--c-brand);
 }
 
 .membersTitle {
@@ -248,13 +250,13 @@
     display: block;
   }
 
+}
+
+@media (min-width: 1024px) {
   .members {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     align-items: end;
   }
-}
-
-@media (min-width: 1024px) {
   .panels {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

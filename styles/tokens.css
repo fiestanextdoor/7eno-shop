@@ -94,7 +94,6 @@
   --c-on-live: var(--c-brand);
   --c-accent-ink: var(--c-accent);
   --c-focus: var(--c-cream);
-  --c-shadow: var(--c-accent);
 }
 
 @media (min-width: 768px) {
