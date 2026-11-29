@@ -80,17 +80,37 @@ async function tile() {
 }
 
 /**
- * Pattern of olive wreath and lightning 7 for behind the brand bands. The
+ * Pattern of olive wreath and lightning 7 for behind the brand bands, as a
+ * tile that repeats without a seam. The source is a 1920x1080 composition
+ * that cuts shapes at its edges, so repeating it slices wreaths in half. Its
+ * grid repeats every 880 px across and 720 px down (two rows, the second
+ * shifted by 220 px), so one tile of that size holds the whole pattern. The
  * source lights up a few shapes in cream; behind text those would fight the
  * copy, so every shape gets the darker tone and the pattern stays tone on tone.
  */
 async function patterns() {
-  const LIGHT = { varsity: '#F1E6D2', maritime: '#F2F0EA' }
+  const GROUND = { varsity: '#6E1A1F', maritime: '#1F3550' }
   const TONE = { varsity: '#5A1418', maritime: '#18293F' }
+  const TILE = { width: 880, height: 720 }
+  // Centres of the shapes inside one tile, read off the source grid.
+  const WREATHS = [[720, 480], [60, 120]]
+  const SEVENS = [[280, 480], [500, 120]]
   for (const name of COLLECTIONS) {
     const svg = await readFile(path.join(SRC, `patroon/7ENO_patroon_olijf_bliksem7_${name}_16x9.svg`), 'utf8')
-    if (!svg.includes(LIGHT[name])) throw new Error(`No ${LIGHT[name]} shapes in the ${name} pattern; check the source`)
-    await writeFile(path.join(OUT, `patroon-${name}.svg`), svg.replaceAll(LIGHT[name], TONE[name]))
+    const defs = /<defs>.*?<\/defs>/s.exec(svg)?.[0]
+    if (!defs || !defs.includes('id="o"') || !defs.includes('id="s"')) throw new Error(`No wreath and 7 symbols in the ${name} pattern; check the source`)
+    const uses = []
+    // Draw every shape nine times, one tile apart, so what leaves one edge enters at the other.
+    for (const dx of [-TILE.width, 0, TILE.width]) {
+      for (const dy of [-TILE.height, 0, TILE.height]) {
+        for (const [x, y] of WREATHS) uses.push(`<use href="#o" x="${x - 190 + dx}" y="${y - 190 + dy}" width="380" height="380"/>`)
+        for (const [x, y] of SEVENS) uses.push(`<use href="#s" x="${x - 87.1 + dx}" y="${y - 125 + dy}" width="174.2" height="250"/>`)
+      }
+    }
+    const tile =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE.width}" height="${TILE.height}" viewBox="0 0 ${TILE.width} ${TILE.height}">` +
+      `${defs}<rect width="${TILE.width}" height="${TILE.height}" fill="${GROUND[name]}"/><g fill="${TONE[name]}">${uses.join('')}</g></svg>`
+    await writeFile(path.join(OUT, `patroon-${name}.svg`), tile)
   }
 }
 

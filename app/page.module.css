@@ -127,12 +127,8 @@
 }
 
 /* Waitlist strip */
-/* Bands open with rounded top corners over the page colour, like the tiles.
-   This one runs on under the footer, so its corners sit on sage, not cream. */
 .waitlist {
-  margin-bottom: calc(var(--r-ui) * -1);
-  padding: var(--s-9) var(--l-gutter) calc(var(--s-9) + var(--r-ui));
-  border-radius: var(--r-ui) var(--r-ui) 0 0;
+  padding: var(--s-9) var(--l-gutter);
   background: var(--c-accent);
   color: var(--c-text);
 }

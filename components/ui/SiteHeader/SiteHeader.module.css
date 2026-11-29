@@ -4,6 +4,14 @@
   height: var(--l-nav);
   background: var(--c-brand);
   color: var(--c-cream);
+  transition: background-color var(--m-base) var(--m-ease);
+}
+
+/* Over a full-bleed hero (a page marks it with data-overlay-hero) the header
+   starts see-through and turns crimson once the page has scrolled, which is
+   when AppShell sets data-announce-hidden. */
+:global(html:has([data-overlay-hero]):not([data-announce-hidden])) .header {
+  background: transparent;
 }
 
 .inner {
