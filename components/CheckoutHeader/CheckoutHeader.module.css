@@ -5,8 +5,9 @@
   min-height: var(--l-nav);
   padding: 0 var(--l-gutter);
   border-bottom: 1px solid var(--c-stone);
-  background: var(--c-bg);
-  color: var(--c-text);
+  background: var(--c-brand);
+  color: var(--c-cream);
+  --c-text-muted: var(--c-cream);
 }
 
 .back {

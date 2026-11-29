@@ -40,9 +40,9 @@
   text-transform: uppercase;
 }
 
-/* Large periwinkle headings on navy (spec section 2). */
+/* Headings on navy stay off white: Ultra in a pastel loses its punch. */
 .block[data-tone='dark'] .title {
-  color: var(--c-accent);
+  color: var(--c-inverse-text);
 }
 
 .intro {

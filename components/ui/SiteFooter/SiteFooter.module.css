@@ -6,7 +6,7 @@
   position: relative;
   z-index: 1;
   border-radius: var(--r-ui) var(--r-ui) 0 0;
-  background: var(--c-brand) url('/brand/patroon-varsity.svg') center / cover;
+  background: var(--c-brand) url('/brand/patroon-varsity.svg') center top / 1200px auto repeat;
   color: var(--c-cream);
   font-family: var(--f-body);
   --c-inverse-text: var(--c-cream);

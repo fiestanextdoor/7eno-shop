@@ -7,7 +7,7 @@
   height: 44px;
   border: 0;
   background: none;
-  color: var(--c-text);
+  color: inherit;
   text-decoration: none;
   transition: opacity var(--m-fast) var(--m-ease);
 }
@@ -17,7 +17,7 @@
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--c-focus);
+  outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
@@ -28,5 +28,5 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--c-success);
+  background: var(--c-cream);
 }

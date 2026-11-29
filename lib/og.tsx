@@ -59,8 +59,9 @@ export async function ogCardProps(slug?: string): Promise<OgCardProps> {
 /** The 1200x630 card: logo top left, edition label, big title, tagline, a colour bar. Flexbox only. */
 export function OgCard({ label, title, tagline, tone, logo }: OgCardProps): ReactElement {
   const dark = tone === 'dark'
-  const background = dark ? BRAND_COLOURS.maritime : BRAND_COLOURS.offWhite
-  const colour = dark ? BRAND_COLOURS.offWhite : BRAND_COLOURS.maritime
+  // Socials are Varsity (crimson, cream); a dark drop keeps the Maritime navy.
+  const background = dark ? BRAND_COLOURS.maritime : BRAND_COLOURS.crimson
+  const colour = dark ? BRAND_COLOURS.offWhite : BRAND_COLOURS.cream
   const logoHeight = logo.width / logo.height > 2 ? 96 : 120
   return (
     <div
@@ -92,7 +93,7 @@ export function OgCard({ label, title, tagline, tone, logo }: OgCardProps): Reac
           bottom: 0,
           height: 16,
           display: 'flex',
-          background: dark ? BRAND_COLOURS.sky : BRAND_COLOURS.crimson,
+          background: dark ? BRAND_COLOURS.sky : BRAND_COLOURS.obsidian,
         }}
       />
     </div>

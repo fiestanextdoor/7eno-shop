@@ -19,6 +19,8 @@
   --c-accent-ink: var(--c-brand);
   --c-live: var(--c-brand);
   --c-on-live: var(--c-cream);
+  --c-live-hover: var(--c-text);
+  --c-on-live-hover: var(--c-inverse-text);
   --c-obsidian: #141414;
   --c-inverse-bg: #1F3550;
   --c-inverse-text: #F2F0EA;
@@ -38,10 +40,10 @@
   --f-display: var(--font-ultra), 'Rockwell Extra Bold', Georgia, serif;
   --f-body: var(--font-archivo), system-ui, sans-serif;
   --f-label: var(--font-archivo), system-ui, sans-serif;
-  --fs-display: clamp(2.5rem, 6.4vw, 6rem);
+  --fs-display: clamp(3.25rem, 7vw, 6.5rem);
   --fs-h1: clamp(1.875rem, 4.2vw, 3.5rem);
   --fs-h2: clamp(1.375rem, 2.6vw, 2rem);
-  --fs-h3: 1.25rem;
+  --fs-h3: clamp(1.375rem, 1.8vw, 1.625rem);
   --fs-body: 1rem;
   --fs-small: 0.875rem;
   --fs-label: 0.75rem;
@@ -89,6 +91,8 @@
 [data-ground='dark'] {
   --c-live: var(--c-cream);
   --c-on-live: var(--c-brand);
+  --c-live-hover: var(--c-accent);
+  --c-on-live-hover: var(--c-text);
   --c-accent-ink: var(--c-accent);
 }
 

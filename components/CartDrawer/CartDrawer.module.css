@@ -51,7 +51,7 @@
 }
 
 .progressText .amount {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .progress[data-unlocked='true'] .progressText {

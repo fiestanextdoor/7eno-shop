@@ -42,7 +42,7 @@
   font-family: var(--f-display);
   font-size: var(--fs-h1);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 1;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -73,7 +73,7 @@
   font-family: var(--f-display);
   font-size: var(--fs-h3);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 1.05;
   text-transform: uppercase;
 }
 
@@ -134,8 +134,9 @@
 }
 
 .cta {
-  background: var(--c-text);
-  color: var(--c-inverse-text);
+  background: var(--c-live);
+  border-color: var(--c-live);
+  color: var(--c-on-live);
 }
 
 .ctaGhost {
@@ -144,9 +145,9 @@
 }
 
 .cta:hover {
-  background: var(--c-live);
-  border-color: var(--c-live);
-  color: var(--c-on-live);
+  background: var(--c-live-hover);
+  border-color: var(--c-live-hover);
+  color: var(--c-on-live-hover);
 }
 
 .ctaGhost:hover {
@@ -188,7 +189,7 @@
   font-family: var(--f-display);
   font-size: var(--fs-h3);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 1.05;
   text-transform: uppercase;
 }
 

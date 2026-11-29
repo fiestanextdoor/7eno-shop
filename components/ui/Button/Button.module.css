@@ -1,6 +1,7 @@
 /* Buttons: Archivo label in capitals, a 1px border and a solid fill that swaps
-   on hover. Primary is navy, accent is Varsity crimson with cream on it (9.9:1),
-   ghost is an outline. */
+   on hover. Primary and accent are Varsity crimson with cream on it (9.9:1) and
+   turn navy on hover; on dark grounds the tokens flip to cream and sky. Ghost
+   is an outline. */
 .button {
   position: relative;
   display: inline-flex;
@@ -33,9 +34,12 @@
   transform: translateY(1px);
 }
 
+/* An outline instead of a faded fill: half-transparent crimson reads as broken. */
 .button:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
+  border: 1px dashed var(--c-border-strong);
+  background: transparent;
+  color: var(--c-text-muted);
 }
 
 .md {
@@ -48,28 +52,18 @@
   padding: 0 var(--s-7);
 }
 
-.primary {
-  background: var(--c-text);
-  border-color: var(--c-text);
-  color: var(--c-inverse-text);
-}
-
-.primary:hover:not(:disabled) {
-  background: var(--c-live);
-  border-color: var(--c-live);
-  color: var(--c-on-live);
-}
-
+.primary,
 .accent {
   background: var(--c-live);
   border-color: var(--c-live);
   color: var(--c-on-live);
 }
 
+.primary:hover:not(:disabled),
 .accent:hover:not(:disabled) {
-  background: var(--c-on-live);
-  border-color: var(--c-on-live);
-  color: var(--c-live);
+  background: var(--c-live-hover);
+  border-color: var(--c-live-hover);
+  color: var(--c-on-live-hover);
 }
 
 .ghost {

@@ -24,7 +24,7 @@ export const SWATCH_HEX: Readonly<Record<string, string>> = {
 }
 
 /** --c-stone: a neutral swatch for a colour that is named but not in the palette yet. */
-const FALLBACK_HEX = '#C4C4B5'
+const FALLBACK_HEX = '#D5D1C6'
 
 /**
  * The colours of `current`'s product family within its drop, in the drop's

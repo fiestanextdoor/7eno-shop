@@ -1,8 +1,9 @@
+/* The header is Varsity: crimson with cream, the ground the wordmark is drawn
+   for (cream on off white is 1.08:1 and the fill disappears). */
 .header {
   height: var(--l-nav);
-  background: var(--c-bg);
-  color: var(--c-text);
-  border-bottom: 1px solid var(--c-stone);
+  background: var(--c-brand);
+  color: var(--c-cream);
 }
 
 .inner {
@@ -39,7 +40,7 @@
   display: inline-flex;
   align-items: center;
   width: auto;
-  height: 32px;
+  height: 40px;
 }
 
 .nav {
@@ -62,7 +63,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--c-text);
+  color: inherit;
   text-decoration: none;
 }
 
@@ -97,8 +98,8 @@
   height: 18px;
   padding: 0 var(--s-1);
   border-radius: 9px;
-  background: var(--c-text);
-  color: var(--c-inverse-text);
+  background: var(--c-cream);
+  color: var(--c-brand);
   font-family: var(--f-label);
   font-size: var(--fs-label);
   line-height: 18px;
@@ -109,7 +110,7 @@
 .iconButton:focus-visible,
 .navLink:focus-visible,
 .logo:focus-visible {
-  outline: 2px solid var(--c-focus);
+  outline: 2px solid var(--c-cream);
   outline-offset: 2px;
 }
 

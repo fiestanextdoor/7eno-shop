@@ -2,8 +2,9 @@
   margin-top: var(--s-9);
   padding: var(--s-9) var(--l-gutter);
   border-radius: var(--r-ui) var(--r-ui) 0 0;
-  background: var(--c-inverse-bg) url('/brand/patroon-maritime.svg') center / cover;
+  background: var(--c-inverse-bg) url('/brand/patroon-maritime.svg') center top / 1200px auto repeat;
   color: var(--c-inverse-text);
+  overflow-x: clip;
 }
 
 .band :focus-visible {
@@ -38,7 +39,7 @@
   font-family: var(--f-display);
   font-size: var(--fs-h1);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 1;
   text-transform: uppercase;
 }
 
@@ -58,6 +59,8 @@
 
 .buttons a {
   gap: var(--s-2);
+  max-width: 100%;
+  letter-spacing: 0.04em;
 }
 
 .grid {

@@ -33,12 +33,12 @@
   font-family: var(--f-display);
   font-size: var(--fs-h1);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 1;
   text-transform: uppercase;
 }
 
 .card[data-tone='dark'] .title {
-  color: var(--c-accent);
+  color: var(--c-inverse-text);
 }
 
 .window,
