@@ -17,7 +17,7 @@ function LoginForm() {
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(
-    errorParam === 'auth_failed' ? 'Login failed. Please try again.' : null
+    errorParam === 'auth_failed' ? 'Inloggen is niet gelukt. Probeer het opnieuw.' : null
   )
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -27,7 +27,7 @@ function LoginForm() {
     const supabase = createClient()
     const { error: authError } = await supabase.auth.signInWithPassword({ email, password })
     if (authError) {
-      setError('Incorrect email or password.')
+      setError('Het e-mailadres of wachtwoord klopt niet.')
       setLoading(false)
       return
     }
@@ -36,23 +36,23 @@ function LoginForm() {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} lang="nl">
       <div className={styles.card}>
         <p className={styles.brand}>7ENO</p>
-        <h1 className={styles.title}>Sign in</h1>
+        <h1 className={styles.title}>Inloggen</h1>
 
         <GoogleSignIn
           redirectTo={redirect}
           text="signin_with"
-          fallbackLabel="Continue with Google"
+          fallbackLabel="Verder met Google"
           fallbackClassName={styles.googleBtn}
           onError={setError}
         />
 
-        <div className={styles.divider}><span>or</span></div>
+        <div className={styles.divider}><span>of</span></div>
 
         <form onSubmit={handleLogin} className={styles.form}>
-          <label htmlFor="login-email" className={styles.fieldLabel}>Email address</label>
+          <label htmlFor="login-email" className={styles.fieldLabel}>E-mailadres</label>
           <input
             id="login-email"
             type="email"
@@ -61,10 +61,10 @@ function LoginForm() {
             onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
-            placeholder="you@example.com"
+            placeholder="jij@voorbeeld.nl"
           />
 
-          <label htmlFor="login-password" className={styles.fieldLabel}>Password</label>
+          <label htmlFor="login-password" className={styles.fieldLabel}>Wachtwoord</label>
           <input
             id="login-password"
             type="password"
@@ -79,13 +79,13 @@ function LoginForm() {
           {error && <p className={styles.error} role="alert">{error}</p>}
 
           <button type="submit" className={styles.submitBtn} disabled={loading}>
-            {loading ? 'Loading...' : 'Sign in'}
+            {loading ? 'Bezig...' : 'Inloggen'}
           </button>
         </form>
 
         <p className={styles.switchLink}>
-          Don&apos;t have an account?{' '}
-          <Link href="/account/register">Register</Link>
+          Nog geen account?{' '}
+          <Link href="/account/register">Registreren</Link>
         </p>
       </div>
     </div>

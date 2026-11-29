@@ -43,7 +43,7 @@ describe('size guide', () => {
 
   it('captions tables with a colon and marks empty cells with a hyphen', async () => {
     render(await SizeGuidePage())
-    expect(screen.getByText('OLYMPN Sport oversized hoodie: body measurements (cm)')).toBeInTheDocument()
+    expect(screen.getByText('OLYMPN Sport oversized hoodie: lichaamsmaten (cm)')).toBeInTheDocument()
     expect(screen.getAllByRole('cell', { name: '-' }).length).toBeGreaterThan(0)
   })
 

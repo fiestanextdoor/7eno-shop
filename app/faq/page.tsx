@@ -5,10 +5,10 @@ import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import styles from '@/components/ui/TextPage/TextPage.module.css'
 
 const DESCRIPTION =
-  'Answers about ordering at 7ENO (Zeno): payment with iDEAL, delivery times for made-to-order pieces, shipping costs, 14-day returns and sizing.'
+  'Antwoorden over bestellen bij 7ENO (Zeno): betalen met iDEAL, levertijd van op bestelling gemaakte kleding, verzendkosten, 14 dagen retourneren en maten.'
 
 export const metadata: Metadata = {
-  title: 'FAQ: ordering, delivery and returns',
+  title: 'Veelgestelde vragen: bestellen, levering en retourneren',
   description: DESCRIPTION,
   keywords: [
     '7ENO FAQ', 'Zeno FAQ', 'verzendkosten', 'levertijd', 'retourneren', 'iDEAL betalen',
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/faq' },
   openGraph: {
-    title: 'FAQ · 7ENO (Zeno)',
+    title: 'Veelgestelde vragen · 7ENO (Zeno)',
     description: DESCRIPTION,
     url: absoluteUrl('/faq'),
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'FAQ · 7ENO (Zeno)', description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: 'Veelgestelde vragen · 7ENO (Zeno)', description: DESCRIPTION },
 }
 
 interface Faq {
@@ -35,91 +35,82 @@ interface Faq {
 
 const GROUPS: { title: string; items: Faq[] }[] = [
   {
-    title: 'Ordering and payment',
+    title: 'Bestellen en betalen',
     items: [
       {
-        q: 'Which payment methods can I use?',
-        a: 'You can pay with iDEAL or with a credit or debit card. Payments are handled by Stripe, so your card details are never stored on our own servers.',
+        q: 'Hoe kan ik betalen?',
+        a: 'Je betaalt met iDEAL of met een creditcard of betaalpas. Stripe verwerkt de betaling. Je kaartgegevens worden nooit op onze eigen servers opgeslagen.',
       },
       {
-        q: 'Do I need an account to order?',
-        a: 'No. You can complete your order as a guest. Creating an account is optional and mainly useful if you want to follow your order status and keep your address for next time.',
+        q: 'Heb ik een account nodig om te bestellen?',
+        a: 'Nee. Je kunt als gast bestellen. Met een account kun je de status van je bestelling volgen en je adres bewaren voor een volgende keer.',
       },
       {
-        q: 'Can I change or cancel my order after placing it?',
-        a: 'Get in touch as soon as possible at info@7eno.shop. Because every piece is made to order, production can start quickly. Once it has, the order can no longer be changed, but you can still return it after delivery.',
+        q: 'Kan ik mijn bestelling nog wijzigen of annuleren?',
+        a: 'Mail zo snel mogelijk naar info@7eno.shop. Elk stuk wordt op bestelling gemaakt, dus de productie kan snel beginnen. Is die gestart, dan kan de bestelling niet meer worden gewijzigd. Je kunt haar na levering wel retourneren.',
       },
     ],
   },
   {
-    title: 'Shipping and delivery',
+    title: 'Verzending en levering',
     items: [
       {
-        q: 'Which countries do you ship to?',
-        a: 'We ship to the Netherlands, Belgium, Germany, France and the United Kingdom.',
+        q: 'Naar welke landen verzenden jullie?',
+        a: 'We verzenden naar Nederland, België, Duitsland, Frankrijk en het Verenigd Koninkrijk.',
       },
       {
-        q: 'What does shipping cost?',
-        a: 'Shipping is €4,95 per order. Orders over €75 ship free.',
+        q: 'Wat kost verzending?',
+        a: 'Verzending kost €4,95 per bestelling. Boven €75 is verzending gratis.',
       },
       {
-        q: 'How long does delivery take?',
-        a: 'Your order is produced after you place it, which takes 2 to 5 working days. Transit then takes another 2 to 7 days depending on the country, so most orders arrive within one to two weeks.',
+        q: 'Hoe lang duurt de levering?',
+        a: 'Je bestelling wordt gemaakt nadat je haar plaatst. Dat duurt 2 tot 5 werkdagen. Het vervoer duurt daarna nog 2 tot 7 dagen, afhankelijk van het land. De meeste bestellingen komen binnen één tot twee weken aan.',
       },
       {
-        q: 'Can I track my order?',
-        a: 'Yes. As soon as your parcel is dispatched, the tracking information appears in your account under Orders, and you receive an email with the same details.',
-        link: { href: '/account/login', label: 'Sign in to see your orders' },
+        q: 'Kan ik mijn bestelling volgen?',
+        a: 'Ja. Zodra je pakket is verzonden, staat de trackinginformatie in je account onder Bestellingen. Je krijgt dezelfde gegevens ook per e-mail.',
+        link: { href: '/account/login', label: 'Log in om je bestellingen te zien' },
       },
     ],
   },
   {
-    title: 'Returns and refunds',
+    title: 'Retourneren en terugbetaling',
     items: [
       {
-        q: 'Can I return my order?',
-        a: 'Yes. You can return your order within 14 days of delivery without giving a reason, as long as the item is unused and in its original condition.',
-        link: { href: '/returns', label: 'Read the full return policy' },
+        q: 'Kan ik mijn bestelling retourneren?',
+        a: 'Ja. Je kunt je bestelling binnen 14 dagen na levering retourneren zonder opgaaf van reden, zolang het artikel ongebruikt is en in de oorspronkelijke staat.',
+        link: { href: '/returns', label: 'Lees het volledige retourbeleid' },
       },
       {
-        q: 'How do I start a return?',
-        a: 'Email info@7eno.shop within 14 days of receiving your order, mentioning your order number and which items you want to return. You then receive the return address and instructions by email.',
+        q: 'Hoe meld ik een retour aan?',
+        a: 'Mail binnen 14 dagen na ontvangst naar info@7eno.shop. Vermeld je bestelnummer en welke artikelen je wilt terugsturen. Je krijgt daarna het retouradres en de instructies per e-mail.',
       },
       {
-        q: 'When do I get my money back?',
-        a: 'Once we have received and inspected the returned item, the full purchase price is refunded within 14 days, through the same payment method you used.',
+        q: 'Wanneer krijg ik mijn geld terug?',
+        a: 'Nadat we het geretourneerde artikel hebben ontvangen en gecontroleerd, betalen we het volledige aankoopbedrag binnen 14 dagen terug, via dezelfde betaalmethode als waarmee je hebt betaald.',
       },
       {
-        q: 'Can I exchange an item for another size?',
-        a: 'Because every piece is made to order, there is no exchange stock to swap from. The quickest route is to return the item you have and place a new order in the size you need.',
-        link: { href: '/size-guide', label: 'Check the size guide first' },
+        q: 'Kan ik een artikel ruilen voor een andere maat?',
+        a: 'Elk stuk wordt op bestelling gemaakt, dus er is geen voorraad om mee te ruilen. Het snelst is: het artikel retourneren en een nieuwe bestelling plaatsen in de maat die je nodig hebt.',
+        link: { href: '/size-guide', label: 'Bekijk eerst de maattabel' },
       },
       {
-        q: 'What if my item arrives damaged or wrong?',
-        a: 'Contact us within 30 days at info@7eno.shop with your order number and a photo. Damaged, faulty or incorrect items are replaced or refunded at no cost to you.',
+        q: 'Wat als mijn artikel beschadigd of verkeerd aankomt?',
+        a: 'Mail binnen 30 dagen naar info@7eno.shop met je bestelnummer en een foto. Beschadigde, defecte of verkeerde artikelen vervangen we of betalen we terug, zonder kosten voor jou.',
       },
     ],
   },
   {
-    title: 'Products and sizing',
+    title: 'Producten en maten',
     items: [
       {
-        q: 'Why does my order take a few days before it ships?',
-        a: 'Nothing is printed in advance. Each piece is produced after you order it and shipped from within the EU, which avoids overproduction but adds a few days before dispatch.',
+        q: 'Waarom duurt het een paar dagen voordat mijn bestelling wordt verzonden?',
+        a: 'Er wordt niets vooraf gemaakt. Elk stuk wordt na je bestelling gemaakt en verzonden vanuit de EU. Daardoor duurt het een paar dagen voordat je pakket vertrekt.',
       },
       {
-        q: 'How do I know which size to order?',
-        a: 'Use the size guide: measure your chest with a soft tape measure and match it to the table. If you are between two sizes, take the larger one for a relaxed fit or the smaller one for a closer fit.',
-        link: { href: '/size-guide', label: 'Open the size guide' },
-      },
-      {
-        q: 'What is the difference between Olympian and OLYMPN Sport?',
-        a: 'They are two numbered editions. Olympian (edition 01) is ringer tees, knitted tees and backpacks in four colourways: Coconut, Ocean, Sand and Flamingo. OLYMPN Sport (edition 02) is oversized and relaxed hoodies with the OLYMPN SPORT print, released as a timed drop.',
-        link: { href: '/archive', label: 'See every edition' },
-      },
-      {
-        q: 'Are the Olympian colours separate products?',
-        a: 'Yes. Each Olympian colourway is published as its own product rather than as a colour option, so the photos on a product page always show the exact garment that ships. You can switch between colourways with the swatches on any Olympian product page.',
+        q: 'Hoe weet ik welke maat ik moet bestellen?',
+        a: 'Gebruik de maattabel: meet je borstomvang met een meetlint en vergelijk die met de tabel. Zit je tussen twee maten in, neem dan de grotere voor een ruime pasvorm of de kleinere voor een nauwere pasvorm.',
+        link: { href: '/size-guide', label: 'Open de maattabel' },
       },
     ],
   },
@@ -130,11 +121,11 @@ const ALL = GROUPS.flatMap((g) => g.items)
 export default function FaqPage() {
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'FAQ', path: '/faq' },
+    { name: 'Veelgestelde vragen', path: '/faq' },
   ])
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang="nl">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -145,13 +136,12 @@ export default function FaqPage() {
 
       <div className={styles.inner}>
         <header className={styles.hero} data-reveal="hero">
-          <p className={styles.eyebrow}>Help</p>
-          <h1 className={styles.title}>Questions, answered</h1>
+          <p className={styles.eyebrow}>Hulp</p>
+          <h1 className={styles.title}>Veelgestelde vragen</h1>
           <p className={styles.lead}>
-            Delivery times, shipping costs, returns and sizing: the things worth knowing before
-            you order. Anything missing? Mail{' '}
-            <a href="mailto:info@7eno.shop" className={styles.link}>info@7eno.shop</a> and a person
-            will answer.
+            Levertijd, verzendkosten, retourneren en maten. Staat je vraag er niet bij? Mail{' '}
+            <a href="mailto:info@7eno.shop" className={styles.link}>info@7eno.shop</a> en een mens
+            antwoordt.
           </p>
         </header>
 
@@ -179,10 +169,10 @@ export default function FaqPage() {
         ))}
 
         <section className={styles.section} data-reveal="up">
-          <h2 className={styles.h2}>Ready when you are</h2>
+          <h2 className={styles.h2}>Verder</h2>
           <div className={styles.ctaRow}>
-            <Link href="/shop" className={styles.cta}>Shop the collection</Link>
-            <Link href="/about" className={styles.ctaGhost}>About 7ENO</Link>
+            <Link href="/shop" className={styles.cta}>Naar de shop</Link>
+            <Link href="/about" className={styles.ctaGhost}>Over 7ENO</Link>
           </div>
         </section>
       </div>

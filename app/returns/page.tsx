@@ -3,46 +3,46 @@ import Link from 'next/link'
 import styles from '@/components/ui/TextPage/TextPage.module.css'
 
 export const metadata: Metadata = {
-  title: 'Returns',
-  description: 'How returns work at 7ENO: a simple 14-day return process for your order.',
+  title: 'Retourneren',
+  description: 'Zo retourneer je bij 7ENO: je bestelling terugsturen binnen 14 dagen.',
 }
 
 const STEPS = [
   {
-    title: 'Email us within 14 days',
+    title: 'Mail ons binnen 14 dagen',
     body: (
       <>
-        Send a message to{' '}
+        Stuur een bericht naar{' '}
         <a href="mailto:info@7eno.shop" className={styles.link}>info@7eno.shop</a>{' '}
-        within 14 days of receiving your order. Include your order number and let us know which item(s) you want to return.
+        binnen 14 dagen nadat je je bestelling hebt ontvangen. Vermeld je bestelnummer en welke artikelen je wilt terugsturen.
       </>
     ),
   },
   {
-    title: 'Receive your return instructions',
-    body: <>We reply with the return address and clear instructions. No need to print complicated forms, just follow the steps in our email.</>,
+    title: 'Je krijgt de retourinstructies',
+    body: <>We antwoorden met het retouradres en de instructies.</>,
   },
   {
-    title: 'Ship it back & get refunded',
-    body: <>Send the item back unused and in its original condition. Once we receive and inspect it, we refund the full purchase price within 14 days via your original payment method.</>,
+    title: 'Stuur het terug en krijg je geld terug',
+    body: <>Stuur het artikel ongebruikt en in de oorspronkelijke staat terug. Nadat we het hebben ontvangen en gecontroleerd, betalen we het volledige aankoopbedrag binnen 14 dagen terug via je oorspronkelijke betaalmethode.</>,
   },
 ]
 
 export default function ReturnsPage() {
   return (
     <>
-      <main className={styles.page}>
+      <main className={styles.page} lang="nl">
         <div className={styles.inner}>
-          <h1 className={styles.title}>Returns</h1>
-          <p className={styles.meta}>Last updated: June 2026</p>
+          <h1 className={styles.title}>Retourneren</h1>
+          <p className={styles.meta}>Laatst bijgewerkt: juni 2026</p>
 
           <p className={styles.intro}>
-            Changed your mind? No problem. As a consumer you have the right to return your order within
-            14 days of delivery, without giving a reason. Here is how it works.
+            Als consument mag je je bestelling binnen 14 dagen na levering retourneren, zonder opgaaf
+            van reden.
           </p>
 
           <section className={styles.section} data-reveal="up">
-            <h2 className={styles.heading}>How to return in 3 steps</h2>
+            <h2 className={styles.heading}>Retourneren in 3 stappen</h2>
             <ol className={styles.steps}>
               {STEPS.map((step, i) => (
                 <li key={step.title} className={styles.step}>
@@ -57,46 +57,46 @@ export default function ReturnsPage() {
           </section>
 
           <section className={styles.section} data-reveal="up">
-            <h2 className={styles.heading}>What can I return?</h2>
+            <h2 className={styles.heading}>Wat kan ik retourneren?</h2>
             <p>
-              Standard print-on-demand items without personalisation can be returned within the 14-day
-              period, as long as they are unused, unwashed, and in their original condition.
+              Standaard print-on-demand-artikelen zonder personalisatie kun je binnen de termijn van 14
+              dagen retourneren, zolang ze ongebruikt, ongewassen en in de oorspronkelijke staat zijn.
             </p>
             <p>
-              Custom-made or personalised products cannot be returned, as they are produced specifically
-              for you.
+              Op maat gemaakte of gepersonaliseerde producten kun je niet retourneren, omdat ze speciaal
+              voor jou zijn gemaakt.
             </p>
           </section>
 
           <section className={styles.section} data-reveal="up">
-            <h2 className={styles.heading}>Defective or incorrect items</h2>
+            <h2 className={styles.heading}>Defecte of verkeerde artikelen</h2>
             <p>
-              Received something damaged, faulty, or different from what you ordered? Contact us within 30
-              days at{' '}
+              Is je artikel beschadigd, defect of anders dan je hebt besteld? Mail binnen 30 dagen naar{' '}
               <a href="mailto:info@7eno.shop" className={styles.link}>info@7eno.shop</a>{' '}
-              with a photo of the issue. We will arrange a replacement or full refund at no extra cost to you.
+              met een foto van het probleem. We regelen een vervangend artikel of betalen het volledige bedrag terug, zonder extra kosten voor jou.
             </p>
           </section>
 
           <section className={styles.section} data-reveal="up">
-            <h2 className={styles.heading}>Return shipping costs</h2>
+            <h2 className={styles.heading}>Kosten van terugsturen</h2>
             <p>
-              Return shipping is at your own expense, unless the product is defective or we sent the wrong
-              item, in which case we cover the cost.
+              De kosten van het terugsturen zijn voor jou, behalve als het product defect is of als wij
+              het verkeerde artikel hebben gestuurd. Dan betalen wij de kosten.
             </p>
           </section>
 
           <section className={styles.section} data-reveal="up">
-            <h2 className={styles.heading}>Refunds</h2>
+            <h2 className={styles.heading}>Terugbetaling</h2>
             <p>
-              Refunds are issued to your original payment method within 14 days after we receive and
-              inspect your return. This includes the original outbound shipping costs.
+              We betalen terug via je oorspronkelijke betaalmethode, binnen 14 dagen nadat we je retour
+              hebben ontvangen en gecontroleerd. Dat is inclusief de oorspronkelijke verzendkosten van
+              de heenzending.
             </p>
           </section>
 
           <p className={styles.legal}>
-            For the full legal details, see our{' '}
-            <Link href="/terms" className={styles.link}>Terms &amp; Conditions</Link>.
+            De volledige juridische tekst staat in onze{' '}
+            <Link href="/terms" className={styles.link}>algemene voorwaarden</Link>.
           </p>
         </div>
       </main>

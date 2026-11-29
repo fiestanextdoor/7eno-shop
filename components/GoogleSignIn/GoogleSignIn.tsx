@@ -62,7 +62,7 @@ async function sha256Hex(input: string): Promise<string> {
 export default function GoogleSignIn({
   redirectTo,
   text = 'continue_with',
-  fallbackLabel = 'Continue with Google',
+  fallbackLabel = 'Verder met Google',
   fallbackClassName,
   onError,
 }: Props) {
@@ -100,7 +100,7 @@ export default function GoogleSignIn({
         nonce: nonce.raw,
       })
       if (error) {
-        onError?.('Google sign-in failed. Please try again.')
+        onError?.('Inloggen met Google is niet gelukt. Probeer het opnieuw.')
         return
       }
       router.push(redirectTo)

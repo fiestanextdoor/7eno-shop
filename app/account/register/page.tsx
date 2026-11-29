@@ -17,7 +17,7 @@ export default function RegisterPage() {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault()
     if (password.length < 8) {
-      setError('Password must be at least 8 characters.')
+      setError('Je wachtwoord moet minimaal 8 tekens hebben.')
       return
     }
     setLoading(true)
@@ -42,12 +42,12 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className={styles.page}>
+      <div className={styles.page} lang="nl">
         <div className={styles.card}>
           <p className={styles.brand}>7ENO</p>
-          <h1 className={styles.title}>Confirm your email</h1>
+          <h1 className={styles.title}>Bevestig je e-mailadres</h1>
           <p className={styles.note}>
-            We sent a confirmation link to <strong>{email}</strong>. Click the link to activate your account.
+            We hebben een bevestigingslink gestuurd naar <strong>{email}</strong>. Klik op de link om je account te activeren.
           </p>
         </div>
       </div>
@@ -55,23 +55,23 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} lang="nl">
       <div className={styles.card}>
         <p className={styles.brand}>7ENO</p>
-        <h1 className={styles.title}>Register</h1>
+        <h1 className={styles.title}>Account aanmaken</h1>
 
         <GoogleSignIn
           redirectTo="/account/dashboard"
           text="signup_with"
-          fallbackLabel="Continue with Google"
+          fallbackLabel="Verder met Google"
           fallbackClassName={styles.googleBtn}
           onError={setError}
         />
 
-        <div className={styles.divider}><span>or</span></div>
+        <div className={styles.divider}><span>of</span></div>
 
         <form onSubmit={handleRegister} className={styles.form}>
-          <label htmlFor="register-name" className={styles.fieldLabel}>Full name</label>
+          <label htmlFor="register-name" className={styles.fieldLabel}>Naam</label>
           <input
             id="register-name"
             type="text"
@@ -80,10 +80,10 @@ export default function RegisterPage() {
             onChange={(e) => setFullName(e.target.value)}
             required
             autoComplete="name"
-            placeholder="John Smith"
+            placeholder="Jan Jansen"
           />
 
-          <label htmlFor="register-email" className={styles.fieldLabel}>Email address</label>
+          <label htmlFor="register-email" className={styles.fieldLabel}>E-mailadres</label>
           <input
             id="register-email"
             type="email"
@@ -92,10 +92,10 @@ export default function RegisterPage() {
             onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
-            placeholder="you@example.com"
+            placeholder="jij@voorbeeld.nl"
           />
 
-          <label htmlFor="register-password" className={styles.fieldLabel}>Password</label>
+          <label htmlFor="register-password" className={styles.fieldLabel}>Wachtwoord</label>
           <input
             id="register-password"
             type="password"
@@ -104,19 +104,19 @@ export default function RegisterPage() {
             onChange={(e) => setPassword(e.target.value)}
             required
             autoComplete="new-password"
-            placeholder="At least 8 characters"
+            placeholder="Minimaal 8 tekens"
           />
 
           {error && <p className={styles.error} role="alert">{error}</p>}
 
           <button type="submit" className={styles.submitBtn} disabled={loading}>
-            {loading ? 'Loading...' : 'Create account'}
+            {loading ? 'Bezig...' : 'Account aanmaken'}
           </button>
         </form>
 
         <p className={styles.switchLink}>
-          Already have an account?{' '}
-          <Link href="/account/login">Sign in</Link>
+          Al een account?{' '}
+          <Link href="/account/login">Inloggen</Link>
         </p>
       </div>
     </div>

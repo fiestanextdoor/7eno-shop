@@ -41,12 +41,12 @@ export default async function OrdersPage() {
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.pageTitle}>Orders</h1>
+      <h1 className={styles.pageTitle}>Bestellingen</h1>
 
       {orders.length === 0 ? (
         <div className={styles.emptyState}>
-          <p className={styles.emptyTitle}>No orders yet</p>
-          <p className={styles.emptySub}>Your orders will appear here once you place one.</p>
+          <p className={styles.emptyTitle}>Nog geen bestellingen</p>
+          <p className={styles.emptySub}>Je bestellingen staan hier zodra je er een plaatst.</p>
         </div>
       ) : (
         <div className={styles.list}>
@@ -62,7 +62,7 @@ export default async function OrdersPage() {
                 <div className={styles.orderHeader}>
                   <div>
                     <p className={styles.orderDate}>
-                      {new Date(order.created_at).toLocaleDateString('en-GB', {
+                      {new Date(order.created_at).toLocaleDateString('nl-NL', {
                         day: 'numeric', month: 'long', year: 'numeric',
                       })}
                     </p>
@@ -84,7 +84,7 @@ export default async function OrdersPage() {
                   {items.map((item, i) => (
                     <div key={i} className={styles.orderItem}>
                       <span className={styles.itemName}>{item.productName}</span>
-                      <span className={styles.itemVariant}>{item.variantName} &middot; qty {item.quantity}</span>
+                      <span className={styles.itemVariant}>{item.variantName} &middot; aantal {item.quantity}</span>
                     </div>
                   ))}
                 </div>
@@ -105,7 +105,7 @@ export default async function OrdersPage() {
                               rel="noopener noreferrer"
                               className={styles.trackLink}
                             >
-                              Track your package &rarr;
+                              Volg je pakket &rarr;
                             </a>
                           )}
                         </div>
@@ -116,7 +116,7 @@ export default async function OrdersPage() {
 
                 {shipping && (
                   <p className={styles.shippingLine}>
-                    Delivery address: {shipping.name}, {shipping.line1}, {shipping.postal_code} {shipping.city}
+                    Bezorgadres: {shipping.name}, {shipping.line1}, {shipping.postal_code} {shipping.city}
                   </p>
                 )}
               </div>

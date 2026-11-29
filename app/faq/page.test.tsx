@@ -4,7 +4,7 @@ import FaqPage from './page'
 describe('FAQ', () => {
   it('answers in accordions, one details element per question', () => {
     render(<FaqPage />)
-    const question = screen.getByText('Which payment methods can I use?')
+    const question = screen.getByText('Hoe kan ik betalen?')
     expect(question.closest('summary')).not.toBeNull()
     expect(question.closest('details')).not.toBeNull()
   })
@@ -15,14 +15,17 @@ describe('FAQ', () => {
     const faq = scripts.map((s) => JSON.parse(s.textContent ?? '{}')).find((d) => d['@type'] === 'FAQPage')
     expect(faq.mainEntity.length).toBeGreaterThan(5)
     for (const entry of faq.mainEntity) {
+      expect(screen.getByText(entry.name)).toBeInTheDocument()
       expect(screen.getByText(entry.acceptedAnswer.text)).toBeInTheDocument()
     }
   })
 
-  it('explains the two editions and never mentions OG', () => {
+  it('is Dutch, no longer mentions Olympian or the archive, and never mentions OG', () => {
     const { container } = render(<FaqPage />)
-    expect(screen.getByText('What is the difference between Olympian and OLYMPN Sport?')).toBeInTheDocument()
+    expect(container.querySelector('main')).toHaveAttribute('lang', 'nl')
+    expect(container.textContent).not.toMatch(/Olympian/)
+    expect(container.querySelector('a[href="/archive"]')).toBeNull()
     expect(container.textContent).not.toMatch(/\bOG\b/)
-    expect(container.textContent).not.toMatch(/[\u2013\u2014]/)
+    expect(container.textContent).not.toMatch(/[\u{2013}\u{2014}]/u)
   })
 })

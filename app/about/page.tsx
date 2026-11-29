@@ -4,10 +4,10 @@ import { absoluteUrl, BASE_URL, BRAND, breadcrumbJsonLd } from '@/lib/seo'
 import styles from '@/components/ui/TextPage/TextPage.module.css'
 
 const DESCRIPTION =
-  '7ENO is pronounced "Zeno". The streetwear label by Abra Entertainment from Eindhoven, made to order in numbered editions: Olympian and OLYMPN Sport.'
+  '7ENO spreek je uit als "Zeno". Het streetwearlabel van Abra Entertainment uit Eindhoven. Elk stuk wordt op bestelling gemaakt en verzonden vanuit de EU.'
 
 export const metadata: Metadata = {
-  title: 'About 7ENO, pronounced "Zeno"',
+  title: 'Over 7ENO, uitgesproken als "Zeno"',
   description: DESCRIPTION,
   keywords: [
     'Zeno', 'Zeno merk', 'Zeno streetwear', 'Zeno kleding', '7ENO uitspraak',
@@ -16,24 +16,24 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/about' },
   openGraph: {
-    title: 'About 7ENO (Zeno) · Streetwear by Abra Entertainment',
+    title: 'Over 7ENO (Zeno) · Streetwear van Abra Entertainment',
     description: DESCRIPTION,
     url: absoluteUrl('/about'),
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'About 7ENO (Zeno)', description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: 'Over 7ENO (Zeno)', description: DESCRIPTION },
 }
 
 export default function AboutPage() {
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
+    { name: 'Over ons', path: '/about' },
   ])
 
   const aboutJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: 'About 7ENO (Zeno)',
+    name: 'Over 7ENO (Zeno)',
     description: DESCRIPTION,
     url: absoluteUrl('/about'),
     isPartOf: { '@id': `${BASE_URL}/#website` },
@@ -43,79 +43,59 @@ export default function AboutPage() {
   }
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang="nl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
 
       <div className={styles.inner}>
         <header className={styles.hero} data-reveal="hero">
-          <p className={styles.eyebrow}>The brand</p>
-          <h1 className={styles.title}>7ENO is said &ldquo;Zeno&rdquo;</h1>
+          <p className={styles.eyebrow}>Over ons</p>
+          <h1 className={styles.title}>7ENO spreek je uit als &ldquo;Zeno&rdquo;</h1>
           <p className={styles.lead}>
-            The 7 replaces the Z, so the name reads as a shape and sounds like a word. Most people
-            hear it before they ever see it written, which is exactly why this page exists: if you
-            searched for Zeno and landed here, you found the right shop.
+            De 7 staat op de plek van de Z. Zocht je op Zeno en kwam je hier uit, dan zit je goed.
           </p>
           <div className={styles.ctaRow}>
-            <Link href="/shop" className={styles.cta}>Browse the shop</Link>
-            <Link href="/archive" className={styles.ctaGhost}>See every edition</Link>
+            <Link href="/shop" className={styles.cta}>Naar de shop</Link>
           </div>
         </header>
 
         <section className={styles.section} data-reveal="up">
-          <h2 className={styles.h2}>Who is behind it</h2>
+          <h2 className={styles.h2}>Wie zit erachter</h2>
           <p className={styles.body}>
-            7ENO is the clothing label of {BRAND.parent}, based in Eindhoven. It started from the
-            same place the music and events side did: wanting something to wear that belonged to
-            the project rather than being bought in and rebranded.
+            7ENO is het kledinglabel van {BRAND.parent} uit Eindhoven.
           </p>
           <p className={styles.body}>
-            It is a small operation, run directly. Orders, questions and returns all land in the
-            same inbox at{' '}
-            <a href={`mailto:${BRAND.email}`} className={styles.link}>{BRAND.email}</a>, and a
-            person answers them.
+            Bestellingen, vragen en retouren komen binnen op één mailadres:{' '}
+            <a href={`mailto:${BRAND.email}`} className={styles.link}>{BRAND.email}</a>. Daar
+            antwoordt een mens.
           </p>
         </section>
 
         <section className={styles.section} data-reveal="up">
-          <h2 className={styles.h2}>Numbered editions</h2>
+          <h2 className={styles.h2}>Collectie</h2>
           <p className={styles.body}>
-            7ENO releases in editions. Each one has a number, a release window and its own look,
-            and stays in the archive once it closes.
-          </p>
-          <p className={styles.body}>
-            <strong>Olympian</strong> is edition 01: ringer tees, knitted tees and backpacks in four
-            dusty colourways. <strong>OLYMPN Sport</strong> is edition 02: oversized and relaxed
-            hoodies, released as a timed drop. See{' '}
-            <Link href="/collections/olympian" className={styles.link}>Olympian</Link>,{' '}
-            <Link href="/collections/olympn-sport" className={styles.link}>OLYMPN Sport</Link> or the{' '}
-            <Link href="/archive" className={styles.link}>archive</Link>.
+            <Link href="/collections/olympn-sport" className={styles.link}>OLYMPN Sport</Link>:
+            hoodies in twee pasvormen, Oversized en Relaxed.
           </p>
         </section>
 
         <section className={styles.section} data-reveal="up">
-          <h2 className={styles.h2}>Nothing is made before you order it</h2>
+          <h2 className={styles.h2}>Gemaakt op bestelling</h2>
           <p className={styles.body}>
-            Every piece is produced on demand and shipped from within the EU. That is a deliberate
-            choice: no warehouse full of sizes that never sell, no seasonal clear-out, and no
-            guessing which colourway to over-order.
-          </p>
-          <p className={styles.body}>
-            The honest trade-off is time. Your order is made after you place it, so production
-            takes two to five working days before the parcel is handed over, instead of shipping
-            the same afternoon from a shelf.
+            Elk stuk wordt gemaakt nadat je het bestelt en verzonden vanuit de EU. De productie
+            duurt twee tot vijf werkdagen. Daarna gaat het pakket naar de vervoerder.
           </p>
         </section>
 
         <section className={styles.section} data-reveal="up">
-          <h2 className={styles.h2}>Where to find us</h2>
+          <h2 className={styles.h2}>Bedrijfsgegevens</h2>
           <div className={styles.facts}>
             <div className={styles.fact}>
-              <span className={styles.factKey}>Company</span>
+              <span className={styles.factKey}>Bedrijf</span>
               <span className={styles.factVal}>7ENO by {BRAND.parent}</span>
             </div>
             <div className={styles.fact}>
-              <span className={styles.factKey}>Based in</span>
+              <span className={styles.factKey}>Adres</span>
               <span className={styles.factVal}>
                 {BRAND.address.street}<br />
                 {BRAND.address.postalCode} {BRAND.address.city}
@@ -131,19 +111,15 @@ export default function AboutPage() {
         </section>
 
         <section className={styles.section} data-reveal="up">
-          <h2 className={styles.h2}>Keep reading</h2>
+          <h2 className={styles.h2}>Meer lezen</h2>
           <div className={styles.related}>
-            <Link href="/archive" className={styles.relatedCard}>
-              <span className={styles.relatedTitle}>Archive</span>
-              <span className={styles.relatedNote}>Every edition, its release window and its status.</span>
-            </Link>
             <Link href="/size-guide" className={styles.relatedCard}>
-              <span className={styles.relatedTitle}>Size guide</span>
-              <span className={styles.relatedNote}>How the tees fit and how to measure yourself.</span>
+              <span className={styles.relatedTitle}>Maattabel</span>
+              <span className={styles.relatedNote}>Hoe de kleding valt en hoe je jezelf opmeet.</span>
             </Link>
             <Link href="/faq" className={styles.relatedCard}>
-              <span className={styles.relatedTitle}>FAQ</span>
-              <span className={styles.relatedNote}>Delivery times, returns and payment methods.</span>
+              <span className={styles.relatedTitle}>Veelgestelde vragen</span>
+              <span className={styles.relatedNote}>Levertijd, retourneren en betaalmethoden.</span>
             </Link>
           </div>
         </section>

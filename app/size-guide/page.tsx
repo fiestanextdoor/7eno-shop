@@ -10,10 +10,10 @@ import { absoluteUrl, breadcrumbJsonLd } from '@/lib/seo'
 import styles from '@/components/ui/TextPage/TextPage.module.css'
 
 const DESCRIPTION =
-  'Size guide for 7ENO (Zeno) streetwear: body measurements in centimetres for the tees and hoodies, how to measure yourself, and how each fit runs.'
+  'Maattabel voor 7ENO (Zeno) streetwear: lichaamsmaten in centimeters, hoe je jezelf opmeet en hoe elke pasvorm valt.'
 
 export const metadata: Metadata = {
-  title: 'Size guide: find your fit',
+  title: 'Maattabel: vind je maat',
   description: DESCRIPTION,
   keywords: [
     'size guide', 'maattabel', 'maattabel t-shirt', 'welke maat t-shirt', 'unisex tee size',
@@ -21,12 +21,12 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/size-guide' },
   openGraph: {
-    title: 'Size guide · 7ENO (Zeno)',
+    title: 'Maattabel · 7ENO (Zeno)',
     description: DESCRIPTION,
     url: absoluteUrl('/size-guide'),
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Size guide · 7ENO (Zeno)', description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: 'Maattabel · 7ENO (Zeno)', description: DESCRIPTION },
 }
 
 // Size tables come from Printful's catalogue; they change rarely, so a daily
@@ -35,16 +35,16 @@ export const revalidate = 86400
 
 const MEASURE_STEPS = [
   {
-    title: 'Chest',
-    body: 'Measure around the fullest part of your chest, keeping the tape flat and level under your arms. Breathe normally and do not pull it tight.',
+    title: 'Borst',
+    body: 'Meet rond het breedste deel van je borst. Houd het meetlint plat en recht onder je armen. Adem normaal en trek het lint niet strak.',
   },
   {
-    title: 'Length',
-    body: 'Measure from the highest point of your shoulder straight down to where you want the garment to end.',
+    title: 'Lengte',
+    body: 'Meet vanaf het hoogste punt van je schouder recht naar beneden, tot waar je wilt dat het kledingstuk eindigt.',
   },
   {
-    title: 'Compare, then decide',
-    body: 'Match your chest measurement to the table below. If you land between two sizes, take the larger one for a relaxed fit or the smaller one for a closer one.',
+    title: 'Vergelijk en kies',
+    body: 'Vergelijk je borstomvang met de tabel hieronder. Zit je tussen twee maten in, neem dan de grotere voor een ruime pasvorm of de kleinere voor een nauwere pasvorm.',
   },
 ]
 
@@ -132,29 +132,28 @@ export default async function SizeGuidePage() {
 
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'Size guide', path: '/size-guide' },
+    { name: 'Maattabel', path: '/size-guide' },
   ])
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang="nl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
 
       <div className={styles.inner}>
         <header className={styles.hero} data-reveal="hero">
-          <p className={styles.eyebrow}>Sizing</p>
-          <h1 className={styles.title}>Find your fit</h1>
+          <p className={styles.eyebrow}>Maten</p>
+          <h1 className={styles.title}>Maattabel</h1>
           <p className={styles.lead}>
-            Every piece is made to order, so getting the size right the first time saves everyone a
-            return. These are body measurements in centimetres: the size that matches your body,
-            not the flat width of the garment.
+            Dit zijn lichaamsmaten in centimeters: de maat die bij je lichaam past, niet de breedte
+            van het kledingstuk als het plat ligt.
           </p>
         </header>
 
         <section className={styles.section} data-reveal="up">
-          <h2 className={styles.h2}>How to measure yourself</h2>
+          <h2 className={styles.h2}>Zo meet je jezelf op</h2>
           <p className={styles.body}>
-            You need a soft tape measure and, ideally, someone to help. Measure over the underwear
-            or thin layer you would normally wear underneath.
+            Je hebt een meetlint nodig en het liefst iemand die helpt. Meet over het ondergoed of
+            de dunne laag die je er normaal onder draagt.
           </p>
           <ol className={styles.steps}>
             {MEASURE_STEPS.map((s, i) => (
@@ -174,15 +173,15 @@ export default async function SizeGuidePage() {
             <section key={g.label} className={styles.section}>
               <h2 className={styles.h2}>{g.label}</h2>
               <p className={styles.body}>
-                Measurements as published by the manufacturer, in {g.guide.unit}. Example product:{' '}
+                Maten zoals de fabrikant ze opgeeft, in {g.guide.unit}. Voorbeeldproduct:{' '}
                 <Link href={`/shop/${g.slug}`} className={styles.link}>{g.productName}</Link>.
               </p>
               <div className={styles.tableWrap}>
                 <table className={styles.table}>
-                  <caption>{g.label}: body measurements ({g.guide.unit})</caption>
+                  <caption>{g.label}: lichaamsmaten ({g.guide.unit})</caption>
                   <thead>
                     <tr>
-                      <th scope="col">Measurement</th>
+                      <th scope="col">Maat</th>
                       {g.guide.sizes.map((s) => (
                         <th key={s} scope="col">{s}</th>
                       ))}
@@ -204,49 +203,49 @@ export default async function SizeGuidePage() {
           ))
         ) : (
           <section className={styles.section} data-reveal="up">
-            <h2 className={styles.h2}>Size tables</h2>
+            <h2 className={styles.h2}>Maattabellen</h2>
             <p className={styles.body}>
-              The measurement tables are shown on each product page, under &ldquo;Size guide&rdquo;,
-              because they differ per garment. Open any product in the{' '}
-              <Link href="/shop" className={styles.link}>shop</Link> to see the table for that
-              specific piece.
+              De maattabellen staan op elke productpagina, onder &ldquo;Size guide&rdquo;, omdat ze
+              per kledingstuk verschillen. Open een product in de{' '}
+              <Link href="/shop" className={styles.link}>shop</Link> om de tabel van dat stuk te
+              zien.
             </p>
           </section>
         )}
 
         <section className={styles.section} data-reveal="up">
-          <h2 className={styles.h2}>How the fits run</h2>
+          <h2 className={styles.h2}>Hoe de pasvormen vallen</h2>
           <p className={styles.body}>
-            The Olympian ringer tee is a heavyweight, garment-dyed blank with a boxy body: it sits
-            wide rather than long. If you want the relaxed look it is drawn for, stay at your
-            normal size; size up only if you want it clearly oversized.
+            De Olympian ringer tee is een zwaar, garment-dyed shirt met een boxy model: het valt
+            eerder breed dan lang. Neem je normale maat voor een ruime pasvorm. Neem alleen een
+            maat groter als je het duidelijk oversized wilt.
           </p>
           <p className={styles.body}>
-            The knitted tee is the heavier of the two and has less give, so if you are between
-            sizes there, take the larger one.
+            De knitted tee is de zwaarste van de twee en rekt minder mee. Zit je daar tussen twee
+            maten in, neem dan de grotere.
           </p>
           <p className={styles.body}>
-            The OLYMPN Sport hoodies come in two cuts, oversized and relaxed, each with its own
-            table on its product page. Compare your chest measurement with the table of the cut you want.
+            De OLYMPN Sport-hoodies zijn er in twee pasvormen, Oversized en Relaxed, elk met een
+            eigen tabel op de productpagina. Vergelijk je borstomvang met de tabel van de pasvorm die je wilt.
           </p>
           <p className={styles.body}>
-            Unisex sizing is cut to the men&rsquo;s measurements. If you usually wear a women&rsquo;s
-            size and want a fitted look, taking one size down is normally the safer choice.
+            Unisex maten volgen de herenmaten. Draag je meestal een damesmaat en wil je een
+            aansluitende pasvorm, dan is één maat kleiner meestal de veiligste keuze.
           </p>
         </section>
 
         <section className={styles.section} data-reveal="up">
-          <h2 className={styles.h2}>Still not sure?</h2>
+          <h2 className={styles.h2}>Twijfel je nog?</h2>
           <p className={styles.body}>
-            Order the size you think is right: you have{' '}
-            <Link href="/returns" className={styles.link}>14 days to return</Link> it if it is not.
-            Or just ask: mail{' '}
-            <a href="mailto:info@7eno.shop" className={styles.link}>info@7eno.shop</a> with your
-            chest measurement and which piece you are looking at, and you will get a straight answer.
+            Bestel de maat die je denkt nodig te hebben. Past die niet, dan kun je{' '}
+            <Link href="/returns" className={styles.link}>binnen 14 dagen retourneren</Link>.
+            Of mail{' '}
+            <a href="mailto:info@7eno.shop" className={styles.link}>info@7eno.shop</a> met je
+            borstomvang en het stuk dat je wilt bestellen.
           </p>
           <div className={styles.ctaRow}>
-            <Link href="/shop" className={styles.cta}>Shop all pieces</Link>
-            <Link href="/faq" className={styles.ctaGhost}>Read the FAQ</Link>
+            <Link href="/shop" className={styles.cta}>Naar de shop</Link>
+            <Link href="/faq" className={styles.ctaGhost}>Veelgestelde vragen</Link>
           </div>
         </section>
       </div>

@@ -23,8 +23,9 @@ describe('success page', () => {
   it('confirms the order, shows the reference and empties the cart', () => {
     at('session_id=cs_test_a1b2c3d4e5f6g7h8i9j0')
     render(<SuccessPage />)
-    expect(screen.getByRole('heading', { level: 1, name: 'Thank you' })).toBeInTheDocument()
-    expect(screen.getByText('Order confirmed')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Bedankt' })).toBeInTheDocument()
+    expect(screen.getByText('Bestelling bevestigd')).toBeInTheDocument()
+    expect(screen.getByText('Bestelreferentie')).toBeInTheDocument()
     expect(screen.getByText('e5f6g7h8i9j0')).toBeInTheDocument()
     expect(useCartStore.getState().items).toEqual([])
   })
@@ -32,13 +33,13 @@ describe('success page', () => {
   it('leaves out the reference without a session id', () => {
     at('')
     render(<SuccessPage />)
-    expect(screen.queryByText('Order ref')).toBeNull()
+    expect(screen.queryByText('Bestelreferentie')).toBeNull()
   })
 
   it('leads back to the shop and to the orders', () => {
     at('')
     render(<SuccessPage />)
-    expect(screen.getByRole('link', { name: 'Continue shopping' })).toHaveAttribute('href', '/shop')
-    expect(screen.getByRole('link', { name: 'View your orders' })).toHaveAttribute('href', '/account/orders')
+    expect(screen.getByRole('link', { name: 'Verder winkelen' })).toHaveAttribute('href', '/shop')
+    expect(screen.getByRole('link', { name: 'Bekijk je bestellingen' })).toHaveAttribute('href', '/account/orders')
   })
 })

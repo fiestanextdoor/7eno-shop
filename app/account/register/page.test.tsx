@@ -13,8 +13,8 @@ jest.mock('../../../components/GoogleSignIn/GoogleSignIn', () => ({ __esModule: 
 describe('register', () => {
   it('labels every field so it can be found by its label', () => {
     render(<RegisterPage />)
-    expect(screen.getByLabelText('Full name')).toHaveAttribute('autocomplete', 'name')
-    expect(screen.getByLabelText('Email address')).toHaveAttribute('type', 'email')
-    expect(screen.getByLabelText('Password')).toHaveAttribute('autocomplete', 'new-password')
+    expect(screen.getByLabelText('Naam')).toHaveAttribute('autocomplete', 'name')
+    expect(screen.getByLabelText('E-mailadres')).toHaveAttribute('type', 'email')
+    expect(screen.getByLabelText('Wachtwoord')).toHaveAttribute('autocomplete', 'new-password')
   })
 })

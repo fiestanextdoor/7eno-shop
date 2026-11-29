@@ -13,7 +13,7 @@ jest.mock('../../../components/GoogleSignIn/GoogleSignIn', () => ({ __esModule: 
 describe('login', () => {
   it('labels every field so it can be found by its label', () => {
     render(<LoginPage />)
-    expect(screen.getByLabelText('Email address')).toHaveAttribute('type', 'email')
-    expect(screen.getByLabelText('Password')).toHaveAttribute('type', 'password')
+    expect(screen.getByLabelText('E-mailadres')).toHaveAttribute('type', 'email')
+    expect(screen.getByLabelText('Wachtwoord')).toHaveAttribute('type', 'password')
   })
 })

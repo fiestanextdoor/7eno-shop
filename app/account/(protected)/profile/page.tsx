@@ -6,11 +6,11 @@ import type { Address } from '@/lib/supabase/types'
 import styles from './profile.module.css'
 
 const COUNTRIES = [
-  { code: 'NL', name: 'Netherlands' },
-  { code: 'BE', name: 'Belgium' },
-  { code: 'DE', name: 'Germany' },
-  { code: 'FR', name: 'France' },
-  { code: 'GB', name: 'United Kingdom' },
+  { code: 'NL', name: 'Nederland' },
+  { code: 'BE', name: 'België' },
+  { code: 'DE', name: 'Duitsland' },
+  { code: 'FR', name: 'Frankrijk' },
+  { code: 'GB', name: 'Verenigd Koninkrijk' },
 ]
 
 export default function ProfilePage() {
@@ -82,7 +82,7 @@ export default function ProfilePage() {
     }
 
     if (err) {
-      setError('Failed to save. Please try again.')
+      setError('Opslaan is niet gelukt. Probeer het opnieuw.')
     } else {
       setSaved(true)
     }
@@ -91,47 +91,47 @@ export default function ProfilePage() {
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.pageTitle}>Profile & Address</h1>
+      <h1 className={styles.pageTitle}>Gegevens</h1>
       <p className={styles.subtitle}>
-        Save your delivery address for faster checkout.
+        Bewaar je bezorgadres, dan reken je sneller af.
       </p>
 
       <form onSubmit={handleSave} className={styles.form}>
         <div className={styles.section}>
-          <p className={styles.sectionLabel}>Delivery address</p>
+          <p className={styles.sectionLabel}>Bezorgadres</p>
 
           <div className={styles.fieldGroup}>
             <div className={styles.field}>
-              <label htmlFor="profile-name" className={styles.fieldLabel}>Full name</label>
-              <input id="profile-name" className={styles.input} value={fullName} onChange={(e) => setFullName(e.target.value)} required placeholder="John Smith" />
+              <label htmlFor="profile-name" className={styles.fieldLabel}>Naam</label>
+              <input id="profile-name" className={styles.input} value={fullName} onChange={(e) => setFullName(e.target.value)} required placeholder="Jan Jansen" />
             </div>
           </div>
 
           <div className={styles.fieldGroup}>
             <div className={styles.field}>
-              <label htmlFor="profile-line1" className={styles.fieldLabel}>Street address</label>
-              <input id="profile-line1" className={styles.input} value={line1} onChange={(e) => setLine1(e.target.value)} required placeholder="123 Main St" />
+              <label htmlFor="profile-line1" className={styles.fieldLabel}>Straat en huisnummer</label>
+              <input id="profile-line1" className={styles.input} value={line1} onChange={(e) => setLine1(e.target.value)} required placeholder="Voorbeeldstraat 12" />
             </div>
             <div className={styles.field}>
-              <label htmlFor="profile-line2" className={styles.fieldLabel}>Apartment, suite, etc. (optional)</label>
-              <input id="profile-line2" className={styles.input} value={line2} onChange={(e) => setLine2(e.target.value)} placeholder="Apt. B" />
+              <label htmlFor="profile-line2" className={styles.fieldLabel}>Appartement, etage enz. (optioneel)</label>
+              <input id="profile-line2" className={styles.input} value={line2} onChange={(e) => setLine2(e.target.value)} placeholder="Appartement B" />
             </div>
           </div>
 
           <div className={styles.fieldGroup}>
             <div className={styles.field}>
-              <label htmlFor="profile-postal" className={styles.fieldLabel}>Postal code</label>
+              <label htmlFor="profile-postal" className={styles.fieldLabel}>Postcode</label>
               <input id="profile-postal" className={styles.input} value={postalCode} onChange={(e) => setPostalCode(e.target.value)} required placeholder="1234 AB" />
             </div>
             <div className={styles.field}>
-              <label htmlFor="profile-city" className={styles.fieldLabel}>City</label>
+              <label htmlFor="profile-city" className={styles.fieldLabel}>Plaats</label>
               <input id="profile-city" className={styles.input} value={city} onChange={(e) => setCity(e.target.value)} required placeholder="Amsterdam" />
             </div>
           </div>
 
           <div className={styles.fieldGroup}>
             <div className={styles.field}>
-              <label htmlFor="profile-country" className={styles.fieldLabel}>Country</label>
+              <label htmlFor="profile-country" className={styles.fieldLabel}>Land</label>
               <select id="profile-country" className={styles.input} value={country} onChange={(e) => setCountry(e.target.value)}>
                 {COUNTRIES.map((c) => (
                   <option key={c.code} value={c.code}>{c.name}</option>
@@ -142,10 +142,10 @@ export default function ProfilePage() {
         </div>
 
         {error && <p className={styles.error} role="alert">{error}</p>}
-        {saved && <p className={styles.success}>Address saved.</p>}
+        {saved && <p className={styles.success}>Adres opgeslagen.</p>}
 
         <button type="submit" className={styles.saveBtn} disabled={loading}>
-          {loading ? 'Saving...' : 'Save address'}
+          {loading ? 'Bezig met opslaan...' : 'Adres opslaan'}
         </button>
       </form>
     </div>

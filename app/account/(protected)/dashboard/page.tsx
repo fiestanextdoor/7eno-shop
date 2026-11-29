@@ -28,13 +28,13 @@ export default async function DashboardPage() {
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.pageTitle}>Dashboard</h1>
+      <h1 className={styles.pageTitle}>Overzicht</h1>
 
       <div className={styles.grid}>
         <div className={styles.block}>
-          <p className={styles.blockLabel}>Recent orders</p>
+          <p className={styles.blockLabel}>Recente bestellingen</p>
           {recentOrders.length === 0 ? (
-            <p className={styles.empty}>No orders yet.</p>
+            <p className={styles.empty}>Nog geen bestellingen.</p>
           ) : (
             <div className={styles.orderList}>
               {recentOrders.map((order) => {
@@ -43,7 +43,7 @@ export default async function DashboardPage() {
                 <div key={order.id} className={styles.orderRow}>
                   <div>
                     <p className={styles.orderDate}>
-                      {new Date(order.created_at).toLocaleDateString('en-GB', {
+                      {new Date(order.created_at).toLocaleDateString('nl-NL', {
                         day: 'numeric', month: 'long', year: 'numeric',
                       })}
                     </p>
@@ -58,12 +58,12 @@ export default async function DashboardPage() {
             </div>
           )}
           <Link href="/account/orders" className={styles.blockLink}>
-            View all orders
+            Alle bestellingen
           </Link>
         </div>
 
         <div className={styles.block}>
-          <p className={styles.blockLabel}>Default delivery address</p>
+          <p className={styles.blockLabel}>Standaard bezorgadres</p>
           {address ? (
             <address className={styles.addressBlock}>
               <span>{address.full_name}</span>
@@ -72,17 +72,17 @@ export default async function DashboardPage() {
               <span>{address.country}</span>
             </address>
           ) : (
-            <p className={styles.empty}>No address saved.</p>
+            <p className={styles.empty}>Geen adres opgeslagen.</p>
           )}
           <Link href="/account/profile" className={styles.blockLink}>
-            {address ? 'Edit address' : 'Add address'}
+            {address ? 'Adres wijzigen' : 'Adres toevoegen'}
           </Link>
         </div>
       </div>
 
       <div className={styles.cta}>
         <Link href="/shop" className={styles.ctaBtn}>
-          Shop the collection
+          Naar de shop
         </Link>
       </div>
     </div>

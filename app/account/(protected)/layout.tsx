@@ -20,7 +20,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
   const displayName = profile?.full_name ?? user.email?.split('@')[0] ?? 'Account'
 
   return (
-    <div className={styles.wrapper}>
+    <div className={styles.wrapper} lang="nl">
       <aside className={styles.sidebar}>
         <div className={styles.sidebarTop}>
           <p className={styles.sidebarLabel}>Account</p>
@@ -28,9 +28,9 @@ export default async function AccountLayout({ children }: { children: React.Reac
           <p className={styles.sidebarEmail}>{user.email}</p>
         </div>
         <nav className={styles.sidebarNav}>
-          <Link href="/account/dashboard" className={styles.navLink}>Dashboard</Link>
-          <Link href="/account/orders" className={styles.navLink}>Orders</Link>
-          <Link href="/account/profile" className={styles.navLink}>Profile & Address</Link>
+          <Link href="/account/dashboard" className={styles.navLink}>Overzicht</Link>
+          <Link href="/account/orders" className={styles.navLink}>Bestellingen</Link>
+          <Link href="/account/profile" className={styles.navLink}>Gegevens</Link>
         </nav>
         <AccountLogout />
       </aside>

@@ -16,7 +16,7 @@ export default function AccountLogout() {
 
   return (
     <button className={styles.logoutBtn} onClick={handleLogout}>
-      Sign out
+      Uitloggen
     </button>
   )
 }

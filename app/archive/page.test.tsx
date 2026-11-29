@@ -14,7 +14,7 @@ afterEach(() => jest.restoreAllMocks())
 describe('/archive', () => {
   it('lists every edition, newest first, each linking to its collection', async () => {
     render(await ArchivePage())
-    expect(screen.getByRole('heading', { level: 1, name: 'Every edition' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Alle edities' })).toBeInTheDocument()
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
     expect(titles).toEqual(['OLYMPN Sport', 'Olympian'])
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'))

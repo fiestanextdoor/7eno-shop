@@ -18,23 +18,23 @@ function SuccessContent() {
 
   return (
     <div className={styles.inner}>
-      <p className={styles.label}>Order confirmed</p>
-      <h1 className={styles.title}>Thank you</h1>
+      <p className={styles.label}>Bestelling bevestigd</p>
+      <h1 className={styles.title}>Bedankt</h1>
       <p className={styles.body}>
-        Your order has been placed and a confirmation email is on its way. Every piece is made to order, so it ships
-        within 5 to 10 business days.
+        Je bestelling is geplaatst en de bevestigingsmail is onderweg. Elk stuk wordt op bestelling gemaakt en wordt
+        daarom binnen 5 tot 10 werkdagen verzonden.
       </p>
       {sessionId && (
         <p className={styles.ref}>
-          <span className={styles.refLabel}>Order ref</span> <span>{sessionId.slice(-12)}</span>
+          <span className={styles.refLabel}>Bestelreferentie</span> <span>{sessionId.slice(-12)}</span>
         </p>
       )}
       <div className={styles.actions}>
         <Link href="/shop" className={buttonClasses('primary', 'lg')}>
-          Continue shopping
+          Verder winkelen
         </Link>
         <Link href="/account/orders" className={styles.textLink}>
-          View your orders
+          Bekijk je bestellingen
         </Link>
       </div>
     </div>
@@ -43,7 +43,7 @@ function SuccessContent() {
 
 export default function SuccessPage() {
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang="nl">
       <Suspense fallback={null}>
         <SuccessContent />
       </Suspense>
