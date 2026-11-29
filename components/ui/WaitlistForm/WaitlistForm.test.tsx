@@ -13,7 +13,7 @@ beforeEach(() => {
 })
 
 function fillAndSubmit(value = 'a@b.nl') {
-  const input = screen.getByLabelText('Get notified when it drops')
+  const input = screen.getByLabelText('Mail mij als de drop opent')
   fireEvent.change(input, { target: { value } })
   const form = input.closest('form') as HTMLFormElement
   fireEvent.submit(form)
@@ -25,10 +25,10 @@ describe('WaitlistForm', () => {
     mockFetch.mockResolvedValue(okResponse())
     render(<WaitlistForm dropId="olympn-sport" />)
     fillAndSubmit()
-    expect(await screen.findByText("You're on the list. We'll email you when it drops.")).toBeInTheDocument()
+    expect(await screen.findByText('Je staat op de lijst. Je krijgt een mail zodra de drop opent.')).toBeInTheDocument()
     expect(mockFetch).toHaveBeenCalledWith('/api/waitlist', expect.objectContaining({ method: 'POST' }))
     expect(JSON.parse(mockFetch.mock.calls[0][1].body)).toEqual({ email: 'a@b.nl', dropId: 'olympn-sport', hp_note: '' })
-    expect(screen.getByLabelText('Get notified when it drops')).toBeDisabled()
+    expect(screen.getByLabelText('Mail mij als de drop opent')).toBeDisabled()
   })
 
   it('sends one request when submitted twice while the first is in flight', async () => {
@@ -37,12 +37,12 @@ describe('WaitlistForm', () => {
     render(<WaitlistForm dropId="olympn-sport" />)
     const form = fillAndSubmit()
     fireEvent.submit(form)
-    fireEvent.click(screen.getByRole('button', { name: 'Notify me' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Houd me op de hoogte' }))
     expect(mockFetch).toHaveBeenCalledTimes(1)
     await act(async () => {
       resolve(okResponse())
     })
-    expect(await screen.findByText(/on the list/)).toBeInTheDocument()
+    expect(await screen.findByText(/op de lijst/)).toBeInTheDocument()
   })
 
   it('shows the server message on a rejected address', async () => {
@@ -50,14 +50,14 @@ describe('WaitlistForm', () => {
     render(<WaitlistForm />)
     fillAndSubmit('nope')
     expect(await screen.findByText('Enter a valid email address.')).toBeInTheDocument()
-    expect(screen.getByLabelText('Get notified when it drops')).not.toBeDisabled()
+    expect(screen.getByLabelText('Mail mij als de drop opent')).not.toBeDisabled()
   })
 
   it('survives a network error', async () => {
     mockFetch.mockRejectedValue(new TypeError('Failed to fetch'))
     render(<WaitlistForm />)
     fillAndSubmit()
-    expect(await screen.findByText('Network error. Please try again.')).toBeInTheDocument()
+    expect(await screen.findByText('Geen verbinding. Probeer het opnieuw.')).toBeInTheDocument()
   })
 
   it('announces the outcome politely', () => {
@@ -67,6 +67,6 @@ describe('WaitlistForm', () => {
 
   it('uses a short label in compact mode', () => {
     render(<WaitlistForm compact />)
-    expect(screen.getByLabelText('Email for drop alerts')).toBeInTheDocument()
+    expect(screen.getByLabelText('E-mailadres')).toBeInTheDocument()
   })
 })

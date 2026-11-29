@@ -1,0 +1,98 @@
+.stack {
+  display: grid;
+  gap: var(--s-5);
+  font-family: var(--f-body);
+}
+
+.form {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.label {
+  margin-top: var(--s-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.input {
+  min-height: 48px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.form button {
+  margin-top: var(--s-4);
+}
+
+.or,
+.register,
+.who {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--c-text-muted);
+}
+
+.who strong {
+  color: var(--c-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-small);
+  color: var(--c-error);
+}
+
+.links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-stone);
+}
+
+.links li {
+  border-bottom: 1px solid var(--c-stone);
+}
+
+.links .link {
+  display: block;
+  padding: var(--s-4) 0;
+  text-decoration: none;
+}
+
+.link {
+  color: var(--c-text);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* Fallback when the Google button cannot load: an outline button in the house style. */
+.google {
+  min-height: 48px;
+  width: 100%;
+  border: 1px solid var(--c-text);
+  border-radius: var(--r-0);
+  background: transparent;
+  color: var(--c-text);
+  font-family: var(--f-label);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -85,6 +85,10 @@
 }
 
 .secondaryLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;

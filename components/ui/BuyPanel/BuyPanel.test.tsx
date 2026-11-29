@@ -93,21 +93,21 @@ describe('BuyPanel', () => {
     expect(screen.getByRole('button', { name: 'Added to cart' })).toBeInTheDocument()
   })
 
-  it('turns the button into Notify me for a sold-out size', () => {
+  it('turns the button into the notify button for a sold-out size', () => {
     render(<Harness />)
     fireEvent.click(screen.getByRole('radio', { name: 'L (sold out)' }))
     expect(screen.queryByRole('button', { name: /Add to cart|Select a size/ })).toBeNull()
     expect(screen.getByText('This size is sold out.')).toBeInTheDocument()
     expect(screen.getByLabelText('Email me when it is back')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Notify me' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Houd me op de hoogte' })).toBeInTheDocument()
     expect(useCartStore.getState().items).toEqual([])
   })
 
-  it('shows Sold out and Notify me straight away for a sold-out product', () => {
+  it('shows Sold out and the notify button straight away for a sold-out product', () => {
     render(<Harness product={{ soldOut: true }} variants={[variant('s', 'S', false), variant('m', 'M', false)]} />)
     expect(screen.getByText('Sold out')).toBeInTheDocument()
     expect(screen.getByText('Sold out.')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Notify me' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Houd me op de hoogte' })).toBeInTheDocument()
     expect(screen.getAllByRole('radio').every((r) => r.getAttribute('data-sold-out') === 'true')).toBe(true)
   })
 
@@ -117,7 +117,7 @@ describe('BuyPanel', () => {
     expect(screen.queryByRole('radiogroup')).toBeNull()
     expect(screen.getByText('Coming soon')).toBeInTheDocument()
     expect(screen.getByText('Drops 1 November 2026 at 12:00 CET')).toBeInTheDocument()
-    expect(screen.getByLabelText('Get notified when it drops')).toBeInTheDocument()
+    expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
   })
 
   it('skips the size picker for a one-size product and adds straight away', () => {
@@ -132,7 +132,7 @@ describe('BuyPanel', () => {
     render(<Harness variants={[]} sizeGuide={null} />)
     expect(screen.queryByText(/€/)).toBeNull()
     expect(screen.queryByRole('button', { name: /Add to cart|Select a size/ })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Notify me' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Houd me op de hoogte' })).toBeInTheDocument()
   })
 
   it('shows a Fit row with the cut from the name and the model note, also before the release', () => {

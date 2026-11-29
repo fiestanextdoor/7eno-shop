@@ -19,8 +19,8 @@
   --c-accent-ink: var(--c-brand);
   --c-live: var(--c-brand);
   --c-on-live: var(--c-cream);
-  --c-live-hover: var(--c-text);
-  --c-on-live-hover: var(--c-inverse-text);
+  --c-live-hover: var(--c-obsidian);
+  --c-on-live-hover: var(--c-cream);
   --c-obsidian: #141414;
   --c-inverse-bg: #1F3550;
   --c-inverse-text: #F2F0EA;
@@ -91,8 +91,6 @@
 [data-ground='dark'] {
   --c-live: var(--c-cream);
   --c-on-live: var(--c-brand);
-  --c-live-hover: var(--c-accent);
-  --c-on-live-hover: var(--c-text);
   --c-accent-ink: var(--c-accent);
 }
 

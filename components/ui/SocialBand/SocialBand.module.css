@@ -24,15 +24,6 @@
   max-width: 560px;
 }
 
-.label {
-  margin: 0;
-  font-family: var(--f-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--c-accent);
-}
-
 .title {
   margin: 0;
   font-family: var(--f-display);

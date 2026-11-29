@@ -21,7 +21,7 @@ describe('DropBlock', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'OLYMPN Sport' })).toBeInTheDocument()
     expect(screen.getByText('Something is coming.')).toBeInTheDocument()
     expect(screen.getByText('1 November 2026 at 12:00 CET')).toBeInTheDocument()
-    expect(screen.getByLabelText('Get notified when it drops')).toBeInTheDocument()
+    expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Shop the drop' })).toBeNull()
   })
 

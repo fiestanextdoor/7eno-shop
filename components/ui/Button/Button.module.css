@@ -1,7 +1,7 @@
 /* Buttons: Archivo label in capitals, a 1px border and a solid fill that swaps
    on hover. Primary and accent are Varsity crimson with cream on it (9.9:1) and
-   turn navy on hover; on dark grounds the tokens flip to cream and sky. Ghost
-   is an outline. */
+   turn obsidian on hover, with the lightning bolt of the 7 sliding in; on dark
+   grounds the fill is cream. Ghost is an outline. */
 .button {
   position: relative;
   display: inline-flex;
@@ -83,11 +83,16 @@
   display: inline-block;
 }
 
+/* The bolt from the lightning 7, drawn in the label colour. */
 .label::after {
-  content: '\2192';
+  content: '';
   display: inline-block;
   width: 0;
+  height: 1em;
   margin-left: 0;
+  vertical-align: -0.12em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 20'%3E%3Cpath d='M8 0 0 11h5L3 20 12 8H7z'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0;
   transform: translateX(-4px);
   transition:
@@ -98,7 +103,7 @@
 }
 
 .button:hover:not(:disabled) .label::after {
-  width: 1em;
+  width: 0.6em;
   margin-left: var(--s-2);
   opacity: 1;
   transform: none;

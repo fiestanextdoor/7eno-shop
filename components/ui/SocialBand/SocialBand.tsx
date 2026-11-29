@@ -39,10 +39,9 @@ export default function SocialBand({ posts }: SocialBandProps) {
     <section className={styles.band} data-band="social" data-ground="dark" aria-labelledby="social-band-title">
       <div className={styles.inner}>
         <div className={styles.head} data-reveal="up">
-          <p className={styles.label}>Behind the drop</p>
-          <h2 id="social-band-title" className={styles.title}>Follow 7ENO</h2>
+          <h2 id="social-band-title" className={styles.title}>Volg 7ENO</h2>
           <p className={styles.text}>
-            Fits, studio days and release news first on Instagram and TikTok.
+            Nieuwe drops zie je het eerst op Instagram en TikTok.
           </p>
           <div className={styles.buttons}>
             <a href={INSTAGRAM_URL} className={buttonClasses('accent', 'lg')} target="_blank" rel="noopener noreferrer">
@@ -56,7 +55,7 @@ export default function SocialBand({ posts }: SocialBandProps) {
           </div>
         </div>
         {posts.length > 0 && (
-          <ul className={styles.grid} data-reveal="stagger" aria-label="Latest Instagram posts">
+          <ul className={styles.grid} data-reveal="stagger" aria-label="Laatste posts op Instagram">
             {posts.map((post) => (
               <li key={post.id} className={styles.cell}>
                 {/* Square, like the profile grid: every post shows the same size. */}

@@ -17,6 +17,7 @@ interface HeaderMockProps {
   currentPath: string
   onMenuOpen(): void
   onCartOpen(): void
+  onAccountOpen(): void
 }
 
 // Every cartCount the header receives, in render order (hydration test).
@@ -28,7 +29,8 @@ function mockHeader(p: HeaderMockProps) {
     'div',
     { 'data-testid': 'site-header', 'data-count': String(p.cartCount), 'data-path': p.currentPath },
     createElement('button', { type: 'button', onClick: p.onMenuOpen }, 'menu'),
-    createElement('button', { type: 'button', onClick: p.onCartOpen }, 'cart')
+    createElement('button', { type: 'button', onClick: p.onCartOpen }, 'cart'),
+    createElement('button', { type: 'button', onClick: p.onAccountOpen }, 'account')
   )
 }
 
@@ -40,6 +42,11 @@ jest.mock('../ui/MobileNav/MobileNav', () => ({
   default: (p: { open: boolean }) => mockChrome('mobile-nav', { 'data-open': String(p.open) }),
 }))
 jest.mock('../ui/SiteFooter/SiteFooter', () => ({ __esModule: true, default: () => mockChrome('footer') }))
+jest.mock('../AccountDrawer/AccountDrawer', () => ({
+  __esModule: true,
+  default: (p: { open: boolean; onClose(): void }) =>
+    createElement('div', { 'data-testid': 'account-drawer', 'data-open': String(p.open) }, createElement('button', { type: 'button', onClick: p.onClose }, 'close account')),
+}))
 jest.mock('../CartDrawer/CartDrawer', () => ({ __esModule: true, default: () => mockChrome('cart-drawer') }))
 jest.mock('../CheckoutHeader/CheckoutHeader', () => ({ __esModule: true, default: () => mockChrome('checkout-header') }))
 jest.mock('../StoreHydration/StoreHydration', () => ({ __esModule: true, default: () => mockChrome('store-hydration') }))
@@ -71,7 +78,7 @@ describe('AppShell route chrome', () => {
     'renders the full v2 chrome on %s',
     (path) => {
       renderAt(path)
-      for (const id of ['store-hydration', 'cookie-banner', 'announcement-bar', 'site-header', 'mobile-nav', 'cart-drawer', 'footer']) {
+      for (const id of ['store-hydration', 'cookie-banner', 'announcement-bar', 'site-header', 'mobile-nav', 'cart-drawer', 'account-drawer', 'footer']) {
         expect(present(id)).toBe(true)
       }
       expect(present('checkout-header')).toBe(false)
@@ -82,7 +89,7 @@ describe('AppShell route chrome', () => {
   it('puts the page in #main with a skip link to it', () => {
     renderAt('/shop')
     expect(screen.getByText('page content').parentElement).toHaveAttribute('id', 'main')
-    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main')
+    expect(screen.getByRole('link', { name: 'Naar de inhoud' })).toHaveAttribute('href', '#main')
   })
 
   it.each(['/account/login', '/account/register'])('hides only the footer on %s', (path) => {
@@ -95,7 +102,7 @@ describe('AppShell route chrome', () => {
     renderAt('/checkout')
     expect(present('store-hydration')).toBe(true)
     expect(present('checkout-header')).toBe(true)
-    for (const id of ['announcement-bar', 'site-header', 'mobile-nav', 'cart-drawer', 'footer', 'cookie-banner']) {
+    for (const id of ['announcement-bar', 'site-header', 'mobile-nav', 'cart-drawer', 'account-drawer', 'footer', 'cookie-banner']) {
       expect(present(id)).toBe(false)
     }
     expect(screen.getByText('page content')).toBeInTheDocument()
@@ -125,6 +132,25 @@ describe('AppShell route chrome', () => {
       fireEvent.click(screen.getByRole('button', { name: 'cart' }))
     })
     expect(useCartStore.getState().isCartOpen).toBe(true)
+  })
+
+  it('opens the account panel from the header and closes it again', () => {
+    renderAt('/')
+    expect(screen.getByTestId('account-drawer')).toHaveAttribute('data-open', 'false')
+    fireEvent.click(screen.getByRole('button', { name: 'account' }))
+    expect(screen.getByTestId('account-drawer')).toHaveAttribute('data-open', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'close account' }))
+    expect(screen.getByTestId('account-drawer')).toHaveAttribute('data-open', 'false')
+  })
+
+  it('closes the account panel when the route changes', () => {
+    jest.mocked(usePathname).mockReturnValue('/shop')
+    const { rerender } = render(<AppShell><p>page content</p></AppShell>)
+    fireEvent.click(screen.getByRole('button', { name: 'account' }))
+    expect(screen.getByTestId('account-drawer')).toHaveAttribute('data-open', 'true')
+    jest.mocked(usePathname).mockReturnValue('/account/orders')
+    rerender(<AppShell><p>page content</p></AppShell>)
+    expect(screen.getByTestId('account-drawer')).toHaveAttribute('data-open', 'false')
   })
 
   it('closes the mobile menu when the route changes (back/forward)', () => {

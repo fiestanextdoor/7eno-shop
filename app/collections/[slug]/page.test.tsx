@@ -103,7 +103,7 @@ describe('/collections/[slug]', () => {
     render(await CollectionPage(params('olympn-sport')))
     expect(screen.getByRole('heading', { level: 1, name: 'OLYMPN Sport' })).toBeInTheDocument()
     expect(screen.getByText('1 November 2026 at 12:00 CET')).toBeInTheDocument()
-    expect(screen.getByLabelText('Get notified when it drops')).toBeInTheDocument()
+    expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
     expect(screen.getAllByRole('img', { name: /OLYMPN Sport line-up/ })).toHaveLength(8)
   })
 

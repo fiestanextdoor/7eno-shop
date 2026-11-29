@@ -10,11 +10,13 @@ export interface MobileNavProps {
   nav: NavItem[]
   open: boolean
   onClose(): void
+  /** Opens the account panel; the menu closes first. */
+  onAccountOpen(): void
   currentPath: string
 }
 
 /** Full-screen menu below 1024px. Focus is trapped while open; Escape closes it. */
-export default function MobileNav({ nav, open, onClose, currentPath }: MobileNavProps) {
+export default function MobileNav({ nav, open, onClose, onAccountOpen, currentPath }: MobileNavProps) {
   const ref = useRef<HTMLDivElement>(null)
   useFocusTrap(ref, open, onClose)
   useScrollLock(open)
@@ -33,14 +35,14 @@ export default function MobileNav({ nav, open, onClose, currentPath }: MobileNav
     >
       <div className={styles.top}>
         <span className={styles.label}>Menu</span>
-        <button type="button" className={styles.close} onClick={onClose} aria-label="Close menu">
+        <button type="button" className={styles.close} onClick={onClose} aria-label="Sluit menu">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </button>
       </div>
 
-      <nav aria-label="Mobile">
+      <nav aria-label="Menu">
         <ul className={styles.list}>
           {nav.map((item) => (
             <li key={item.href}>
@@ -59,9 +61,9 @@ export default function MobileNav({ nav, open, onClose, currentPath }: MobileNav
 
       <ul className={styles.secondary}>
         <li>
-          <Link href="/account" className={styles.secondaryLink} onClick={onClose}>
+          <button type="button" className={styles.secondaryLink} onClick={() => { onClose(); onAccountOpen() }}>
             Account
-          </Link>
+          </button>
         </li>
         {HELP_NAV.filter((item) => !item.external).map((item) => (
           <li key={item.href}>

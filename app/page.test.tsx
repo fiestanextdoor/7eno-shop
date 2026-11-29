@@ -47,7 +47,7 @@ describe('home', () => {
     render(await HomePage())
     expect(screen.getByRole('heading', { level: 1, name: 'OLYMPN Sport' })).toBeInTheDocument()
     expect(screen.getByText('1 November 2026 at 12:00 CET')).toBeInTheDocument()
-    expect(screen.getByLabelText('Get notified when it drops')).toBeInTheDocument()
+    expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
   })
 
   it('shows Shop the drop once it is live', async () => {
@@ -104,13 +104,13 @@ describe('home', () => {
     expect(band).not.toBeNull()
     expect(within(band).getByRole('link', { name: '@7enobyabraent' })).toHaveAttribute('href', 'https://www.instagram.com/7enobyabraent/')
     expect(within(band).getByRole('link', { name: '@7enobyabraentertainment' })).toHaveAttribute('href', 'https://www.tiktok.com/@7enobyabraentertainment')
-    expect(within(within(band).getByRole('list', { name: 'Latest Instagram posts' })).getAllByRole('link')).toHaveLength(4)
+    expect(within(within(band).getByRole('list', { name: 'Laatste posts op Instagram' })).getAllByRole('link')).toHaveLength(4)
     expect(band.querySelector('video')).toBeNull()
   })
 
   it('ends with a waitlist strip for every future edition', async () => {
     render(await HomePage())
     const strip = screen.getByRole('region', { name: 'Never miss an edition' })
-    expect(within(strip).getByLabelText('Email for drop alerts')).toBeInTheDocument()
+    expect(within(strip).getByLabelText('E-mailadres')).toBeInTheDocument()
   })
 })

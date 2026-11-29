@@ -1,18 +1,16 @@
+/* A small square in the bottom right corner, out of the way of the page. */
 .banner {
   position: fixed;
-  bottom: var(--s-5);
-  left: 50%;
+  right: var(--s-4);
+  bottom: var(--s-4);
   z-index: 999;
-  display: flex;
-  align-items: center;
-  gap: var(--s-5);
-  width: calc(100% - 2 * var(--l-gutter));
-  max-width: 640px;
-  padding: var(--s-4) var(--s-5);
-  border-radius: var(--r-0);
-  background: var(--c-inverse-bg);
-  color: var(--c-inverse-text);
-  transform: translateX(-50%);
+  display: grid;
+  gap: var(--s-4);
+  width: min(248px, calc(100vw - 2 * var(--s-4)));
+  padding: var(--s-4);
+  background: var(--c-obsidian);
+  color: var(--c-cream);
+  --c-inverse-text: var(--c-cream);
 }
 
 .text {
@@ -24,23 +22,25 @@
 }
 
 .policyLink {
+  display: inline-block;
+  padding-block: var(--s-1);
   color: var(--c-inverse-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .actions {
-  display: flex;
-  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--s-2);
 }
 
 .decline,
 .accept {
   min-height: 44px;
-  padding: 0 var(--s-4);
+  padding: 0 var(--s-2);
   border: 1px solid var(--c-inverse-text);
-  border-radius: var(--r-0);
+  border-radius: 0;
   font-family: var(--f-label);
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
@@ -55,7 +55,7 @@
 
 .accept {
   background: var(--c-inverse-text);
-  color: var(--c-text);
+  color: var(--c-obsidian);
 }
 
 .decline:hover,
@@ -70,10 +70,24 @@
   outline-offset: 2px;
 }
 
+/* On a phone the square shrinks so it leaves the page's own button clear. */
 @media (max-width: 480px) {
   .banner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--s-4);
+    right: var(--s-2);
+    bottom: var(--s-2);
+    gap: var(--s-3);
+    width: 184px;
+    padding: var(--s-3);
+  }
+
+  .text {
+    font-size: var(--fs-label);
+    line-height: 1.4;
+  }
+
+  .decline,
+  .accept {
+    min-height: 40px;
+    letter-spacing: 0.04em;
   }
 }

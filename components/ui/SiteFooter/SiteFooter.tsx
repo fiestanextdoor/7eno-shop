@@ -17,15 +17,14 @@ function FooterLink({ item }: { item: NavItem }) {
 
 export default function SiteFooter({ nav }: SiteFooterProps) {
   return (
-    <footer className={styles.footer} data-ground="dark">
+    <footer className={styles.footer} data-ground="dark" lang="nl">
       <div className={styles.grid}>
         <div className={styles.brand}>
           <div className={styles.wordmark}>
             <LogoWordmark variant="varsity" height={48} />
           </div>
-          <p className={styles.tagline}>Numbered editions by Abra Entertainment. Made to order.</p>
         </div>
-        <nav className={styles.col} aria-label="Footer shop">
+        <nav className={styles.col} aria-label="Shop">
           <p className={styles.colTitle}>Shop</p>
           <ul className={styles.list}>
             {nav.map((item) => (
@@ -33,8 +32,8 @@ export default function SiteFooter({ nav }: SiteFooterProps) {
             ))}
           </ul>
         </nav>
-        <nav className={styles.col} aria-label="Footer help">
-          <p className={styles.colTitle}>Help</p>
+        <nav className={styles.col} aria-label="Hulp">
+          <p className={styles.colTitle}>Hulp</p>
           <ul className={styles.list}>
             {HELP_NAV.map((item) => (
               <li key={item.href}><FooterLink item={item} /></li>
@@ -42,17 +41,20 @@ export default function SiteFooter({ nav }: SiteFooterProps) {
           </ul>
         </nav>
         <div className={styles.col}>
-          <p className={styles.colTitle}>Drop alerts</p>
+          <p className={styles.colTitle}>Mail bij een nieuwe drop</p>
           <WaitlistForm compact />
         </div>
       </div>
       <div className={styles.bottom}>
-        <p className={styles.legal}>© 2026 7ENO · KvK 42081073</p>
-        <ul className={styles.legalLinks}>
-          {LEGAL_NAV.map((item) => (
-            <li key={item.href}><FooterLink item={item} /></li>
+        <p className={styles.legal}>© 2026 7ENO</p>
+        <p className={styles.legalLinks}>
+          {LEGAL_NAV.map((item, i) => (
+            <span key={item.href}>
+              {i > 0 && ' & '}
+              <FooterLink item={item} />
+            </span>
           ))}
-        </ul>
+        </p>
       </div>
     </footer>
   )

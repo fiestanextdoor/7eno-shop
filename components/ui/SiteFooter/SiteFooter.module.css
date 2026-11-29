@@ -26,13 +26,6 @@
   margin: 0;
 }
 
-.tagline {
-  max-width: 32ch;
-  margin: var(--s-3) 0 0;
-  font-size: var(--fs-small);
-  line-height: 1.5;
-}
-
 .colTitle {
   margin: 0 0 var(--s-4);
   font-family: var(--f-label);
@@ -52,6 +45,8 @@
 }
 
 .link {
+  display: inline-block;
+  padding-block: var(--s-1);
   color: var(--c-inverse-text);
   font-size: var(--fs-small);
   text-decoration: none;
@@ -86,8 +81,8 @@
 }
 
 .legalLinks {
-  flex-direction: row;
-  gap: var(--s-5);
+  display: block;
+  font-size: var(--fs-small);
 }
 
 @media (min-width: 768px) {

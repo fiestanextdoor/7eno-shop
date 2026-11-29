@@ -29,14 +29,14 @@ export default function CookieBanner() {
   if (!visible) return null
 
   return (
-    <div className={styles.banner} role="dialog" aria-label="Cookie consent">
+    <div className={styles.banner} role="region" aria-label="Cookies" lang="nl" data-cookie-banner>
       <p className={styles.text}>
-        We use functional cookies to keep your cart working.{' '}
-        <Link href="/privacy" className={styles.policyLink}>Privacy Policy</Link>
+        Alleen functionele cookies, zodat je winkelwagen werkt.{' '}
+        <Link href="/privacy" className={styles.policyLink}>Privacy</Link>
       </p>
       <div className={styles.actions}>
-        <button onClick={decline} className={styles.decline}>Decline</button>
-        <button onClick={accept} className={styles.accept}>Accept</button>
+        <button onClick={decline} className={styles.decline}>Weigeren</button>
+        <button onClick={accept} className={styles.accept}>Akkoord</button>
       </div>
     </div>
   )

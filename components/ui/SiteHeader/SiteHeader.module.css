@@ -8,10 +8,26 @@
 }
 
 /* Over a full-bleed hero (a page marks it with data-overlay-hero) the header
-   starts see-through and turns crimson once the page has scrolled, which is
-   when AppShell sets data-announce-hidden. */
-:global(html:has([data-overlay-hero]):not([data-announce-hidden])) .header {
+   stays see-through for as long as the hero is in view; the page sets
+   data-past-hero on <html> once it has scrolled past, and the crimson returns. */
+/* Note: this relies on the hero leaving the DOM on navigation. With Next's
+   cacheComponents the previous route stays mounted, and this would need a
+   route check instead. */
+:global(html:has([data-overlay-hero]):not([data-past-hero])) .header {
+  position: relative;
   background: transparent;
+}
+
+/* Its own shade, twice the header's height: the header stays put while the
+   picture scrolls under it, and the menu and icons must keep their contrast. */
+:global(html:has([data-overlay-hero]):not([data-past-hero])) .header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 140px;
+  background: linear-gradient(to bottom, rgb(20 20 20 / 0.72), rgb(20 20 20 / 0));
+  pointer-events: none;
 }
 
 .inner {
@@ -122,21 +138,15 @@
   outline-offset: 2px;
 }
 
+/* Wide: the menu sits top left, the wordmark in the middle, the icons right. */
 @media (min-width: 1024px) {
-  .inner {
-    grid-template-columns: auto 1fr auto;
-  }
-
   .menuButton {
     display: none;
   }
 
-  .logo {
-    justify-self: start;
-  }
-
   .nav {
     display: block;
-    justify-self: center;
+    order: -1;
+    justify-self: start;
   }
 }

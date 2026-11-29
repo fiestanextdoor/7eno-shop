@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import SocialBand from '@/components/ui/SocialBand/SocialBand'
-import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
 import { SPORT_ADS } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs, getDrop, isDropListed, toDropView } from '@/lib/drops'
 import { getInstagramPosts } from '@/lib/instagram'
 import { isPreviewSession } from '@/lib/preview-session'
 import { toTiles, type TileProduct } from '@/lib/tiles'
+import HeroPause from './HeroPause'
+import HeroWatch from './HeroWatch'
 import LoopVideo from './LoopVideo'
 import styles from './proposal.module.css'
 
@@ -16,7 +17,7 @@ import styles from './proposal.module.css'
 // compared on the preview. Not linked, not indexed. Once approved it replaces
 // app/page.tsx and this route goes.
 export const metadata: Metadata = {
-  title: 'Home proposal',
+  title: 'Voorstel home',
   robots: { index: false, follow: false },
 }
 
@@ -28,62 +29,36 @@ const HERO_POSTER: Record<string, string> = {
   '/brand/ad-pistachio.mp4': '/brand/ad-pistachio-hero.jpg',
 }
 
-/** The piece in the middle panel: the cream hoodie on crimson, the Varsity colours. */
-const HERO_PIECE = { src: '/drops/olympn-sport/dune.webp', alt: 'OLYMPN Sport Relaxed Hoodie in Dune' }
+/** The piece in the middle panel: the obsidian hoodie on crimson. Not a colour the videos beside it already show. */
+const HERO_PIECE = { src: '/drops/olympn-sport/obsidian-oversized.webp', alt: 'OLYMPN Sport Oversized Hoodie in Obsidian' }
 
-/** The Olympian model photos, one per colourway, with the name the shop uses for it. */
-const OLYMPIAN_LOOKS = [
-  { src: '/olympian/olympian-teal-model.jpg', colour: 'Ocean' },
-  { src: '/olympian/olympian-clay-model.jpg', colour: 'Coconut' },
-  { src: '/olympian/olympian-wheat-model.jpg', colour: 'Sand' },
-  { src: '/olympian/olympian-rosa-model.jpg', colour: 'Flamingo' },
+/**
+ * The shop holds two pieces. Each comes in four colours; the first one leads
+ * the panel. The leads are the colours the hero does not show, and far enough
+ * apart that the two pieces do not look alike.
+ */
+const PIECES = [
+  {
+    match: 'Oversized',
+    name: 'Oversized hoodie',
+    colours: [
+      { name: 'Rose Red', src: '/drops/olympn-sport/rose-red.webp' },
+      { name: 'Pistachio', src: '/drops/olympn-sport/pistachio.webp' },
+      { name: 'Mocha', src: '/drops/olympn-sport/mocha.webp' },
+      { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-oversized.webp' },
+    ],
+  },
+  {
+    match: 'Relaxed',
+    name: 'Relaxed hoodie',
+    colours: [
+      { name: 'Maritime', src: '/drops/olympn-sport/maritime.webp' },
+      { name: 'Dune', src: '/drops/olympn-sport/dune.webp' },
+      { name: 'Olive', src: '/drops/olympn-sport/olive.webp' },
+      { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-relaxed.webp' },
+    ],
+  },
 ]
-
-interface RailProps {
-  title: string
-  href: string
-  tiles: TileProduct[]
-  /** Shown instead of tiles while the edition has no products in the shop yet. */
-  lineup: string[]
-}
-
-/** One edition as a row that scrolls sideways: flat tiles, edge to edge. */
-function Rail({ title, href, tiles, lineup }: RailProps) {
-  const headingId = `rail-${title.toLowerCase().replace(/\s+/g, '-')}`
-  return (
-    <section className={styles.rail} aria-labelledby={headingId}>
-      <div className={styles.railHead}>
-        <h2 id={headingId} className={styles.railTitle}>{title}</h2>
-        <Link href={href} className={styles.textLink}>View all</Link>
-      </div>
-      <ul className={styles.railTrack}>
-        {tiles.length > 0
-          ? tiles.map((tile) => (
-              <li key={tile.slug} className={styles.tile}>
-                <Link href={tile.href} className={styles.tileLink}>
-                  <span className={styles.tileMedia}>
-                    {tile.image && (
-                      <Image src={tile.image} alt={tile.imageAlt} fill sizes="(min-width: 1024px) 24vw, 62vw" className={styles.contain} />
-                    )}
-                  </span>
-                  <span className={styles.tileName}>{tile.name}</span>
-                  {tile.price && <span className={styles.tilePrice}>{tile.price}</span>}
-                </Link>
-              </li>
-            ))
-          : lineup.map((src, i) => (
-              <li key={src} className={styles.tile}>
-                <Link href={href} className={styles.tileLink}>
-                  <span className={styles.tileMedia}>
-                    <Image src={src} alt={`${title}, piece ${i + 1}`} fill sizes="(min-width: 1024px) 24vw, 62vw" className={styles.contain} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-      </ul>
-    </section>
-  )
-}
 
 export default async function HomeProposal() {
   const now = currentTimeMs()
@@ -97,86 +72,69 @@ export default async function HomeProposal() {
   }
 
   const sport = getDrop('olympn-sport')
-  const olympian = getDrop('olympian')
   const sportView = sport && isDropListed(sport, now, clock) ? toDropView(sport, now, clock) : null
-  const olympianView = olympian && isDropListed(olympian, now, clock) ? toDropView(olympian, now, clock) : null
-  const [sportTiles, olympianTiles, posts] = await Promise.all([
+  const [tiles, posts] = await Promise.all([
     toTiles(products.filter((p) => p.drop.id === 'olympn-sport'), now, products),
-    toTiles(products.filter((p) => p.drop.id === 'olympian'), now, products),
     getInstagramPosts(),
   ])
   const [adLeft, adRight] = [SPORT_ADS[1], SPORT_ADS[0]]
+  const dropHref = sportView?.href ?? '/shop'
+  // Once the pieces are in the shop, a panel links to the piece itself and shows its price.
+  const inShop = (match: string): TileProduct | undefined => tiles.find((tile) => tile.name.includes(match))
 
   return (
-    <main className={styles.page}>
-      {sportView && (
-        <section className={styles.hero} data-overlay-hero aria-labelledby="proposal-hero-title">
-          <div className={styles.panels}>
-            <div className={styles.panel}>
-              <LoopVideo src={adLeft.src} poster={HERO_POSTER[adLeft.src] ?? adLeft.poster} label={adLeft.label} className={styles.cover} />
-            </div>
-            <div className={`${styles.panel} ${styles.panelBrand}`}>
-              <Image
-                src={HERO_PIECE.src}
-                alt={HERO_PIECE.alt}
-                fill
-                sizes="(min-width: 1024px) 34vw, 86vw"
-                loading="eager"
-                fetchPriority="high"
-                className={styles.cutout}
-              />
-            </div>
-            <div className={styles.panel}>
-              <LoopVideo src={adRight.src} poster={HERO_POSTER[adRight.src] ?? adRight.poster} label={adRight.label} className={styles.cover} />
-            </div>
+    <main className={styles.page} lang="nl">
+      <HeroWatch />
+      <section className={styles.hero} data-overlay-hero aria-labelledby="proposal-hero-title">
+        <div className={styles.panels}>
+          <div className={styles.panel}>
+            <LoopVideo src={adLeft.src} poster={HERO_POSTER[adLeft.src] ?? adLeft.poster} label="Model in de Oversized hoodie, Pistachio" className={styles.cover} />
           </div>
-          <div className={styles.heroCopy}>
-            <h1 id="proposal-hero-title" className={styles.heroTitle}>{sportView.title}</h1>
-            <p className={styles.heroLine}>Eight heavyweight hoodies. Made to order, in numbered editions.</p>
-            <Link href={sportView.href} className={styles.cta}>Shop the drop</Link>
+          <div className={`${styles.panel} ${styles.panelBrand}`}>
+            <Image src={HERO_PIECE.src} alt={HERO_PIECE.alt} fill sizes="(min-width: 1024px) 34vw, 86vw" loading="eager" fetchPriority="high" className={styles.cutout} />
           </div>
-        </section>
-      )}
-
-      {sportView && <Rail title={sportView.title} href={sportView.href} tiles={sportTiles} lineup={sportView.hero.lineup} />}
-
-      <section className={styles.statement} data-ground="dark" aria-labelledby="proposal-statement-title">
-        <h2 id="proposal-statement-title" className={styles.statementTitle}>Nothing is made before you order it.</h2>
-        <div className={styles.statementForm}>
-          <p>One email when a new edition opens. No newsletter.</p>
-          <WaitlistForm compact />
+          <div className={styles.panel}>
+            <LoopVideo src={adRight.src} poster={HERO_POSTER[adRight.src] ?? adRight.poster} label="Model in de Relaxed hoodie, Dune" className={styles.cover} />
+          </div>
+        </div>
+        <div className={styles.heroCopy}>
+          <h1 id="proposal-hero-title" className={styles.heroTitle}>OLYMPN Sport</h1>
+          <div className={styles.heroActions}>
+            <Link href={dropHref} className={styles.cta}>Bekijk de hoodies</Link>
+            <HeroPause className={styles.pause} />
+          </div>
         </div>
       </section>
 
-      {olympianView && (
-        <section className={styles.looks} aria-labelledby="proposal-looks-title">
-          <div className={styles.looksHead}>
-            <h2 id="proposal-looks-title" className={styles.looksTitle}>{olympianView.title}</h2>
-            <div className={styles.looksText}>
-              <p>{olympianView.intro}</p>
-              <Link href={olympianView.href} className={styles.textLink}>Shop Olympian</Link>
-            </div>
-          </div>
-          <ul className={styles.looksGrid}>
-            {OLYMPIAN_LOOKS.map((look) => (
-              <li key={look.src} className={styles.look}>
-                <Link href={olympianView.href} className={styles.lookLink}>
-                  <Image
-                    src={look.src}
-                    alt={`Model wearing the Olympian tee in ${look.colour}`}
-                    fill
-                    sizes="(min-width: 768px) 25vw, 50vw"
-                    className={styles.cover}
-                  />
-                  <span className={styles.lookName}>{look.colour}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {olympianView && <Rail title="Olympian pieces" href={olympianView.href} tiles={olympianTiles} lineup={[]} />}
+      <section className={styles.pieces} aria-label="De twee hoodies">
+        {PIECES.map((piece) => {
+          const tile = inShop(piece.match)
+          const href = tile?.href ?? dropHref
+          const [lead, ...rest] = piece.colours
+          return (
+            <article key={piece.name} className={styles.piece}>
+              <Link href={href} className={styles.pieceLead}>
+                <Image src={lead.src} alt={`${piece.name} in ${lead.name}`} fill sizes="(min-width: 768px) 50vw, 100vw" className={styles.contain} />
+              </Link>
+              <div className={styles.pieceInfo}>
+                <h2 className={styles.pieceName}>
+                  <Link href={href} className={styles.pieceNameLink}>{piece.name}</Link>
+                </h2>
+                <p className={styles.pieceMeta}>{tile?.price ?? `${piece.colours.length} kleuren`}</p>
+              </div>
+              <ul className={styles.pieceColours}>
+                {rest.map((colour) => (
+                  <li key={colour.name} className={styles.pieceColour}>
+                    <Link href={href} className={styles.pieceColourLink} aria-label={`${piece.name} in ${colour.name}`}>
+                      <Image src={colour.src} alt="" fill sizes="(min-width: 768px) 17vw, 34vw" className={styles.contain} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          )
+        })}
+      </section>
 
       <SocialBand posts={posts} />
     </main>

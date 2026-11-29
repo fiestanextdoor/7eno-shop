@@ -23,7 +23,7 @@ export default function WaitlistForm({
   productSlug,
   compact = false,
   label,
-  doneMessage = "You're on the list. We'll email you when it drops.",
+  doneMessage = 'Je staat op de lijst. Je krijgt een mail zodra de drop opent.',
 }: WaitlistFormProps) {
   const id = useId()
   const [email, setEmail] = useState('')
@@ -52,11 +52,11 @@ export default function WaitlistForm({
         setMessage(doneMessage)
       } else {
         setStatus('error')
-        setMessage(data.error ?? 'Could not join the waitlist. Please try again.')
+        setMessage(data.error ?? 'Aanmelden lukte niet. Probeer het opnieuw.')
       }
     } catch {
       setStatus('error')
-      setMessage('Network error. Please try again.')
+      setMessage('Geen verbinding. Probeer het opnieuw.')
     } finally {
       inFlight.current = false
     }
@@ -65,7 +65,7 @@ export default function WaitlistForm({
   return (
     <form className={styles.form} data-compact={compact ? 'true' : 'false'} onSubmit={onSubmit}>
       <label htmlFor={`${id}-email`} className={styles.label}>
-        {label ?? (compact ? 'Email for drop alerts' : 'Get notified when it drops')}
+        {label ?? (compact ? 'E-mailadres' : 'Mail mij als de drop opent')}
       </label>
       <div className={styles.row}>
         <input
@@ -76,7 +76,7 @@ export default function WaitlistForm({
           required
           autoComplete="email"
           inputMode="email"
-          placeholder="you@example.com"
+          placeholder="jij@voorbeeld.nl"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={status === 'done'}
@@ -84,7 +84,7 @@ export default function WaitlistForm({
           aria-invalid={status === 'error' ? true : undefined}
         />
         <Button type="submit" variant="accent" loading={status === 'sending'} disabled={status === 'done'}>
-          Notify me
+          Houd me op de hoogte
         </Button>
       </div>
       <div className={styles.trap} aria-hidden="true">

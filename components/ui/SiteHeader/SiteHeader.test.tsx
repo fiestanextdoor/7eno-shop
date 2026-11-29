@@ -5,7 +5,7 @@ import { MAIN_NAV } from '@/lib/nav'
 
 jest.mock('../../AccountButton/AccountButton', () => ({
   __esModule: true,
-  default: () => createElement('a', { href: '/account/login' }, 'Account'),
+  default: ({ onOpen }: { onOpen(): void }) => createElement('button', { type: 'button', onClick: onOpen }, 'Account'),
 }))
 
 function renderHeader(overrides: Partial<Parameters<typeof SiteHeader>[0]> = {}) {
@@ -16,6 +16,7 @@ function renderHeader(overrides: Partial<Parameters<typeof SiteHeader>[0]> = {})
     menuOpen: false,
     onMenuOpen: jest.fn(),
     onCartOpen: jest.fn(),
+    onAccountOpen: jest.fn(),
     ...overrides,
   }
   render(<SiteHeader {...props} />)
@@ -25,21 +26,21 @@ function renderHeader(overrides: Partial<Parameters<typeof SiteHeader>[0]> = {})
 describe('SiteHeader', () => {
   it('links every main destination', () => {
     renderHeader()
-    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const nav = screen.getByRole('navigation', { name: 'Hoofdmenu' })
     for (const item of MAIN_NAV) {
       expect(nav.querySelector(`a[href="${item.href}"]`)).toHaveTextContent(item.label)
     }
   })
 
   it('marks the current section with aria-current', () => {
-    renderHeader({ currentPath: '/collections/olympn-sport' })
-    expect(screen.getByRole('link', { name: 'OLYMPN Sport' })).toHaveAttribute('aria-current', 'page')
+    renderHeader({ currentPath: '/about' })
+    expect(screen.getByRole('link', { name: 'Over ons' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'Shop' })).not.toHaveAttribute('aria-current')
   })
 
   it('shows the cart count and announces it in the button name', () => {
     const props = renderHeader({ cartCount: 3 })
-    const cart = screen.getByRole('button', { name: 'Open cart, 3 items' })
+    const cart = screen.getByRole('button', { name: 'Open winkelwagen, 3 artikelen' })
     expect(cart).toHaveTextContent('3')
     fireEvent.click(cart)
     expect(props.onCartOpen).toHaveBeenCalledTimes(1)
@@ -47,12 +48,12 @@ describe('SiteHeader', () => {
 
   it('hides the count for an empty cart', () => {
     renderHeader({ cartCount: 0 })
-    expect(screen.getByRole('button', { name: 'Open cart' }).querySelector('span')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Open winkelwagen' }).querySelector('span')).toBeNull()
   })
 
   it('uses the singular for one item', () => {
     renderHeader({ cartCount: 1 })
-    expect(screen.getByRole('button', { name: 'Open cart, 1 item' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Open winkelwagen, 1 artikel' })).toBeInTheDocument()
   })
 
   it('opens the mobile menu and reports its state', () => {
@@ -64,9 +65,10 @@ describe('SiteHeader', () => {
     expect(props.onMenuOpen).toHaveBeenCalledTimes(1)
   })
 
-  it('keeps the account link', () => {
-    renderHeader()
-    expect(screen.getByRole('link', { name: 'Account' })).toHaveAttribute('href', '/account/login')
+  it('opens the account panel from the account button', () => {
+    const props = renderHeader()
+    fireEvent.click(screen.getByRole('button', { name: 'Account' }))
+    expect(props.onAccountOpen).toHaveBeenCalledTimes(1)
   })
 
   it('shows the Varsity wordmark as the home link', () => {

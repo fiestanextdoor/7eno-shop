@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
+import AccountDrawer from '@/components/AccountDrawer/AccountDrawer'
 import CartDrawer from '@/components/CartDrawer/CartDrawer'
 import CheckoutHeader from '@/components/CheckoutHeader/CheckoutHeader'
 import StoreHydration from '@/components/StoreHydration/StoreHydration'
@@ -65,6 +66,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     setMenuOpenAt(null)
   }
   const menuOpen = menuOpenAt !== null
+  // Same idea for the account panel: it closes itself on any route change.
+  const [accountOpenAt, setAccountOpenAt] = useState<string | null>(null)
+  if (accountOpenAt !== null && accountOpenAt !== pathname) {
+    setAccountOpenAt(null)
+  }
   const mounted = useMounted()
   const announceHidden = useAnnounceHidden()
   useScrollReveal(pathname)
@@ -89,8 +95,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <StoreHydration />
+      <a href="#main" className={styles.skipLink}>Naar de inhoud</a>
       <CookieBanner />
-      <a href="#main" className={styles.skipLink}>Skip to content</a>
       <div className={styles.chrome} data-announce-hidden={announceHidden ? 'true' : 'false'}>
         <AnnouncementBar messages={ANNOUNCEMENTS} />
         <SiteHeader
@@ -100,10 +106,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           menuOpen={menuOpen}
           onMenuOpen={() => setMenuOpenAt(pathname)}
           onCartOpen={openCart}
+          onAccountOpen={() => setAccountOpenAt(pathname)}
+          accountOpen={accountOpenAt !== null}
         />
       </div>
-      <MobileNav nav={MAIN_NAV} open={menuOpen} onClose={() => setMenuOpenAt(null)} currentPath={pathname} />
+      <MobileNav nav={MAIN_NAV} open={menuOpen} onClose={() => setMenuOpenAt(null)} onAccountOpen={() => setAccountOpenAt(pathname)} currentPath={pathname} />
       <CartDrawer />
+      <AccountDrawer open={accountOpenAt !== null} onClose={() => setAccountOpenAt(null)} />
       <div className={styles.page}>
         <div id="main" className={styles.content}>
           {children}
