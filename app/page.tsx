@@ -5,7 +5,7 @@ import LoopVideo from '@/components/home/LoopVideo'
 import PiecePanel from '@/components/home/PiecePanel'
 import { buttonClasses } from '@/components/ui/Button/Button'
 import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
-import { SPORT_ADS } from '@/lib/brand'
+import { MODEL_DUNE, SPORT_ADS } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs, getDrop, isDropListed, toDropView } from '@/lib/drops'
 import { isPreviewSession } from '@/lib/preview-session'
@@ -125,7 +125,7 @@ export default async function HomePage() {
       {/* The brand itself: a campaign picture on one half, the two facts worth knowing on the other. */}
       <section className={styles.about} data-ground="dark" aria-labelledby="home-about-title">
         <div className={styles.aboutMedia}>
-          <Image src="/brand/ad-dune-hero.jpg" alt="Model in de Relaxed hoodie in Dune" fill sizes="(min-width: 768px) 50vw, 100vw" className={styles.aboutImage} />
+          <Image src={MODEL_DUNE.src} alt="Model in de Relaxed hoodie in Dune" fill sizes="(min-width: 768px) 50vw, 100vw" className={styles.aboutImage} />
         </div>
         <div className={styles.aboutText}>
           <h2 id="home-about-title" className={styles.aboutTitle}>Over 7ENO</h2>

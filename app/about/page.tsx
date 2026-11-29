@@ -49,7 +49,6 @@ export default function AboutPage() {
 
       <div className={styles.inner}>
         <header className={styles.hero} data-reveal="hero">
-          <p className={styles.eyebrow}>Over ons</p>
           <h1 className={styles.title}>7ENO spreek je uit als &ldquo;Zeno&rdquo;</h1>
           <p className={styles.lead}>
             De 7 staat op de plek van de Z. Zocht je op Zeno en kwam je hier uit, dan zit je goed.

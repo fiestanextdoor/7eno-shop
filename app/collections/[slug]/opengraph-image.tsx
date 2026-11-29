@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 import { OG_SIZE, OgCard, loadOgFont, ogCardProps } from '@/lib/og'
 
 // Per-collection social preview on the drop's own tone (spec section 8).
-export const alt = 'A 7ENO edition: edition number, title and wordmark'
+export const alt = 'Een collectie van 7ENO: editienummer, titel en woordmerk'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 

@@ -23,7 +23,7 @@
   padding: var(--s-6) var(--l-gutter) var(--s-8);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr);
     align-items: start;
@@ -31,7 +31,7 @@
 
   .buy {
     position: sticky;
-    top: calc(var(--l-sticky-top) + var(--s-5));
+    top: calc(var(--l-chrome) + var(--s-5));
     max-height: calc(100vh - var(--l-chrome) - var(--s-7));
     overflow-y: auto;
     padding: var(--s-7) var(--l-gutter) var(--s-8) var(--s-7);

@@ -116,10 +116,12 @@ describe('/collections/[slug]', () => {
     expect(screen.queryByRole('img', { name: /, stuk / })).toBeNull()
   })
 
-  it('treats the drop as live in preview', async () => {
+  it('treats the drop as open in preview, but not as for sale while the shop holds none of its pieces', async () => {
     mockIsPreviewSession.mockResolvedValue(true)
     render(await CollectionPage(params('olympn-sport')))
-    expect(screen.getByText('Nu verkrijgbaar')).toBeInTheDocument()
     expect(mockGetShopProducts).toHaveBeenCalledWith(BEFORE, { preview: true })
+    // The date has passed in preview, yet nothing can be bought: no "Nu verkrijgbaar".
+    expect(screen.queryByText('Nu verkrijgbaar')).toBeNull()
+    expect(screen.getByText('Binnenkort')).toBeInTheDocument()
   })
 })

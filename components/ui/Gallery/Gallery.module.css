@@ -86,26 +86,14 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Wide: no thumbnail rail. The pictures stack edge to edge beside the buy
+   column, which stays in view while they scroll past. */
 @media (min-width: 1024px) {
-  .gallery {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: var(--s-3);
-    align-items: start;
-  }
-
   .thumbs {
-    position: sticky;
-    top: calc(var(--l-sticky-top) + var(--s-5));
-    display: grid;
-    gap: var(--s-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    display: none;
   }
 
   .track {
-    grid-column: 2;
     flex-direction: column;
     gap: var(--l-grid-gap);
     overflow: visible;

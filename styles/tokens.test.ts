@@ -74,12 +74,11 @@ const TOKENS: [string, string][] = [
   ['--r-0', 'var(--r-ui)'],
   ['--r-1', 'var(--r-ui)'],
   ['--l-gutter', '16px'],
-  ['--l-grid-gap', '2px'],
+  ['--l-grid-gap', '1px'],
   ['--l-max', '1600px'],
   ['--l-text-max', '68ch'],
   ['--l-nav', '56px'],
-  ['--l-announce', '0px'],
-  ['--l-chrome', 'calc(var(--l-announce) + var(--l-nav))'],
+  ['--l-chrome', 'var(--l-nav)'],
   ['--m-fast', '120ms'],
   ['--m-base', '200ms'],
   ['--m-slow', '400ms'],
@@ -134,6 +133,8 @@ describe('styles/tokens.css', () => {
     expect(dark).toContain('--c-live: var(--c-cream);')
     expect(dark).toContain('--c-on-live: var(--c-brand);')
     expect(dark).toContain('--c-accent-ink: var(--c-accent);')
+    // The focus ring is navy elsewhere: on a dark ground it must turn light to be seen at all.
+    expect(dark).toContain('--c-focus: var(--c-cream);')
   })
 
   it('is imported after globals.css in the root layout', () => {

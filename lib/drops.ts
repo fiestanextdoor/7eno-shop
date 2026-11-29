@@ -106,7 +106,7 @@ export const DROPS: readonly Drop[] = [
       ],
     },
     intro:
-      'Twee hoodies, oversized en relaxed, elk in vier kleuren: acht stuks.',
+      'Twee hoodies, oversized en relaxed, elk in vier kleuren.',
     waitlist: true,
     teaser: true,
     tone: 'dark',

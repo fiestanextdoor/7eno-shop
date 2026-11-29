@@ -97,14 +97,12 @@
   height: 2px;
   margin-top: 2px;
   background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--m-base) var(--m-ease);
+  opacity: 0;
 }
 
 .navLink:hover::after,
 .navLink[aria-current='page']::after {
-  transform: scaleX(1);
+  opacity: 1;
 }
 
 .actions {

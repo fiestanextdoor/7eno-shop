@@ -23,32 +23,22 @@
   overflow: hidden;
 }
 
-/* Phones swipe through the panels one at a time; the next one peeks in. */
+/* Phones show one panel, full width. */
 .panels {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 86vw;
   gap: var(--l-grid-gap);
   height: 100%;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.panels::-webkit-scrollbar {
-  display: none;
 }
 
 .panel {
   position: relative;
   height: 100%;
   overflow: hidden;
-  scroll-snap-align: start;
   background: var(--c-obsidian);
 }
 
-.panel:last-child {
-  scroll-snap-align: end;
+.panel:not(:first-child) {
+  display: none;
 }
 
 /* The piece itself on Varsity crimson with the wreath pattern, tone on tone. */
@@ -89,7 +79,9 @@
   display: grid;
   justify-items: start;
   gap: var(--s-4);
-  padding: 0 var(--l-gutter) var(--s-7);
+  padding: var(--s-10) var(--l-gutter) var(--s-7);
+  /* Its own shade: the title must read over a light frame too. */
+  background: linear-gradient(to top, rgb(20 20 20 / 0.78), rgb(20 20 20 / 0.5) 55%, rgb(20 20 20 / 0));
   pointer-events: none;
 }
 
@@ -97,10 +89,11 @@
   pointer-events: auto;
 }
 
-/* While the cookie square is up on a phone, the button sits clear above it. */
+/* On a phone the button sits clear of the corner where the cookie square
+   appears. Always, so nothing shifts when the square comes or goes. */
 @media (max-width: 480px) {
-  :global(html:has([data-cookie-banner])) .heroCopy {
-    padding-bottom: 168px;
+  .heroCopy {
+    padding-bottom: 148px;
   }
 }
 
@@ -133,13 +126,13 @@
   position: relative;
   aspect-ratio: 5 / 4;
   overflow: hidden;
+  background: var(--c-surface);
 }
 
-/* The frame carries text along its top and bottom edge; this crop keeps the
-   face and leaves both out. */
+/* The studio photo, cropped to the model. */
 .aboutImage {
   object-fit: cover;
-  object-position: 50% 40%;
+  object-position: 50% 30%;
 }
 
 .aboutText {
@@ -180,9 +173,13 @@
     padding-inline: var(--s-9);
   }
 
-  /* Two panels in view; the third follows on a swipe. */
+  /* Two panels side by side. */
   .panels {
-    grid-auto-columns: calc(50vw - 1px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel:nth-child(2) {
+    display: block;
   }
 
   .pieces {
@@ -192,10 +189,11 @@
 
 @media (min-width: 1024px) {
   .panels {
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: visible;
+  }
+
+  .panel:nth-child(3) {
+    display: block;
   }
 
   .heroCopy {

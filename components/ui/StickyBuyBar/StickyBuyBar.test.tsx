@@ -65,7 +65,7 @@ describe('StickyBuyBar', () => {
 
   it('says Added to cart after adding', () => {
     render(<StickyBuyBar name="Hoodie" purchase={purchase({ added: true })} anchors={ANCHORS} />)
-    expect(screen.getByRole('button', { name: 'Toegevoegd aan winkelwagen' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Toegevoegd' })).toBeInTheDocument()
   })
 
   it('is sticky inside the page, never fixed over the footer, and clears the iOS home bar', () => {

@@ -42,7 +42,6 @@ export default function ContactPage() {
 
       <div className={styles.inner}>
         <header className={styles.hero} data-reveal="hero">
-          <p className={styles.eyebrow}>Contact</p>
           <h1 className={styles.title}>Contact</h1>
           <p className={styles.lead}>
             Bestellingen, maten, retouren, samenwerkingen: alles komt binnen op één mailadres. Een

@@ -1,7 +1,7 @@
 /*
  * 7ENO design tokens, 2027 house style (docs/brand/huisstijl-v2027). Maritime
  * is the calm base of the site: off white ground, navy text, sky accent.
- * Varsity is the brand: crimson for the announcement bar, footer, calls to
+ * Varsity is the brand: crimson for the header, footer, calls to
  * action and links, cream on top of it. Components use these tokens and
  * nothing else.
  */
@@ -69,15 +69,11 @@
 
   /* Layout */
   --l-gutter: 16px;
-  --l-grid-gap: 2px;
+  --l-grid-gap: 1px;
   --l-max: 1600px;
   --l-text-max: 68ch;
   --l-nav: 56px;
-  --l-announce: 0px;
-  --l-chrome: calc(var(--l-announce) + var(--l-nav));
-  /* Offset for sticky elements under the chrome; shrinks to the header once
-     the announcement bar has slid away (AppShell sets data-announce-hidden). */
-  --l-sticky-top: var(--l-chrome);
+  --l-chrome: var(--l-nav);
 
   /* Motion */
   --m-fast: 120ms;
@@ -94,10 +90,7 @@
   --c-live: var(--c-cream);
   --c-on-live: var(--c-brand);
   --c-accent-ink: var(--c-accent);
-}
-
-:root[data-announce-hidden] {
-  --l-sticky-top: var(--l-nav);
+  --c-focus: var(--c-cream);
 }
 
 @media (min-width: 768px) {

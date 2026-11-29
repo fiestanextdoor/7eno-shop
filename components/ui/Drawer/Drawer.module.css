@@ -28,7 +28,7 @@
   width: min(420px, 100vw);
   display: flex;
   flex-direction: column;
-  background: var(--c-surface);
+  background: var(--c-bg);
   color: var(--c-text);
   transition: transform var(--m-slow) var(--m-ease-out);
 }
@@ -98,5 +98,5 @@
 .footer {
   padding: var(--s-4) var(--l-gutter);
   border-top: 1px solid var(--c-stone);
-  background: var(--c-surface);
+  background: var(--c-bg);
 }

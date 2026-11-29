@@ -8,7 +8,7 @@ import { BACKGROUND_COLOR, BRAND, SITE_DESCRIPTION, THEME_COLOR } from '@/lib/se
 // size: Chrome rejects a PNG whose declared size does not match.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${BRAND.name} (Zeno) · Numbered streetwear editions`,
+    name: `${BRAND.name} (Zeno) · Streetwear`,
     short_name: BRAND.name,
     description: SITE_DESCRIPTION,
     start_url: '/',

@@ -1,9 +1,10 @@
-/* Text pages (About, FAQ, Contact, Size guide, Returns, Terms, Privacy): a
-   full-width navy heading band like the bands on the home page, then the text
-   in sections. Wide screens set each section as heading left, text right. */
+/* Text pages (About, FAQ, Contact, Size guide, Returns, Terms, Privacy): the
+   same quiet heading as the shop, then the text in sections. Wide screens set
+   each section as heading left, text right. */
 
 .page {
-  padding-bottom: var(--s-9);
+  /* Room for the fixed header on every text page, with or without a heading block. */
+  padding: calc(var(--l-chrome) + var(--s-8)) var(--l-gutter) var(--s-9);
   background: var(--c-bg);
   color: var(--c-text);
   font-family: var(--f-body);
@@ -11,25 +12,16 @@
   line-height: 1.5;
 }
 
-/* Everything keeps the page gutter; only the heading band runs edge to edge. */
-.inner > * {
-  margin-inline: var(--l-gutter);
-}
-
-.inner > .hero {
-  margin-inline: 0;
+/* The column every text page sits in; the page itself carries the gutter. */
+.inner {
+  min-width: 0;
 }
 
 .hero {
   display: grid;
   gap: var(--s-4);
-  padding: calc(var(--l-chrome) + var(--s-9)) var(--l-gutter) var(--s-8);
-  background: var(--c-inverse-bg) url('/brand/patroon-maritime.svg') center top / 660px auto repeat;
-  color: var(--c-inverse-text);
-  /* A dark ground: the accent fill turns cream, accent text turns sky. */
-  --c-live: var(--c-cream);
-  --c-on-live: var(--c-brand);
-  --c-accent-ink: var(--c-accent);
+  padding-bottom: var(--s-7);
+  border-bottom: 1px solid var(--c-stone);
 }
 
 .eyebrow,
@@ -43,11 +35,6 @@
   color: var(--c-text-muted);
 }
 
-.hero .eyebrow,
-.hero .meta {
-  color: var(--c-accent);
-}
-
 .meta {
   margin-top: var(--s-3);
 }
@@ -56,7 +43,8 @@
   max-width: 18ch;
   margin: 0;
   font-family: var(--f-display);
-  font-size: clamp(2.5rem, 7vw, 6rem);
+  /* Small enough on a phone that one long word ("Retourneren") stays whole. */
+  font-size: clamp(1.875rem, 8.6vw, 6rem);
   font-weight: 400;
   line-height: 0.92;
   text-transform: uppercase;
@@ -161,13 +149,14 @@
 .ctaGhost {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding: 0 var(--s-5);
+  min-height: 52px;
+  padding: 0 var(--s-7);
   border: 1px solid var(--c-text);
   border-radius: var(--r-0);
   font-family: var(--f-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   transition:
@@ -185,21 +174,6 @@
 .ctaGhost {
   background: transparent;
   color: var(--c-text);
-}
-
-.hero .ctaGhost {
-  border-color: currentColor;
-  color: inherit;
-}
-
-.hero .ctaGhost:hover {
-  border-color: var(--c-cream);
-  background: var(--c-cream);
-  color: var(--c-brand);
-}
-
-.hero .link {
-  color: inherit;
 }
 
 .cta:hover {
@@ -249,7 +223,9 @@
 
 .relatedTitle {
   font-family: var(--f-display);
-  font-size: var(--fs-h3);
+  /* Small enough that one long word ("Veelgestelde") stays inside its card. */
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  overflow-wrap: anywhere;
   font-weight: 400;
   line-height: 1.05;
   text-transform: uppercase;

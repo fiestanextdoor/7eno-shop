@@ -34,12 +34,12 @@
   transform: translateY(1px);
 }
 
-/* An outline instead of a faded fill: half-transparent crimson reads as broken. */
+/* A flat stone field: clearly not for pressing, without looking broken or empty. */
 .button:disabled {
   cursor: not-allowed;
-  border: 1px dashed var(--c-border-strong);
-  background: transparent;
-  color: var(--c-text-muted);
+  border-color: var(--c-stone);
+  background: var(--c-stone);
+  color: var(--c-text);
 }
 
 .md {

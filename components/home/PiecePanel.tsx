@@ -26,12 +26,15 @@ export interface PiecePanelProps {
  * choosing a swatch shows that colour in the picture.
  */
 export default function PiecePanel({ name, href, price, colours }: PiecePanelProps) {
-  const [active, setActive] = useState(0)
-  const shown = colours[active]
+  const [chosen, setChosen] = useState(0)
+  // Pointing at a swatch previews it; only choosing one (click, tap, keyboard) makes it the chosen colour.
+  const [preview, setPreview] = useState<number | null>(null)
+  const shown = colours[preview ?? chosen]
 
   return (
     <article className={styles.piece}>
-      <Link href={href} className={styles.lead}>
+      {/* The name below is the link the keyboard lands on; this one is for the pointer, so one piece is one tab stop. */}
+      <Link href={href} className={styles.lead} tabIndex={-1}>
         <Image src={shown.src} alt={`${name} in ${shown.name}`} fill sizes="(min-width: 768px) 50vw, 100vw" className={styles.image} />
       </Link>
       <div className={styles.info}>
@@ -46,16 +49,16 @@ export default function PiecePanel({ name, href, price, colours }: PiecePanelPro
                 type="button"
                 className={styles.swatch}
                 style={{ background: colour.swatch }}
-                aria-pressed={i === active}
+                aria-pressed={i === chosen}
                 aria-label={colour.name}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onClick={() => setActive(i)}
+                onMouseEnter={() => setPreview(i)}
+                onMouseLeave={() => setPreview(null)}
+                onFocus={() => setChosen(i)}
+                onClick={() => setChosen(i)}
               />
             </li>
           ))}
         </ul>
-        <p className={styles.colourName}>{shown.name}</p>
       </div>
     </article>
   )

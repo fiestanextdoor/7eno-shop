@@ -11,7 +11,7 @@ describe('productInfoSections', () => {
     })
     expect(sections.map((s) => s.title)).toEqual(['Details', 'Pasvorm', 'Verzending en retourneren'])
     expect(sections[0].lines).toEqual([
-      'OLYMPN Sport, Editie 02. Op bestelling gemaakt door 7ENO, Abra Entertainment.',
+      'OLYMPN Sport, Editie 02. Op bestelling gemaakt voor 7ENO.',
       '100% cotton',
       ...CARE_INSTRUCTIONS,
     ])

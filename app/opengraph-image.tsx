@@ -3,7 +3,7 @@ import { OG_SIZE, OgCard, loadOgFont, ogCardProps } from '@/lib/og'
 
 // Default social preview for every page that sets no image of its own
 // (product pages pass their own photo). Rendered at build time.
-export const alt = '7ENO (Zeno): Olympian and OLYMPN Sport, numbered streetwear editions by Abra Entertainment'
+export const alt = '7ENO (Zeno), het kledinglabel van Abra Entertainment'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 

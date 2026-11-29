@@ -15,12 +15,19 @@ export interface DropBlockProps {
   withIntro?: boolean
   /** Hide "Bekijk de drop" on the collection page itself. */
   withLink?: boolean
+  /**
+   * False when the drop's date has passed but the shop holds none of its
+   * pieces yet: then it is not "Nu verkrijgbaar", whatever the calendar says.
+   */
+  available?: boolean
 }
 
 /** Edition, title and the drop state: countdown and waitlist, or Nu verkrijgbaar. */
-export default function DropBlock({ drop, now, as: Heading = 'h2', withIntro = false, withLink = true }: DropBlockProps) {
+export default function DropBlock({ drop, now, as: Heading = 'h2', withIntro = false, withLink = true, available = true }: DropBlockProps) {
   const titleId = `drop-${drop.id}-title`
-  const isNew = drop.status === 'live' && now - Date.parse(drop.startsAt) < NEW_IN_MS
+  const live = drop.status === 'live' && available
+  const pending = drop.status === 'live' && !available
+  const isNew = live && now - Date.parse(drop.startsAt) < NEW_IN_MS
 
   return (
     <section className={styles.block} data-tone={drop.tone} aria-labelledby={titleId}>
@@ -36,7 +43,14 @@ export default function DropBlock({ drop, now, as: Heading = 'h2', withIntro = f
           </div>
         )}
 
-        {drop.status === 'live' && (
+        {pending && (
+          <div className={styles.state}>
+            <p className={styles.live}>Binnenkort</p>
+            {drop.waitlist && <WaitlistForm dropId={drop.id} />}
+          </div>
+        )}
+
+        {live && (
           <div className={styles.state}>
             <p className={styles.live}>
               <span className={styles.dot} aria-hidden="true" />

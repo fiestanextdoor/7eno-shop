@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import AccountDrawer from '@/components/AccountDrawer/AccountDrawer'
 import CartDrawer from '@/components/CartDrawer/CartDrawer'
@@ -11,7 +11,6 @@ import SiteHeader from '@/components/ui/SiteHeader/SiteHeader'
 import MobileNav from '@/components/ui/MobileNav/MobileNav'
 import SiteFooter from '@/components/ui/SiteFooter/SiteFooter'
 import { MAIN_NAV } from '@/lib/nav'
-import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useCartStore } from '@/store/cart'
 import styles from './AppShell.module.css'
 
@@ -26,29 +25,6 @@ const noSubscribe = () => () => {}
  */
 function useMounted(): boolean {
   return useSyncExternalStore(noSubscribe, () => true, () => false)
-}
-
-/** Scrolled this far, the announcement bar slides away above the header. */
-export const ANNOUNCE_HIDE_AT = 48
-
-/**
- * True once the page is scrolled past ANNOUNCE_HIDE_AT. The chrome is fixed,
- * so this is the only signal; the attribute it drives also moves the sticky
- * offsets (tokens.css, --l-sticky-top) so filter bars stay under the header.
- */
-function useAnnounceHidden(): boolean {
-  const [hidden, setHidden] = useState(false)
-  useEffect(() => {
-    const update = () => setHidden(window.scrollY > ANNOUNCE_HIDE_AT)
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
-  useEffect(() => {
-    document.documentElement.toggleAttribute('data-announce-hidden', hidden)
-    return () => document.documentElement.removeAttribute('data-announce-hidden')
-  }, [hidden])
-  return hidden
 }
 
 /**
@@ -71,8 +47,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     setAccountOpenAt(null)
   }
   const mounted = useMounted()
-  const announceHidden = useAnnounceHidden()
-  useScrollReveal(pathname)
   const storeCount = useCartStore((s) => s.itemCount())
   const cartCount = mounted ? storeCount : 0
   const openCart = useCartStore((s) => s.openCart)
@@ -96,7 +70,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <StoreHydration />
       <a href="#main" className={styles.skipLink}>Naar de inhoud</a>
       <CookieBanner />
-      <div className={styles.chrome} data-announce-hidden={announceHidden ? 'true' : 'false'}>
+      <div className={styles.chrome}>
         <SiteHeader
           nav={MAIN_NAV}
           cartCount={cartCount}

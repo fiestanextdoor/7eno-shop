@@ -90,7 +90,7 @@ describe('BuyPanel', () => {
     expect(useCartStore.getState().items).toMatchObject([
       { variantId: 'm', productName: NAME, price: '64.95', quantity: 1, imageUrl: '/drops/olympn-sport/mocha.webp' },
     ])
-    expect(screen.getByRole('button', { name: 'Toegevoegd aan winkelwagen' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Toegevoegd' })).toBeInTheDocument()
   })
 
   it('turns the button into the notify button for a sold-out size', () => {

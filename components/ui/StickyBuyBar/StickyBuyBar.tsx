@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Button from '@/components/ui/Button/Button'
 import type { BuyPanelAnchors } from '@/components/ui/BuyPanel/BuyPanel'
 import type { Purchase } from '@/hooks/usePurchase'
@@ -20,12 +21,30 @@ function reveal(id: string, selector: string) {
 }
 
 /**
+ * True while the buy panel's own button (marked data-buy-main) is on screen.
+ * The bar then stays away: two buttons for the same thing in one view read as
+ * a mistake.
+ */
+function useMainButtonInView(): boolean {
+  const [inView, setInView] = useState(false)
+  useEffect(() => {
+    const main = document.querySelector('[data-buy-main]')
+    if (!main || typeof IntersectionObserver !== 'function') return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting))
+    observer.observe(main)
+    return () => observer.disconnect()
+  }, [])
+  return inView
+}
+
+/**
  * Mobile "In winkelwagen" bar. Sticky at the bottom of the product block, so it
  * stops above the footer instead of covering it; hidden from 1024px, where
- * the buy panel itself is sticky.
+ * the buy panel itself is sticky, and while the panel's own button is in view.
  */
 export default function StickyBuyBar({ name, purchase, anchors }: StickyBuyBarProps) {
-  let label = purchase.added ? 'Toegevoegd aan winkelwagen' : 'In winkelwagen'
+  const mainInView = useMainButtonInView()
+  let label = purchase.added ? 'Toegevoegd' : 'In winkelwagen'
   let onClick: () => void = purchase.addToCart
   if (purchase.selectionSoldOut) {
     label = 'Houd me op de hoogte'
@@ -36,7 +55,7 @@ export default function StickyBuyBar({ name, purchase, anchors }: StickyBuyBarPr
   }
 
   return (
-    <div className={styles.bar} data-sticky-buy="">
+    <div className={styles.bar} data-sticky-buy="" data-away={mainInView ? 'true' : 'false'} inert={mainInView}>
       <div className={styles.summary}>
         <p className={styles.name}>{name}</p>
         {purchase.price && <p className={styles.price}>{purchase.price}</p>}

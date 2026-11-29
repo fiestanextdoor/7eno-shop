@@ -47,7 +47,7 @@ const GROUPS: { title: string; items: Faq[] }[] = [
       },
       {
         q: 'Kan ik mijn bestelling nog wijzigen of annuleren?',
-        a: 'Mail zo snel mogelijk naar info@7eno.shop. Elk stuk wordt op bestelling gemaakt, dus de productie kan snel beginnen. Is die gestart, dan kan de bestelling niet meer worden gewijzigd. Je kunt haar na levering wel retourneren.',
+        a: 'Mail zo snel mogelijk naar info@7eno.shop. Elk stuk wordt op bestelling gemaakt, dus de productie kan snel beginnen. Is die gestart, dan kan de bestelling niet meer worden gewijzigd. Na levering kun je hem wel retourneren.',
       },
     ],
   },
@@ -60,11 +60,11 @@ const GROUPS: { title: string; items: Faq[] }[] = [
       },
       {
         q: 'Wat kost verzending?',
-        a: 'Verzending kost €4,95 per bestelling. Boven €75 is verzending gratis.',
+        a: 'Verzending kost €4,95 per bestelling. Vanaf €75 is verzending gratis.',
       },
       {
         q: 'Hoe lang duurt de levering?',
-        a: 'Je bestelling wordt gemaakt nadat je haar plaatst. Dat duurt 2 tot 5 werkdagen. Het vervoer duurt daarna nog 2 tot 7 dagen, afhankelijk van het land. De meeste bestellingen komen binnen één tot twee weken aan.',
+        a: 'Je bestelling wordt gemaakt nadat je hebt besteld. Dat duurt 2 tot 5 werkdagen. Het vervoer duurt daarna nog 2 tot 7 dagen, afhankelijk van het land. De meeste bestellingen komen binnen één tot twee weken aan.',
       },
       {
         q: 'Kan ik mijn bestelling volgen?',
@@ -136,7 +136,6 @@ export default function FaqPage() {
 
       <div className={styles.inner}>
         <header className={styles.hero} data-reveal="hero">
-          <p className={styles.eyebrow}>Hulp</p>
           <h1 className={styles.title}>Veelgestelde vragen</h1>
           <p className={styles.lead}>
             Levertijd, verzendkosten, retourneren en maten. Staat je vraag er niet bij? Mail{' '}

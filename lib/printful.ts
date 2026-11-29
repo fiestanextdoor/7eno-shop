@@ -183,6 +183,16 @@ export interface SizeGuide {
   rows: { label: string; values: Record<string, string> }[]
 }
 
+/** Printful names its measurements in English; the size tables show them in Dutch. */
+const MEASUREMENT_LABEL_NL: Record<string, string> = {
+  Length: 'Lengte',
+  Chest: 'Borst',
+  Width: 'Breedte',
+  'Sleeve length': 'Mouwlengte',
+  Waist: 'Taille',
+  Hips: 'Heupen',
+}
+
 /**
  * A size guide for apparel, built from Printful's "measure yourself" body
  * measurements. Printful reports inches; we convert to cm for the EU audience.
@@ -220,10 +230,17 @@ export async function getSizeGuide(
   const measurements = table?.measurements ?? []
   if (measurements.length === 0) return null
 
-  const toCm = (inch: string | number) => Math.round(Number(inch) * 2.54)
+  // Printful sometimes sends a dash or text where a number belongs: that is an empty cell, not "NaN".
+  const toCm = (inch: string | number): string => {
+    const cm = Math.round(Number(inch) * 2.54)
+    return Number.isFinite(cm) ? String(cm) : ''
+  }
   const cell = (v: { value?: string | number; min_value?: string | number; max_value?: string | number }) => {
-    if (v.value !== undefined && v.value !== null && v.value !== '') return `${toCm(v.value)}`
-    if (v.min_value !== undefined && v.max_value !== undefined) return `${toCm(v.min_value)}-${toCm(v.max_value)}`
+    if (v.value !== undefined && v.value !== null && v.value !== '') return toCm(v.value)
+    if (v.min_value !== undefined && v.max_value !== undefined) {
+      const [min, max] = [toCm(v.min_value), toCm(v.max_value)]
+      return min && max ? `${min}-${max}` : min || max
+    }
     return ''
   }
 
@@ -240,7 +257,7 @@ export async function getSizeGuide(
     for (const v of m.values ?? []) byVal[String(v.size)] = cell(v)
     const values: Record<string, string> = {}
     for (const s of sizes) values[s] = byVal[s] ?? ''
-    return { label: m.type_label ?? '', values }
+    return { label: MEASUREMENT_LABEL_NL[m.type_label ?? ''] ?? m.type_label ?? '', values }
   })
 
   return { unit: 'cm', sizes, rows }

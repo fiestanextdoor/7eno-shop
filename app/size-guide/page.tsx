@@ -141,7 +141,6 @@ export default async function SizeGuidePage() {
 
       <div className={styles.inner}>
         <header className={styles.hero} data-reveal="hero">
-          <p className={styles.eyebrow}>Maten</p>
           <h1 className={styles.title}>Maattabel</h1>
           <p className={styles.lead}>
             Dit zijn lichaamsmaten in centimeters: de maat die bij je lichaam past, niet de breedte
@@ -205,7 +204,7 @@ export default async function SizeGuidePage() {
           <section className={styles.section} data-reveal="up">
             <h2 className={styles.h2}>Maattabellen</h2>
             <p className={styles.body}>
-              De maattabellen staan op elke productpagina, onder &ldquo;Size guide&rdquo;, omdat ze
+              De maattabellen staan op elke productpagina, onder &ldquo;Maattabel&rdquo;, omdat ze
               per kledingstuk verschillen. Open een product in de{' '}
               <Link href="/shop" className={styles.link}>shop</Link> om de tabel van dat stuk te
               zien.

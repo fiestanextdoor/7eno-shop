@@ -64,6 +64,12 @@ describe('home', () => {
     render(await HomePage())
     expect(screen.getByRole('img', { name: 'Oversized hoodie in Rose Red' })).toBeInTheDocument()
     const colours = screen.getByRole('list', { name: 'Kleuren van de oversized hoodie' })
+    // Pointing at a swatch shows it large without choosing it.
+    fireEvent.mouseEnter(within(colours).getByRole('button', { name: 'Pistachio' }))
+    expect(screen.getByRole('img', { name: 'Oversized hoodie in Pistachio' })).toBeInTheDocument()
+    expect(within(colours).getByRole('button', { name: 'Pistachio' })).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.mouseLeave(within(colours).getByRole('button', { name: 'Pistachio' }))
+    expect(screen.getByRole('img', { name: 'Oversized hoodie in Rose Red' })).toBeInTheDocument()
     fireEvent.click(within(colours).getByRole('button', { name: 'Mocha' }))
     expect(screen.getByRole('img', { name: 'Oversized hoodie in Mocha' })).toBeInTheDocument()
     expect(within(colours).getByRole('button', { name: 'Mocha' })).toHaveAttribute('aria-pressed', 'true')

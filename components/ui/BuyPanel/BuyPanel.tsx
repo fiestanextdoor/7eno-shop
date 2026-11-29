@@ -65,7 +65,7 @@ export default function BuyPanel({ product, drop, siblings, purchase, sizeGuide,
       sizeLabels={sizeGuide.sizeLabels}
     />
   ) : null
-  const ctaLabel = purchase.added ? 'Toegevoegd aan winkelwagen' : purchase.needsSize ? 'Kies een maat' : 'In winkelwagen'
+  const ctaLabel = purchase.added ? 'Toegevoegd' : purchase.needsSize ? 'Kies een maat' : 'In winkelwagen'
   const cut = fitFromName(product.name)
   const fit =
     cut || modelNote ? (
@@ -147,6 +147,7 @@ export default function BuyPanel({ product, drop, siblings, purchase, sizeGuide,
                 className={styles.cta}
                 onClick={purchase.addToCart}
                 disabled={purchase.needsSize}
+                data-buy-main=""
               >
                 {ctaLabel}
               </Button>

@@ -8,8 +8,15 @@
   gap: var(--s-3);
   padding: var(--s-3) var(--l-gutter) calc(var(--s-3) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--c-stone);
-  background: var(--c-surface);
+  background: var(--c-bg);
   color: var(--c-text);
+  transition: transform var(--m-base) var(--m-ease);
+}
+
+/* Out of the way while the buy panel's own button is on screen. It keeps its
+   place in the layout, so nothing jumps. */
+.bar[data-away='true'] {
+  transform: translateY(100%);
 }
 
 .summary {
@@ -36,4 +43,12 @@
   .bar {
     display: none;
   }
+}
+
+/* The label stays on one line beside the name and price. */
+.bar button {
+  flex: none;
+  padding-inline: var(--s-4);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }

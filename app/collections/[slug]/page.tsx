@@ -70,14 +70,14 @@ export default async function CollectionPage({ params }: Props) {
   return (
     <main className={styles.page} lang="nl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
-      <DropBlock drop={view} now={now} as="h1" withIntro withLink={false} />
+      <DropBlock drop={view} now={now} as="h1" withIntro withLink={false} available={tiles.length > 0} />
       {tiles.length > 0 ? (
         <Suspense fallback={null}>
           <ShopBrowser tiles={tiles} drops={[]} collection={{ id: drop.id, basePath: `/collections/${drop.slug}` }} />
         </Suspense>
       ) : (
-        <section className={styles.lineup} aria-label={`Line-up ${drop.title}`}>
-          <ul className={styles.lineupGrid} data-reveal="stagger">
+        <section className={styles.lineup} aria-label={`Alle stukken van ${drop.title}`}>
+          <ul className={styles.lineupGrid}>
             {drop.hero.lineup.map((src, i) => (
               <li key={src} className={styles.lineupItem}>
                 <Image

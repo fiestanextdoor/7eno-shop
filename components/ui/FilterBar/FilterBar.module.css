@@ -1,6 +1,6 @@
 .bar {
   position: sticky;
-  top: var(--l-sticky-top);
+  top: var(--l-chrome);
   transition: top var(--m-slow) var(--m-ease);
   z-index: 100;
   background: var(--c-bg);
@@ -60,6 +60,7 @@
 }
 
 .chip {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   min-height: 32px;

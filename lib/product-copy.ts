@@ -55,7 +55,7 @@ export function productInfoSections({
   return [
     {
       title: 'Details',
-      lines: [`${dropTitle}, ${editionLabel}. Op bestelling gemaakt door 7ENO, Abra Entertainment.`, ...materials, ...CARE_INSTRUCTIONS],
+      lines: [`${dropTitle}, ${editionLabel}. Op bestelling gemaakt voor 7ENO.`, ...materials, ...CARE_INSTRUCTIONS],
     },
     { title: 'Pasvorm', lines: fit },
     {
