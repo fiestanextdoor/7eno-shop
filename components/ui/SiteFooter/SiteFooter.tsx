@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { LogoWordmark } from '@/components/Logo/Logo'
+import { InstagramGlyph, TikTokGlyph } from '@/components/ui/SocialGlyphs/SocialGlyphs'
 import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
 import { HELP_NAV, LEGAL_NAV, type NavItem } from '@/lib/nav'
+import { INSTAGRAM_URL, TIKTOK_URL } from '@/lib/social'
 import styles from './SiteFooter.module.css'
 
 export interface SiteFooterProps {
@@ -23,6 +25,18 @@ export default function SiteFooter({ nav }: SiteFooterProps) {
           <div className={styles.wordmark}>
             <LogoWordmark variant="varsity" height={48} />
           </div>
+          <ul className={styles.socials}>
+            <li>
+              <a href={INSTAGRAM_URL} className={styles.social} target="_blank" rel="noopener noreferrer" aria-label="7ENO op Instagram">
+                <InstagramGlyph />
+              </a>
+            </li>
+            <li>
+              <a href={TIKTOK_URL} className={styles.social} target="_blank" rel="noopener noreferrer" aria-label="7ENO op TikTok">
+                <TikTokGlyph />
+              </a>
+            </li>
+          </ul>
         </div>
         <nav className={styles.col} aria-label="Shop">
           <p className={styles.colTitle}>Shop</p>

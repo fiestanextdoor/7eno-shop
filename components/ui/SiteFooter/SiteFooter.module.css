@@ -26,6 +26,39 @@
   margin: 0;
 }
 
+.socials {
+  display: flex;
+  gap: var(--s-2);
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* An icon in the outline button: same edge, same hover as every other button. */
+.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  color: var(--c-cream);
+  transition:
+    background-color var(--m-base) var(--m-ease),
+    color var(--m-base) var(--m-ease),
+    border-color var(--m-base) var(--m-ease);
+}
+
+.social:hover {
+  border-color: var(--c-obsidian);
+  background: var(--c-obsidian);
+}
+
+.social:focus-visible {
+  outline: 2px solid var(--c-cream);
+  outline-offset: 2px;
+}
+
 .colTitle {
   margin: 0 0 var(--s-4);
   font-family: var(--f-label);

@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import SocialBand from '@/components/ui/SocialBand/SocialBand'
 import { buttonClasses } from '@/components/ui/Button/Button'
-import { SPORT_ADS } from '@/lib/brand'
+import { BEELDMERK, SPORT_ADS } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs, getDrop, isDropListed, toDropView } from '@/lib/drops'
-import { getInstagramPosts } from '@/lib/instagram'
 import { isPreviewSession } from '@/lib/preview-session'
+import { BRAND } from '@/lib/seo'
 import { toTiles, type TileProduct } from '@/lib/tiles'
 import HeroPause from './HeroPause'
 import HeroWatch from './HeroWatch'
@@ -74,10 +73,7 @@ export default async function HomeProposal() {
 
   const sport = getDrop('olympn-sport')
   const sportView = sport && isDropListed(sport, now, clock) ? toDropView(sport, now, clock) : null
-  const [tiles, posts] = await Promise.all([
-    toTiles(products.filter((p) => p.drop.id === 'olympn-sport'), now, products),
-    getInstagramPosts(),
-  ])
+  const tiles = await toTiles(products.filter((p) => p.drop.id === 'olympn-sport'), now, products)
   const [adLeft, adRight] = [SPORT_ADS[1], SPORT_ADS[0]]
   const dropHref = sportView?.href ?? '/shop'
   // Once the pieces are in the shop, a panel links to the piece itself and shows its price.
@@ -137,7 +133,19 @@ export default async function HomeProposal() {
         })}
       </section>
 
-      <SocialBand posts={posts} />
+      {/* The brand itself: the lightning 7 large on navy, and the two facts worth knowing. */}
+      <section className={styles.about} data-ground="dark" aria-labelledby="proposal-about-title">
+        <div className={styles.aboutMark}>
+          <Image src={BEELDMERK.maritime.src} alt="" width={BEELDMERK.maritime.width} height={BEELDMERK.maritime.height} sizes="(min-width: 768px) 28vw, 52vw" className={styles.aboutImage} />
+        </div>
+        <div className={styles.aboutText}>
+          <h2 id="proposal-about-title" className={styles.aboutTitle}>Over 7ENO</h2>
+          <p className={styles.aboutLine}>
+            7ENO spreek je uit als Zeno. Het is het kledinglabel van {BRAND.parent} uit {BRAND.address.city}.
+          </p>
+          <Link href="/about" className={buttonClasses('primary', 'lg')}>Over ons</Link>
+        </div>
+      </section>
     </main>
   )
 }

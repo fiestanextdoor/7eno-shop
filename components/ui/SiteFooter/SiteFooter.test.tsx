@@ -43,4 +43,12 @@ describe('SiteFooter', () => {
     const img = screen.getByRole('img', { name: '7ENO' })
     expect(decodeURIComponent(img.getAttribute('src') ?? '')).toContain('/brand/7eno-wordmark-varsity.png')
   })
+
+  it('links the social profiles as icon buttons with a name', () => {
+    render(<SiteFooter nav={MAIN_NAV} />)
+    const instagram = screen.getByRole('link', { name: '7ENO op Instagram' })
+    expect(instagram).toHaveAttribute('href', 'https://www.instagram.com/7enobyabraent/')
+    expect(instagram).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(screen.getByRole('link', { name: '7ENO op TikTok' })).toHaveAttribute('href', 'https://www.tiktok.com/@7enobyabraentertainment')
+  })
 })

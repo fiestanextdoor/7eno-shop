@@ -232,12 +232,59 @@
   white-space: nowrap;
 }
 
-/* The social band closes the page straight after the pieces. */
-.page > :global([data-band='social']) {
-  margin-top: 0;
+/* About: the mark on one half, the two facts and the way in on the other.
+   Navy with the wreath pattern, so it stands apart from the crimson footer. */
+.about {
+  display: grid;
+  align-items: center;
+  gap: var(--s-7);
+  padding: var(--s-9) var(--l-gutter);
+  background: var(--c-inverse-bg) url('/brand/patroon-maritime.svg') center top / 660px auto repeat;
+  color: var(--c-inverse-text);
+}
+
+.aboutMark {
+  display: flex;
+  justify-content: center;
+}
+
+.aboutImage {
+  width: min(52vw, 300px);
+  height: auto;
+}
+
+.aboutText {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+}
+
+.aboutTitle {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.aboutLine {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
 @media (min-width: 768px) {
+  .about {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding-block: var(--s-10);
+  }
+
+  .aboutImage {
+    width: min(28vw, 380px);
+  }
+
   /* Two panels in view; the third follows on a swipe. */
   .panels {
     grid-auto-columns: calc(50vw - 1px);
