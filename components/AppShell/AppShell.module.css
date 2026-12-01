@@ -28,6 +28,21 @@
   }
 }
 
+:global(html[data-hero-leaving]) .chrome {
+  animation: chrome-out 300ms var(--m-ease) forwards;
+}
+
+@keyframes chrome-out {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* In the hero there is no announcement bar: the header lies on the picture by itself. */
+:global(html:has([data-overlay-hero]):not([data-past-hero])) .announce {
+  display: none;
+}
+
 .announce {
   display: flex;
   align-items: center;

@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import AccountButton from '@/components/AccountButton/AccountButton'
 import { LogoWordmark } from '@/components/Logo/Logo'
-import { isActivePath, scrollToPart, type NavItem } from '@/lib/nav'
+import { buttonClasses } from '@/components/ui/Button/Button'
+import { HERO_NAV, isActivePath, scrollToPart, type NavItem } from '@/lib/nav'
 import styles from './SiteHeader.module.css'
 
 export interface SiteHeaderProps {
@@ -57,6 +58,15 @@ export default function SiteHeader({ nav, cartCount, currentPath, menuOpen, onMe
             ))}
           </ul>
         </nav>
+
+        {/* On the home page's hero the menu makes way for the hero's two buttons (shown by CSS, wide screens only). */}
+        <div className={styles.heroLinks} data-tone="dark">
+          {HERO_NAV.map((item, i) => (
+            <Link key={item.href} href={item.href} className={buttonClasses(i === 0 ? 'primary' : 'ghost', 'md')} onClick={(event) => scrollToPart(event, item.href, currentPath)}>
+              {item.label}
+            </Link>
+          ))}
+        </div>
 
         <div className={styles.actions}>
           <AccountButton onOpen={onAccountOpen} expanded={accountOpen} />

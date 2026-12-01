@@ -24,7 +24,7 @@
 .pick:focus-visible,
 .swatch:focus-visible,
 .size:focus-visible,
-.switch:focus-visible,
+.fitOption:focus-visible,
 .guide:focus-visible {
   outline: 2px solid var(--c-focus);
   outline-offset: 3px;
@@ -188,18 +188,33 @@
   width: 100%;
 }
 
-.switch {
-  align-self: flex-start;
+/* Two halves of one control; the chosen fit is the filled half. */
+.fitSwitch {
+  align-self: flex-end;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid currentColor;
+  border-radius: var(--r-ui);
+}
+
+.fitOption {
+  min-width: 108px;
   min-height: 44px;
-  padding: 0;
+  padding: 0 var(--s-4);
   border: 0;
+  border-radius: calc(var(--r-ui) - 2px);
   background: none;
   color: inherit;
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-decoration: underline;
+  transition: background-color var(--m-base) var(--m-ease), color var(--m-base) var(--m-ease);
+}
+
+.fitOption[aria-checked='true'] {
+  background: var(--c-inverse-text);
+  color: var(--c-inverse-bg);
 }
 
 .srOnly {

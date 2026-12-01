@@ -97,10 +97,12 @@ describe('home', () => {
   it('switches straight to the other fit', async () => {
     render(await HomePage())
     fireEvent.click(screen.getByRole('button', { name: 'Kies de Oversized hoodie' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Liever de relaxed fit →' }))
+    const fit = screen.getByRole('radiogroup', { name: 'Fit' })
+    expect(within(fit).getByRole('radio', { name: 'Oversized' })).toHaveAttribute('aria-checked', 'true')
+    fireEvent.click(within(fit).getByRole('radio', { name: 'Relaxed' }))
     expect(screen.getByRole('heading', { level: 3, name: 'Relaxed hoodie' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Relaxed hoodie in Dune' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Liever de oversized fit →' })).toBeInTheDocument()
+    expect(within(screen.getByRole('radiogroup', { name: 'Fit' })).getByRole('radio', { name: 'Relaxed' })).toHaveAttribute('aria-checked', 'true')
   })
 
   it('offers the alert instead of sizes while a colour is not in the shop', async () => {
@@ -148,7 +150,7 @@ describe('home', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Mocha' }))
     expect(screen.getByRole('button', { name: 'L' })).toHaveAttribute('aria-pressed', 'false')
     fireEvent.click(screen.getByRole('button', { name: 'L' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Liever de relaxed fit →' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'Relaxed' }))
     expect(screen.getByRole('button', { name: 'Kies eerst een maat' })).toBeDisabled()
   })
 

@@ -4,7 +4,7 @@ import FitPicker, { type Fit } from '@/components/home/FitPicker'
 import { buttonClasses } from '@/components/ui/Button/Button'
 import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
 import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
-import { MODEL_DUNE } from '@/lib/brand'
+import { HERO_GROUND, MODEL_DUNE } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs } from '@/lib/drops'
 import { MEMBERS_NAME } from '@/lib/members'
@@ -148,6 +148,7 @@ export default async function HomePage() {
       <HeroWatch />
       {/* The first screen: the hero with the four promises under it. */}
       <div className={styles.first}>
+      <Image src={HERO_GROUND.src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className={styles.ground} />
       <section className={styles.hero} data-overlay-hero aria-label="Editie 02, OLYMPN Sport">
         {/* The logo as the page's heading: the letters with the outline and hard shadow of the wordmark, landing one by one. */}
         <h1 className={styles.wordmark} aria-label="7ENO">

@@ -25,7 +25,7 @@ export interface FitColour {
 export interface Fit {
   id: string
   name: string
-  /** "Oversized": the other fit's switch reads "Liever de oversized fit". */
+  /** "Oversized": its label in the switch between the two fits. */
   short: string
   lead: string
   colours: FitColour[]
@@ -76,7 +76,6 @@ export default function FitPicker({ fits }: { fits: Fit[] }) {
 
   const index = colourOf[fit.id] ?? 0
   const colour = fit.colours[index]
-  const other = fits.find((f) => f.id !== fit.id)
 
   return (
     <div className={styles.detail}>
@@ -93,7 +92,8 @@ export default function FitPicker({ fits }: { fits: Fit[] }) {
         colourIndex={index}
         nameRef={nameRef}
         onColour={(i) => withTransition(() => setColourOf({ ...colourOf, [fit.id]: i }))}
-        switchTo={other ? { label: `Liever de ${other.short.toLowerCase()} fit →`, go: () => withTransition(() => setChosenId(other.id)) } : null}
+        fits={fits}
+        onFit={(id) => withTransition(() => setChosenId(id))}
       />
     </div>
   )
@@ -105,10 +105,11 @@ interface BuyColumnProps {
   colourIndex: number
   nameRef: React.RefObject<HTMLHeadingElement | null>
   onColour(index: number): void
-  switchTo: { label: string; go(): void } | null
+  fits: Fit[]
+  onFit(id: string): void
 }
 
-function BuyColumn({ fit, colour, colourIndex, nameRef, onColour, switchTo }: BuyColumnProps) {
+function BuyColumn({ fit, colour, colourIndex, nameRef, onColour, fits, onFit }: BuyColumnProps) {
   const buy = colour.buy ?? null
   const openCart = useCartStore((s) => s.openCart)
   // The product page's own buy state. A colour that is not in the shop yet has no variants and so no sizes.
@@ -136,6 +137,14 @@ function BuyColumn({ fit, colour, colourIndex, nameRef, onColour, switchTo }: Bu
 
   return (
     <div className={styles.buy}>
+      {/* The other fit is one press away, top right of the block. */}
+      <div role="radiogroup" aria-label="Fit" className={styles.fitSwitch}>
+        {fits.map((f) => (
+          <button key={f.id} type="button" role="radio" aria-checked={f.id === fit.id} className={styles.fitOption} onClick={() => f.id !== fit.id && onFit(f.id)}>
+            {f.short}
+          </button>
+        ))}
+      </div>
       <div className={styles.head}>
         <h3 ref={nameRef} tabIndex={-1} className={styles.name}>{fit.name}</h3>
         {buy && purchase.price && <p className={styles.price}>{purchase.price}</p>}
@@ -192,9 +201,6 @@ function BuyColumn({ fit, colour, colourIndex, nameRef, onColour, switchTo }: Bu
         </div>
       )}
 
-      {switchTo && (
-        <button type="button" className={styles.switch} onClick={switchTo.go}>{switchTo.label}</button>
-      )}
     </div>
   )
 }

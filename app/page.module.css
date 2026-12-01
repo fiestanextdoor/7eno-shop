@@ -1,8 +1,6 @@
 /* Home, v3: the wordmark with the model in front, the four promises, the two
-   hoodies to choose from, the campaign, the myth and the members band. */
-.page {
-  padding-top: var(--l-chrome);
-}
+   hoodies to choose from, the campaign, the myth and the members band. The
+   first screen starts at the very top: the header lies on its picture. */
 
 .label {
   font-size: var(--fs-label);
@@ -22,8 +20,16 @@
 /* The first screen: the hero fills what the header leaves; on a laptop the
    four promises share that screen. */
 .first {
+  position: relative;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  background: var(--c-obsidian);
+}
+
+/* The Greek valley behind the whole first screen. */
+.ground {
+  object-fit: cover;
 }
 
 .hero {
@@ -31,10 +37,9 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: calc(100svh - var(--l-chrome));
+  height: 100svh;
   min-height: 480px;
   overflow: hidden;
-  background: var(--c-bg);
 }
 
 .wordmark {
@@ -43,7 +48,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: 40px;
+  padding-top: var(--l-nav);
   font-family: var(--f-display);
   font-weight: 400;
   font-size: clamp(130px, min(25vw, 44svh), 400px);
@@ -62,7 +67,7 @@
   bottom: 0;
   z-index: 2;
   width: auto;
-  height: 94%;
+  height: 86%;
   max-width: 92%;
   object-fit: contain;
   object-position: center bottom;
@@ -144,9 +149,12 @@
 }
 
 /* The four promises */
+/* On the picture, in cream, with a shade rising behind them. */
 .usps {
-  border-bottom: 1px solid var(--c-stone);
-  background: var(--c-bg);
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(to top, rgb(20 20 20 / 0.85), rgb(20 20 20 / 0));
+  color: var(--c-cream);
 }
 
 .uspList {
@@ -169,13 +177,11 @@
 
 .uspIcon {
   flex: none;
-  color: var(--c-brand);
 }
 
 .uspLine {
   margin-top: var(--s-1);
   font-size: var(--fs-small);
-  color: var(--c-text-muted);
 }
 
 /* Kies je fit */
@@ -413,8 +419,17 @@
    except the members band, which keeps its own height. */
 @media (min-width: 1024px) {
   .first {
-    height: calc(100svh - var(--l-chrome));
+    height: 100svh;
     min-height: 600px;
+  }
+
+  /* The buttons stand in the header here. */
+  .heroButtons {
+    display: none;
+  }
+
+  .usps {
+    padding-top: var(--s-8);
   }
 
   .hero {

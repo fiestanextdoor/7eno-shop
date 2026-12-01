@@ -17,6 +17,12 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'Over 7ENO', href: '/about' },
 ]
 
+/** The two buttons of the home page's hero; on a wide screen they stand in the header there. */
+export const HERO_NAV: NavItem[] = [
+  { label: 'Shop de drop', href: '/#shop' },
+  { label: 'Het verhaal', href: '/#drop' },
+]
+
 /** Footer, "Shop": both hoodies are chosen in the same part of the home page. */
 export const SHOP_NAV: NavItem[] = [
   { label: 'Oversized hoodie', href: '/#shop' },
