@@ -49,6 +49,18 @@
   flex-direction: column;
 }
 
+.form[data-solid='true'] .row {
+  gap: 10px;
+}
+
+.form[data-solid='true'] .input {
+  min-height: 52px;
+  padding: 0 var(--s-4);
+  border-color: var(--c-bg);
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
 /* In a column the 220px flex basis would become the height. */
 .form[data-compact='true'] .input {
   flex-basis: auto;

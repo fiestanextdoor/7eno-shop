@@ -1,33 +1,11 @@
-/* The header is Varsity: crimson with cream, the ground the wordmark is drawn
-   for (cream on off white is 1.08:1 and the fill disappears). */
+/* The header is part of the page: off white with navy, a stone line under it.
+   The menu on the left, the Varsity wordmark in the middle, account and cart
+   on the right. */
 .header {
   height: var(--l-nav);
-  background: var(--c-brand);
-  color: var(--c-cream);
-  transition: background-color var(--m-base) var(--m-ease);
-}
-
-/* Over a full-bleed hero (a page marks it with data-overlay-hero) the header
-   stays see-through for as long as the hero is in view; the page sets
-   data-past-hero on <html> once it has scrolled past, and the crimson returns. */
-/* Note: this relies on the hero leaving the DOM on navigation. With Next's
-   cacheComponents the previous route stays mounted, and this would need a
-   route check instead. */
-:global(html:has([data-overlay-hero]):not([data-past-hero])) .header {
-  position: relative;
-  background: transparent;
-}
-
-/* Its own shade, twice the header's height: the header stays put while the
-   picture scrolls under it, and the menu and icons must keep their contrast. */
-:global(html:has([data-overlay-hero]):not([data-past-hero])) .header::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: 140px;
-  background: linear-gradient(to bottom, rgb(20 20 20 / 0.72), rgb(20 20 20 / 0));
-  pointer-events: none;
+  border-bottom: 1px solid var(--c-stone);
+  background: var(--c-bg);
+  color: var(--c-text);
 }
 
 .inner {
@@ -49,9 +27,14 @@
   width: 44px;
   height: 44px;
   border: 0;
+  border-radius: var(--r-ui);
   background: transparent;
   color: inherit;
   cursor: pointer;
+}
+
+.cart {
+  border: 1px solid var(--c-border-strong);
 }
 
 .menuButton {
@@ -64,7 +47,7 @@
   display: inline-flex;
   align-items: center;
   width: auto;
-  height: 40px;
+  height: 38px;
 }
 
 .nav {
@@ -73,7 +56,7 @@
 
 .navList {
   display: flex;
-  gap: var(--s-5);
+  gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -83,7 +66,7 @@
   display: inline-block;
   padding: var(--s-2) 0;
   font-family: var(--f-body);
-  font-size: var(--fs-small);
+  font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -114,14 +97,14 @@
 
 .cartCount {
   position: absolute;
-  top: 4px;
-  right: 2px;
+  top: -6px;
+  right: -6px;
   min-width: 18px;
   height: 18px;
   padding: 0 var(--s-1);
   border-radius: 9px;
-  background: var(--c-cream);
-  color: var(--c-brand);
+  background: var(--c-brand);
+  color: var(--c-cream);
   font-family: var(--f-label);
   font-size: var(--fs-label);
   line-height: 18px;
@@ -132,27 +115,19 @@
 .iconButton:focus-visible,
 .navLink:focus-visible,
 .logo:focus-visible {
-  outline: 2px solid var(--c-cream);
+  outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }
 
-/* Wide: the wordmark top left, the menu straight after it, the icons right. */
 @media (min-width: 1024px) {
-  .inner {
-    grid-template-columns: auto 1fr auto;
-    gap: var(--s-7);
-  }
-
   .menuButton {
     display: none;
   }
 
-  .logo {
-    justify-self: start;
-  }
-
   .nav {
     display: block;
+    grid-column: 1;
+    grid-row: 1;
     justify-self: start;
   }
 }

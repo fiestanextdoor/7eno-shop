@@ -34,7 +34,7 @@ describe('SiteHeader', () => {
 
   it('marks the current section with aria-current', () => {
     renderHeader({ currentPath: '/about' })
-    expect(screen.getByRole('link', { name: 'Over ons' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Over 7ENO' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'Shop' })).not.toHaveAttribute('aria-current')
   })
 

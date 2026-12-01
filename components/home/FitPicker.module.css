@@ -1,0 +1,226 @@
+/* The two hoodies as floating cut-outs on the cream band, each on the hard
+   shadow the logo carries. */
+.choose {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  width: 100%;
+  max-width: 960px;
+}
+
+.pick {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: transform var(--m-base) var(--m-ease);
+}
+
+.pick:hover {
+  transform: scale(1.04);
+}
+
+.pick:focus-visible,
+.swatch:focus-visible,
+.size:focus-visible,
+.switch:focus-visible,
+.guide:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}
+
+.bob {
+  display: block;
+  animation: bob 4.5s ease-in-out infinite;
+}
+
+.bob[data-second] {
+  animation-delay: -2.2s;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+}
+
+.cutout {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(12px 12px 0 var(--c-obsidian));
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-5);
+  align-items: center;
+  width: 100%;
+  max-width: 1040px;
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+}
+
+.stage .bob {
+  width: 88%;
+}
+
+.buy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+}
+
+.name {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.name:focus {
+  outline: none;
+}
+
+.price {
+  font-family: var(--f-display);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-left: -8px;
+}
+
+.swatch {
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 0;
+  background: none;
+}
+
+.chip {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-ui);
+  box-shadow: 0 0 0 1px var(--c-text);
+}
+
+.swatch[aria-checked='true'] .chip {
+  box-shadow: 0 0 0 2px var(--c-cream), 0 0 0 4px var(--c-text);
+}
+
+.sizeHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.guide {
+  font-size: var(--fs-small);
+  text-decoration: underline;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.size {
+  min-width: 52px;
+  height: 48px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-text);
+  border-radius: var(--r-ui);
+  background: transparent;
+  color: var(--c-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.size[aria-pressed='true'] {
+  background: var(--c-text);
+  color: var(--c-inverse-text);
+}
+
+.size[data-sold-out] {
+  text-decoration: line-through;
+}
+
+.add {
+  width: 100%;
+}
+
+.switch {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 761px) {
+  .choose {
+    gap: var(--s-7);
+  }
+
+  .detail {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--s-7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob {
+    animation: none;
+  }
+}

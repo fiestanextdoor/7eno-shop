@@ -13,20 +13,28 @@ export interface NavItem {
  */
 export const MAIN_NAV: NavItem[] = [
   { label: 'Shop', href: '/#shop', activeOn: '/shop' },
-  { label: 'Over ons', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'OLYMPN Sport', href: '/#drop' },
+  { label: 'Over 7ENO', href: '/about' },
+]
+
+/** Footer, "Shop": both hoodies are chosen in the same part of the home page. */
+export const SHOP_NAV: NavItem[] = [
+  { label: 'Oversized hoodie', href: '/#shop' },
+  { label: 'Relaxed hoodie', href: '/#shop' },
+  { label: 'Archief', href: '/archive' },
 ]
 
 export const HELP_NAV: NavItem[] = [
   { label: 'Maattabel', href: '/size-guide' },
   { label: 'Veelgestelde vragen', href: '/faq' },
   { label: 'Retourneren', href: '/returns' },
+  { label: 'Contact', href: '/contact' },
 ]
 
-/** Shown as one line, "Voorwaarden & privacy": two links, so the privacy statement stays reachable. */
+/** Shown on one line in the footer, with a dot between them. */
 export const LEGAL_NAV: NavItem[] = [
-  { label: 'Voorwaarden', href: '/terms' },
-  { label: 'privacy', href: '/privacy' },
+  { label: 'Algemene voorwaarden', href: '/terms' },
+  { label: 'Privacy policy', href: '/privacy' },
 ]
 
 /** True when `path` is `href` itself or a page below it. */

@@ -1,70 +1,55 @@
 import Link from 'next/link'
-import { LogoWordmark } from '@/components/Logo/Logo'
-import { InstagramGlyph, TikTokGlyph } from '@/components/ui/SocialGlyphs/SocialGlyphs'
-import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
-import { HELP_NAV, LEGAL_NAV, type NavItem } from '@/lib/nav'
+import { LogoBadge } from '@/components/Logo/Logo'
+import { HELP_NAV, LEGAL_NAV, SHOP_NAV, type NavItem } from '@/lib/nav'
+import { BRAND } from '@/lib/seo'
 import { INSTAGRAM_URL, TIKTOK_URL } from '@/lib/social'
 import styles from './SiteFooter.module.css'
 
-export interface SiteFooterProps {
-  nav: NavItem[]
-}
+const SOCIAL_NAV: NavItem[] = [
+  { label: 'Instagram', href: INSTAGRAM_URL, external: true },
+  { label: 'TikTok', href: TIKTOK_URL, external: true },
+]
 
 function FooterLink({ item }: { item: NavItem }) {
   if (item.external) {
-    return <a href={item.href} className={styles.link}>{item.label}</a>
+    return <a href={item.href} className={styles.link} target="_blank" rel="noopener noreferrer">{item.label}</a>
   }
   return <Link href={item.href} className={styles.link}>{item.label}</Link>
 }
 
-export default function SiteFooter({ nav }: SiteFooterProps) {
+function Column({ title, items }: { title: string; items: NavItem[] }) {
+  return (
+    <nav className={styles.col} aria-label={title}>
+      <p className={styles.colTitle}>{title}</p>
+      <ul className={styles.list}>
+        {items.map((item) => (
+          <li key={item.label}><FooterLink item={item} /></li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+export default function SiteFooter() {
   return (
     <footer className={styles.footer} data-ground="dark" lang="nl">
       <div className={styles.grid}>
         <div className={styles.brand}>
-          <div className={styles.wordmark}>
-            <LogoWordmark variant="varsity" height={48} />
-          </div>
-          <ul className={styles.socials}>
-            <li>
-              <a href={INSTAGRAM_URL} className={styles.social} target="_blank" rel="noopener noreferrer" aria-label="7ENO op Instagram">
-                <InstagramGlyph />
-              </a>
-            </li>
-            <li>
-              <a href={TIKTOK_URL} className={styles.social} target="_blank" rel="noopener noreferrer" aria-label="7ENO op TikTok">
-                <TikTokGlyph />
-              </a>
-            </li>
-          </ul>
+          <LogoBadge variant="varsity" size={72} />
+          <p className={styles.about}>
+            7ENO (Zeno) is het kledinglabel van {BRAND.parent}. {BRAND.address.street}, {BRAND.address.city}.
+          </p>
         </div>
-        <nav className={styles.col} aria-label="Shop">
-          <p className={styles.colTitle}>Shop</p>
-          <ul className={styles.list}>
-            {nav.map((item) => (
-              <li key={item.href}><FooterLink item={item} /></li>
-            ))}
-          </ul>
-        </nav>
-        <nav className={styles.col} aria-label="Hulp">
-          <p className={styles.colTitle}>Hulp</p>
-          <ul className={styles.list}>
-            {HELP_NAV.map((item) => (
-              <li key={item.href}><FooterLink item={item} /></li>
-            ))}
-          </ul>
-        </nav>
-        <div className={styles.col}>
-          <p className={styles.colTitle}>Mail bij een nieuwe drop</p>
-          <WaitlistForm compact />
-        </div>
+        <Column title="Shop" items={SHOP_NAV} />
+        <Column title="Hulp" items={HELP_NAV} />
+        <Column title="Volg ons" items={SOCIAL_NAV} />
       </div>
       <div className={styles.bottom}>
-        <p className={styles.legal}>© 2026 7ENO</p>
-        <p className={styles.legalLinks}>
+        <p>© 2026 7ENO</p>
+        <p>
           {LEGAL_NAV.map((item, i) => (
             <span key={item.href}>
-              {i > 0 && ' & '}
+              {i > 0 && ' · '}
               <FooterLink item={item} />
             </span>
           ))}

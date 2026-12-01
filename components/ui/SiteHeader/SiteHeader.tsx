@@ -38,7 +38,7 @@ export default function SiteHeader({ nav, cartCount, currentPath, menuOpen, onMe
         </button>
 
         <Link href="/" className={styles.logo} aria-label="7ENO home">
-          <LogoWordmark variant="varsity" height={40} priority />
+          <LogoWordmark variant="varsity" height={38} priority />
         </Link>
 
         <nav className={styles.nav} aria-label="Hoofdmenu">
@@ -59,7 +59,7 @@ export default function SiteHeader({ nav, cartCount, currentPath, menuOpen, onMe
 
         <div className={styles.actions}>
           <AccountButton onOpen={onAccountOpen} expanded={accountOpen} />
-          <button type="button" className={styles.iconButton} onClick={onCartOpen} aria-label={cartLabel}>
+          <button type="button" className={`${styles.iconButton} ${styles.cart}`} onClick={onCartOpen} aria-label={cartLabel}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
               <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />

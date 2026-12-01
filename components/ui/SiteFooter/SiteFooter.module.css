@@ -1,96 +1,64 @@
-/* Rounded top corners over whatever is above: the page colour, or a band
-   that tucks itself under the footer (home waitlist). The footer is the
-   Varsity moment of the site: crimson, cream, and the olive wreath pattern
-   tone on tone. */
+/* The footer is the Varsity moment of the site: crimson and cream, with the
+   olive wreath pattern showing faintly through a crimson wash. Straight top
+   edge, nothing decorative above it. */
 .footer {
   position: relative;
   z-index: 1;
-  background: var(--c-brand) url('/brand/patroon-varsity.svg') center top / 660px auto repeat;
+  background:
+    linear-gradient(color-mix(in srgb, var(--c-brand) 90%, transparent), color-mix(in srgb, var(--c-brand) 90%, transparent)),
+    var(--c-brand) url('/brand/patroon-varsity.svg') center / cover;
   color: var(--c-cream);
   font-family: var(--f-body);
-  --c-inverse-text: var(--c-cream);
-  --c-accent-ink: var(--c-cream);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-7);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-6);
   max-width: var(--l-max);
   margin: 0 auto;
-  padding: var(--s-8) var(--l-gutter) var(--s-7);
+  padding: 72px var(--l-gutter) var(--s-7);
 }
 
-.wordmark {
-  display: block;
-  margin: 0;
-}
-
-.socials {
+.brand {
+  grid-column: 1 / -1;
   display: flex;
-  gap: var(--s-2);
-  margin: var(--s-5) 0 0;
-  padding: 0;
-  list-style: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
 }
 
-/* An icon in the outline button: same edge, same hover as every other button. */
-.social {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid currentColor;
-  color: var(--c-cream);
-  transition:
-    background-color var(--m-base) var(--m-ease),
-    color var(--m-base) var(--m-ease),
-    border-color var(--m-base) var(--m-ease);
-}
-
-.social:hover {
-  border-color: var(--c-obsidian);
-  background: var(--c-obsidian);
-}
-
-.social:focus-visible {
-  outline: 2px solid var(--c-cream);
-  outline-offset: 2px;
+.about {
+  max-width: 300px;
 }
 
 .colTitle {
-  margin: 0 0 var(--s-4);
-  font-family: var(--f-label);
+  margin-bottom: 14px;
   font-size: var(--fs-label);
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.list,
-.legalLinks {
+.list {
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
-  margin: 0;
-  padding: 0;
   list-style: none;
 }
 
 .link {
   display: inline-block;
   padding-block: var(--s-1);
-  color: var(--c-inverse-text);
-  font-size: var(--fs-small);
-  text-decoration: none;
-}
-
-.link:hover {
+  color: var(--c-cream);
   text-decoration: underline;
 }
 
+.link:hover {
+  text-decoration: none;
+}
+
 .link:focus-visible {
-  outline: 2px solid var(--c-inverse-text);
+  outline: 2px solid var(--c-cream);
   outline-offset: 2px;
 }
 
@@ -101,25 +69,17 @@
   gap: var(--s-4);
   max-width: var(--l-max);
   margin: 0 auto;
-  padding: var(--s-5) var(--l-gutter);
-  border-top: 1px solid color-mix(in srgb, var(--c-cream) 35%, transparent);
-}
-
-.legal {
-  margin: 0;
-  font-family: var(--f-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.legalLinks {
-  display: block;
+  padding: 20px var(--l-gutter) 28px;
+  border-top: 1px solid color-mix(in srgb, var(--c-cream) 30%, transparent);
   font-size: var(--fs-small);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 761px) {
   .grid {
-    grid-template-columns: 2fr 1fr 1fr 2fr;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  .brand {
+    grid-column: auto;
   }
 }

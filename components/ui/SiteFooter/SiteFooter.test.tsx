@@ -1,54 +1,44 @@
 import { render, screen, within } from '@testing-library/react'
 import SiteFooter from './SiteFooter'
-import { MAIN_NAV } from '@/lib/nav'
 
 describe('SiteFooter', () => {
-  it('repeats the main navigation', () => {
-    render(<SiteFooter nav={MAIN_NAV} />)
+  it('sends both hoodies to the shop on the home page, and keeps the archive', () => {
+    render(<SiteFooter />)
     const shop = screen.getByRole('navigation', { name: 'Shop' })
-    for (const item of MAIN_NAV) {
-      expect(shop.querySelector(`a[href="${item.href}"]`)).toHaveTextContent(item.label)
-    }
+    expect(within(shop).getByRole('link', { name: 'Oversized hoodie' })).toHaveAttribute('href', '/#shop')
+    expect(within(shop).getByRole('link', { name: 'Relaxed hoodie' })).toHaveAttribute('href', '/#shop')
+    expect(within(shop).getByRole('link', { name: 'Archief' })).toHaveAttribute('href', '/archive')
   })
 
   it('links help, contact and the legal pages', () => {
-    render(<SiteFooter nav={MAIN_NAV} />)
+    render(<SiteFooter />)
     const help = screen.getByRole('navigation', { name: 'Hulp' })
     expect(within(help).getByRole('link', { name: 'Maattabel' })).toHaveAttribute('href', '/size-guide')
     expect(within(help).getByRole('link', { name: 'Veelgestelde vragen' })).toHaveAttribute('href', '/faq')
     expect(within(help).getByRole('link', { name: 'Retourneren' })).toHaveAttribute('href', '/returns')
-    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact')
-    // One line, "Voorwaarden & privacy", made of two links.
-    expect(screen.getByRole('link', { name: 'Voorwaarden' })).toHaveAttribute('href', '/terms')
-    expect(screen.getByRole('link', { name: 'privacy' })).toHaveAttribute('href', '/privacy')
-    expect(screen.getByText('Voorwaarden').closest('p')).toHaveTextContent('Voorwaarden & privacy')
-    expect(screen.queryByRole('link', { name: 'Archive' })).toBeNull()
+    expect(within(help).getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact')
+    expect(screen.getByRole('link', { name: 'Algemene voorwaarden' })).toHaveAttribute('href', '/terms')
+    expect(screen.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '/privacy')
   })
 
-  it('carries the copyright line without slogan or KvK number', () => {
-    render(<SiteFooter nav={MAIN_NAV} />)
+  it('says whose label it is, with the copyright line and no KvK number', () => {
+    render(<SiteFooter />)
+    expect(screen.getByText('7ENO (Zeno) is het kledinglabel van Abra Entertainment. Daalakkersweg 2, Eindhoven.')).toBeInTheDocument()
     expect(screen.getByText('© 2026 7ENO')).toBeInTheDocument()
     expect(screen.queryByText(/KvK/)).toBeNull()
-    expect(screen.queryByText(/Made to order/)).toBeNull()
   })
 
-  it('offers drop alerts', () => {
-    render(<SiteFooter nav={MAIN_NAV} />)
-    expect(screen.getByText('Mail bij een nieuwe drop')).toBeInTheDocument()
-    expect(screen.getByLabelText('E-mailadres')).toBeInTheDocument()
+  it('has no sign-up form of its own: the members band on the home page is the one', () => {
+    const { container } = render(<SiteFooter />)
+    expect(container.querySelector('form')).toBeNull()
   })
 
-  it('carries the Varsity wordmark on the crimson footer', () => {
-    render(<SiteFooter nav={MAIN_NAV} />)
-    const img = screen.getByRole('img', { name: '7ENO' })
-    expect(decodeURIComponent(img.getAttribute('src') ?? '')).toContain('/brand/7eno-wordmark-varsity.png')
-  })
-
-  it('links the social profiles as icon buttons with a name', () => {
-    render(<SiteFooter nav={MAIN_NAV} />)
-    const instagram = screen.getByRole('link', { name: '7ENO op Instagram' })
+  it('links the social profiles by name', () => {
+    render(<SiteFooter />)
+    const follow = screen.getByRole('navigation', { name: 'Volg ons' })
+    const instagram = within(follow).getByRole('link', { name: 'Instagram' })
     expect(instagram).toHaveAttribute('href', 'https://www.instagram.com/7enobyabraent/')
     expect(instagram).toHaveAttribute('rel', 'noopener noreferrer')
-    expect(screen.getByRole('link', { name: '7ENO op TikTok' })).toHaveAttribute('href', 'https://www.tiktok.com/@7enobyabraentertainment')
+    expect(within(follow).getByRole('link', { name: 'TikTok' })).toHaveAttribute('href', 'https://www.tiktok.com/@7enobyabraentertainment')
   })
 })

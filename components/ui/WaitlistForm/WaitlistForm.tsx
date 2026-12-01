@@ -13,6 +13,10 @@ export interface WaitlistFormProps {
   label?: string
   /** Shown after a successful signup. */
   doneMessage?: string
+  /** Text on the button. */
+  submitLabel?: string
+  /** A filled, taller field and button, for the form that stands alone on a dark band. */
+  solid?: boolean
 }
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
@@ -24,6 +28,8 @@ export default function WaitlistForm({
   compact = false,
   label,
   doneMessage = 'Je staat op de lijst. Je krijgt een mail zodra de drop opent.',
+  submitLabel = 'Houd me op de hoogte',
+  solid = false,
 }: WaitlistFormProps) {
   const id = useId()
   const [email, setEmail] = useState('')
@@ -63,7 +69,7 @@ export default function WaitlistForm({
   }
 
   return (
-    <form className={styles.form} data-compact={compact ? 'true' : 'false'} onSubmit={onSubmit}>
+    <form className={styles.form} data-compact={compact ? 'true' : 'false'} data-solid={solid ? 'true' : undefined} onSubmit={onSubmit}>
       <label htmlFor={`${id}-email`} className={styles.label}>
         {label ?? (compact ? 'E-mailadres' : 'Mail mij als de drop opent')}
       </label>
@@ -83,8 +89,8 @@ export default function WaitlistForm({
           aria-describedby={`${id}-status`}
           aria-invalid={status === 'error' ? true : undefined}
         />
-        <Button type="submit" variant="accent" loading={status === 'sending'} disabled={status === 'done'}>
-          Houd me op de hoogte
+        <Button type="submit" variant="accent" size={solid ? 'lg' : 'md'} loading={status === 'sending'} disabled={status === 'done'}>
+          {submitLabel}
         </Button>
       </div>
       <div className={styles.trap} aria-hidden="true">

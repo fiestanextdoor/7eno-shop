@@ -1,19 +1,16 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
-import AccountCta from '@/components/AccountCta/AccountCta'
-import LoopVideo from '@/components/home/LoopVideo'
-import PiecePanel from '@/components/home/PiecePanel'
+import FitPicker, { type Fit } from '@/components/home/FitPicker'
 import { buttonClasses } from '@/components/ui/Button/Button'
-import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
 import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
-import { MODEL_DUNE, SPORT_ADS } from '@/lib/brand'
+import { MODEL_DUNE } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs } from '@/lib/drops'
 import { MEMBERS_NAME } from '@/lib/members'
+import { formatEuro } from '@/lib/money'
 import { isPreviewSession } from '@/lib/preview-session'
 import { BRAND, absoluteUrl } from '@/lib/seo'
-import { FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
+import { FLAT_SHIPPING_RATE, FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
 import { toTiles, type TileProduct } from '@/lib/tiles'
 import styles from './page.module.css'
 
@@ -41,40 +38,82 @@ export const metadata: Metadata = {
 // Prices and availability come from the shop: refresh at least every minute.
 export const revalidate = 60
 
-/** Hero stills: a frame five seconds into each ad, where the model fills the picture. */
-const HERO_POSTER: Record<string, string> = {
-  '/brand/ad-dune.mp4': '/brand/ad-dune-hero.jpg',
-  '/brand/ad-pistachio.mp4': '/brand/ad-pistachio-hero.jpg',
-}
-
-/** The piece in the middle panel: the obsidian hoodie on crimson. Not a colour the videos beside it already show. */
-const HERO_PIECE = { src: '/drops/olympn-sport/obsidian-oversized.webp', alt: 'OLYMPN Sport Oversized Hoodie in Obsidian' }
-
 /**
- * The shop holds two pieces, and the home page is where they are shown and
- * chosen: "Shop" in the menu jumps to this part of the page. Each piece comes
- * in four colours; the first one leads its band and has a photo of it worn.
+ * The shop holds two pieces, each in four colours, in this order. A colour is
+ * its own product in the shop ("OLYMPN Sport Oversized Hoodie Rose Red"); the
+ * pictures here are shown until, and after, it is there.
  */
-const PIECES = [
+const FITS = [
   {
+    id: 'oversized',
     match: 'Oversized',
     name: 'Oversized hoodie',
+    short: 'Oversized',
+    lead: 'Ruim en laag op de schouder. Voor wie groot wil vallen.',
     colours: [
-      { name: 'Pistachio', src: '/drops/olympn-sport/pistachio.webp', swatch: 'var(--c-swatch-pistachio)', worn: '/brand/ad-pistachio-hero.jpg' },
+      { name: 'Pistachio', src: '/drops/olympn-sport/pistachio.webp', swatch: 'var(--c-swatch-pistachio)' },
       { name: 'Rose Red', src: '/drops/olympn-sport/rose-red.webp', swatch: 'var(--c-swatch-rose-red)' },
       { name: 'Mocha', src: '/drops/olympn-sport/mocha.webp', swatch: 'var(--c-swatch-mocha)' },
       { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-oversized.webp', swatch: 'var(--c-swatch-obsidian)' },
     ],
   },
   {
+    id: 'relaxed',
     match: 'Relaxed',
     name: 'Relaxed hoodie',
+    short: 'Relaxed',
+    lead: 'Net wat ruimer dan normaal. Voor elke dag.',
     colours: [
-      { name: 'Dune', src: '/drops/olympn-sport/dune.webp', swatch: 'var(--c-swatch-dune)', worn: '/brand/ad-dune-worn.jpg' },
+      { name: 'Dune', src: '/drops/olympn-sport/dune.webp', swatch: 'var(--c-swatch-dune)' },
       { name: 'Maritime', src: '/drops/olympn-sport/maritime.webp', swatch: 'var(--c-swatch-maritime)' },
       { name: 'Olive', src: '/drops/olympn-sport/olive.webp', swatch: 'var(--c-swatch-olive)' },
       { name: 'Obsidian', src: '/drops/olympn-sport/obsidian-relaxed.webp', swatch: 'var(--c-swatch-obsidian)' },
     ],
+  },
+]
+
+const USPS = [
+  {
+    title: 'Gratis verzending',
+    line: `Vanaf €${FREE_SHIPPING_THRESHOLD}, anders ${formatEuro(FLAT_SHIPPING_RATE)}`,
+    icon: <><path d="M1 6h13v10H1zM14 10h5l4 4v2h-9" /><circle cx="6" cy="18" r="2" /><circle cx="18" cy="18" r="2" /></>,
+  },
+  {
+    title: '14 dagen retour',
+    line: 'Simpel aanmelden online',
+    icon: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></>,
+  },
+  {
+    title: 'Veilig betalen',
+    line: 'Afrekenen via Stripe',
+    icon: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></>,
+  },
+  {
+    title: 'Op bestelling gemaakt',
+    line: 'Geen overproductie, geen voorraad',
+    icon: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.1 8.1 20 20M8.1 15.9 20 4" /></>,
+  },
+]
+
+/** The three pictures are still to be made: until then each card shows what the picture has to be. */
+const MYTHS = [
+  {
+    title: 'De bliksem',
+    text: 'Zeus, oppergod van de Olympus, regeerde met de bliksemschicht. In ons beeldmerk slaat die bliksem dwars door de 7.',
+    slot: 'Beeld 01 · bliksem · nog te maken',
+    brief: 'Onweer boven een kale Griekse bergrug bij schemering. Eén felle bliksemschicht slaat verticaal in, diepblauwe lucht, harde contrasten, korrelige 35mm-film. Staand 4:5, de schicht net rechts van het midden.',
+  },
+  {
+    title: 'De olijfkrans',
+    text: 'In het oude Olympia wonnen atleten geen goud, maar een krans van olijftakken. Die krans loopt door ons patroon.',
+    slot: 'Beeld 02 · olijf · nog te maken',
+    brief: 'Close-up van een olijftak met zilvergroene bladeren tegen een witgekalkte muur in Griekenland. Hard middaglicht, scherpe schaduw van de blaadjes op de muur, warme tint. Staand 4:5, veel lege ruimte.',
+  },
+  {
+    title: 'De Olympus',
+    text: `De berg waar de goden woonden. Bij ons is dat ${MEMBERS_NAME}: de leden die een nieuwe editie als eerste zien.`,
+    slot: 'Beeld 03 · Olympus · nog te maken',
+    brief: 'De top van de berg Olympus bij zonsopkomst, wolken onder de piek, eerste licht oranje op de rotsen. Wijd, stil, monumentaal. Korrelige film, licht onderbelicht. Staand 4:5.',
   },
 ]
 
@@ -90,74 +129,108 @@ export default async function HomePage() {
   }
 
   const tiles = await toTiles(products.filter((p) => p.drop.id === 'olympn-sport'), now, products)
-  const [adLeft, adRight] = [SPORT_ADS[1], SPORT_ADS[0]]
-  // Each colour is its own product in the shop: "OLYMPN Sport Oversized Hoodie Rose Red".
   const inShop = (piece: string, colour: string): TileProduct | undefined =>
     tiles.find((tile) => tile.name.includes(piece) && tile.name.toLowerCase().includes(colour.toLowerCase()))
-  const pieces = PIECES.map((piece) => ({
-    name: piece.name,
-    colours: piece.colours.map((colour) => {
-      const tile = inShop(piece.match, colour.name)
-      return { ...colour, href: tile?.href, price: tile?.price }
+  const fits: Fit[] = FITS.map(({ match, ...fit }) => ({
+    ...fit,
+    colours: fit.colours.map((colour) => {
+      const tile = inShop(match, colour.name)
+      return {
+        ...colour,
+        buy: tile?.quick ? { productName: tile.name, href: tile.href, image: tile.image, quick: tile.quick } : null,
+      }
     }),
   }))
-  const forSale = pieces.some((piece) => piece.colours.some((colour) => colour.href))
 
   return (
     <main className={styles.page} lang="nl">
-      <HeroWatch />
-      <section className={styles.hero} data-overlay-hero aria-labelledby="home-hero-title">
-        <div className={styles.panels}>
-          <div className={styles.panel}>
-            <LoopVideo src={adLeft.src} poster={HERO_POSTER[adLeft.src] ?? adLeft.poster} label="Model in de Oversized hoodie, Pistachio" className={styles.cover} />
-          </div>
-          <div className={`${styles.panel} ${styles.panelBrand}`}>
-            <Image src={HERO_PIECE.src} alt={HERO_PIECE.alt} fill sizes="(min-width: 1024px) 34vw, 86vw" loading="eager" fetchPriority="high" className={styles.cutout} />
-          </div>
-          <div className={styles.panel}>
-            <LoopVideo src={adRight.src} poster={HERO_POSTER[adRight.src] ?? adRight.poster} label="Model in de Relaxed hoodie, Dune" className={styles.cover} />
-          </div>
-        </div>
-        <div className={styles.heroCopy} data-ground="dark">
-          <h1 id="home-hero-title" className={styles.heroTitle}>OLYMPN Sport</h1>
-          <a href="#shop" className={buttonClasses('primary', 'lg')}>Bekijk de hoodies</a>
+      <section className={styles.hero} aria-label="Editie 02, OLYMPN Sport">
+        {/* The logo as the page's heading: the letters with the outline and hard shadow of the wordmark. */}
+        <h1 className={styles.wordmark}><span>7ENO</span></h1>
+        <Image
+          src={MODEL_DUNE.src}
+          alt="Model in de OLYMPN Sport Relaxed hoodie in Dune"
+          width={MODEL_DUNE.width}
+          height={MODEL_DUNE.height}
+          sizes="(min-width: 761px) 540px, 92vw"
+          loading="eager"
+          fetchPriority="high"
+          className={styles.model}
+        />
+        <div className={styles.heroButtons}>
+          <a href="#shop" className={buttonClasses('primary', 'lg')}>Shop de drop</a>
+          <a href="#drop" className={`${buttonClasses('ghost', 'lg')} ${styles.onPage}`}>Het verhaal</a>
         </div>
       </section>
 
-      {/* The shop: the two pieces, one band each. */}
+      <section className={styles.usps} aria-label="Onze beloftes">
+        <ul className={styles.uspList}>
+          {USPS.map((usp) => (
+            <li key={usp.title} className={styles.usp}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className={styles.uspIcon}>{usp.icon}</svg>
+              <div>
+                <p className={styles.label}>{usp.title}</p>
+                <p className={styles.uspLine}>{usp.line}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="shop" className={styles.shop} aria-labelledby="home-shop-title">
-        <h2 id="home-shop-title" className={styles.shopTitle}>Shop</h2>
-        {pieces.map((piece, i) => (
-          <PiecePanel key={piece.name} name={piece.name} colours={piece.colours} flip={i % 2 === 1} />
-        ))}
-        {!forSale && (
-          <div className={styles.soon}>
-            <p className={styles.soonTitle}>Binnenkort te koop</p>
-            <WaitlistForm dropId="olympn-sport" />
+        <div className={styles.shopHead}>
+          <p className={styles.label}>Editie 02 · OLYMPN Sport</p>
+          <h2 id="home-shop-title" className={styles.shopTitle}>Kies je fit</h2>
+        </div>
+        <FitPicker fits={fits} />
+      </section>
+
+      <section id="drop" className={styles.campaign} aria-labelledby="home-drop-title">
+        <div className={styles.campaignField} data-tone="dark">
+          <div className={styles.card}>
+            <p className={styles.label}>Editie 02 · sinds 1 november</p>
+            <h2 id="home-drop-title" className={styles.cardTitle}>Divine<br />Authority.</h2>
+            <p>OLYMPN Sport. Zeus-inspired streetwear uit Eindhoven, gemaakt om in te leven.</p>
+            <a href="#shop" className={buttonClasses('primary', 'lg')}>Kies je fit</a>
           </div>
-        )}
+        </div>
+        <figure className={`${styles.slot} ${styles.campaignSlot}`}>
+          <p className={styles.slotLabel}>Campagnebeeld · nog te maken · staand 4:5</p>
+          <p>Eén model, begin 20, in de Oversized hoodie in Obsidian, baggy jeans. Kikvorsperspectief: de camera laag, het model kijkt kalm omlaag in de lens, als een god die neerkijkt. Achter hem een witte marmeren zuil en een strakblauwe Griekse lucht. Harde middagzon, scherpe schaduwen, warme korrelige film. Hoodie en gezicht in het bovenste derde, zodat het naast “Divine Authority.” werkt.</p>
+          <p className={styles.slotNote}>Waarom: de kop belooft goddelijk gezag; dit beeld laat het zien. Obsidian contrasteert met het crimson ernaast.</p>
+        </figure>
       </section>
 
-      {/* The account, under its own name. */}
-      <section className={styles.members} data-ground="dark" aria-labelledby="home-members-title">
-        <h2 id="home-members-title" className={styles.membersTitle}>{MEMBERS_NAME}</h2>
-        <div className={styles.membersText}>
-          <p className={styles.membersLine}>{MEMBERS_NAME} spreek je uit als zone. Het is je account bij 7ENO, daarmee volg je je bestellingen.</p>
-          <AccountCta>Account aanmaken</AccountCta>
+      <section id="mythe" className={styles.myth} aria-labelledby="home-myth-title">
+        <div className={styles.mythHead}>
+          <div className={styles.mythHeadText}>
+            <p className={`${styles.label} ${styles.brandInk}`}>Zeus-inspired streetwear</p>
+            <h2 id="home-myth-title" className={styles.mythTitle}>De mythe achter 7ENO</h2>
+          </div>
+          <p className={styles.mythIntro}>De 7 is een Z: je zegt Zeno. Alles aan het merk komt van de Olympus, van het beeldmerk tot het patroon.</p>
+        </div>
+        <div className={styles.cards}>
+          {MYTHS.map((myth) => (
+            <article key={myth.title} className={styles.mythCard}>
+              <div className={`${styles.slot} ${styles.mythSlot}`}>
+                <p className={styles.slotLabel}>{myth.slot}</p>
+                <p>{myth.brief}</p>
+              </div>
+              <h3 className={styles.mythCardTitle}>{myth.title}</h3>
+              <p className={styles.mythText}>{myth.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* The brand itself: a campaign picture on one half, the two facts worth knowing on the other. */}
-      <section className={styles.about} data-ground="dark" aria-labelledby="home-about-title">
-        <div className={styles.aboutMedia}>
-          <Image src={MODEL_DUNE.src} alt="Model in de Relaxed hoodie in Dune" fill sizes="(min-width: 768px) 50vw, 100vw" className={styles.aboutImage} />
-        </div>
-        <div className={styles.aboutText}>
-          <h2 id="home-about-title" className={styles.aboutTitle}>Over 7ENO</h2>
-          <p className={styles.aboutLine}>
-            7ENO spreek je uit als Zeno. Het is het kledinglabel van {BRAND.parent} uit {BRAND.address.city}.
-          </p>
-          <Link href="/about" className={buttonClasses('primary', 'lg')}>Over ons</Link>
+      <section className={styles.members} data-tone="dark" aria-labelledby="home-members-title">
+        <div className={styles.membersInner}>
+          <div>
+            <p className={`${styles.label} ${styles.accentInk}`}>Editie 03 · binnenkort</p>
+            <h2 id="home-members-title" className={styles.membersTitle}>Betreed de Olympus</h2>
+            <p className={styles.membersLine}>Word {MEMBERS_NAME}. Leden horen het eerst als een nieuwe editie live gaat. Geen spam, alleen drops.</p>
+          </div>
+          <WaitlistForm label="E-mailadres" submitLabel="Meld je aan" solid />
         </div>
       </section>
     </main>

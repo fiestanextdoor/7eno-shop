@@ -76,7 +76,9 @@
   --l-max: 1600px;
   --l-text-max: 68ch;
   --l-nav: 56px;
-  --l-chrome: var(--l-nav);
+  /* The announcement bar above the header: two lines of text on a phone, one from 600px. */
+  --l-announce: 52px;
+  --l-chrome: calc(var(--l-announce) + var(--l-nav));
 
   /* Motion */
   --m-fast: 120ms;
@@ -94,6 +96,12 @@
   --c-on-live: var(--c-brand);
   --c-accent-ink: var(--c-accent);
   --c-focus: var(--c-cream);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --l-announce: 34px;
+  }
 }
 
 @media (min-width: 768px) {

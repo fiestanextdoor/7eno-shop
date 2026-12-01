@@ -1,277 +1,339 @@
-/* Home: the page turns on the two pieces. Everything runs edge to edge, the
-   pictures carry it, and the hero is the one loud moment. */
+/* Home, v3: the wordmark with the model in front, the four promises, the two
+   hoodies to choose from, the campaign, the myth and the members band. */
 .page {
-  min-height: 100vh;
-  /* No top padding: the header lies over the hero. */
+  padding-top: var(--l-chrome);
+}
+
+.label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brandInk {
+  color: var(--c-brand);
+}
+
+.accentInk {
+  color: var(--c-accent);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 620px;
+  overflow: hidden;
+  background: var(--c-bg);
+}
+
+.wordmark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 40px;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(130px, 25vw, 400px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--c-brand);
+  -webkit-text-stroke: 7px var(--c-obsidian);
+  paint-order: stroke fill;
+  text-shadow: 16px 16px 0 var(--c-obsidian);
+}
+
+.model {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  width: auto;
+  height: 94%;
+  max-width: 92%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+}
+
+.heroButtons {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  width: 100%;
+  max-width: var(--l-max);
+  margin: 0 auto;
+  padding: var(--s-7) var(--l-gutter);
+}
+
+/* The outline button lies over the picture: it keeps the page colour as its fill. */
+.onPage:not(:hover) {
   background: var(--c-bg);
   color: var(--c-text);
 }
 
-.cover {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* The four promises */
+.usps {
+  border-bottom: 1px solid var(--c-stone);
+  background: var(--c-bg);
 }
 
-/* Hero: three upright panels side by side, the title across all of them. */
-.hero {
-  position: relative;
-  height: 100svh;
-  min-height: 560px;
-  background: var(--c-obsidian);
-  color: var(--c-cream);
-  overflow: hidden;
+.uspList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: var(--l-max);
+  margin: 0 auto;
+  padding: 36px var(--l-gutter);
+  list-style: none;
 }
 
-/* Phones show one panel, full width. */
-.panels {
-  display: grid;
-  gap: var(--l-grid-gap);
-  height: 100%;
+.usp {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 240px;
 }
 
-.panel {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  background: var(--c-obsidian);
+.uspIcon {
+  flex: none;
+  color: var(--c-brand);
 }
 
-.panel:not(:first-child) {
-  display: none;
+.uspLine {
+  margin-top: var(--s-1);
+  font-size: var(--fs-small);
+  color: var(--c-text-muted);
 }
 
-/* The piece itself on Varsity crimson with the wreath pattern, tone on tone. */
-.panelBrand {
-  background: var(--c-brand) url('/brand/patroon-varsity.svg') center / 440px auto repeat;
-}
-
-/* The videos carry a date and a web address along the bottom edge, baked into
-   the footage. Scaling them up from a point near the top crops that away until
-   there are clean exports. */
-.panel video {
-  transform: scale(1.24);
-  transform-origin: 50% 26%;
-}
-
-/* The hoodie floats in the upper part, clear of the title. */
-.cutout {
-  padding: 10% 6% 30%;
-  object-fit: contain;
-  object-position: center;
-}
-
-/* Shade top and bottom so the header and the title read on any frame. */
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, rgb(20 20 20 / 0.55), transparent 22%),
-    linear-gradient(to top, rgb(20 20 20 / 0.85), transparent 52%);
-  pointer-events: none;
-}
-
-.heroCopy {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  display: grid;
-  justify-items: start;
-  gap: var(--s-4);
-  padding: var(--s-10) var(--l-gutter) var(--s-7);
-  /* Its own shade: the title must read over a light frame too. */
-  background: linear-gradient(to top, rgb(20 20 20 / 0.78), rgb(20 20 20 / 0.5) 55%, rgb(20 20 20 / 0));
-  pointer-events: none;
-}
-
-.heroCopy > * {
-  pointer-events: auto;
-}
-
-/* On a phone the button sits clear of the corner where the cookie square
-   appears. Always, so nothing shifts when the square comes or goes. */
-@media (max-width: 480px) {
-  .heroCopy {
-    padding-bottom: 148px;
-  }
-}
-
-.heroTitle {
-  margin: 0;
-  font-family: var(--f-display);
-  font-size: clamp(3.25rem, 13.5vw, 6rem);
-  font-weight: 400;
-  line-height: 0.86;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-
-/* The shop: the two pieces, one band each, with a seam between them. The
-   header is fixed, so a jump to #shop stops below it. */
+/* Kies je fit */
 .shop {
-  display: grid;
-  gap: var(--l-grid-gap);
-  background: var(--c-stone);
-  scroll-margin-top: var(--l-nav);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 80px var(--l-gutter);
+  overflow: hidden;
+  background: var(--c-cream);
+  color: var(--c-text);
+  scroll-margin-top: var(--l-chrome);
 }
 
-.shopTitle {
-  margin: 0;
-  padding: var(--s-8) var(--l-gutter) var(--s-5);
-  background: var(--c-bg);
+.shopHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  text-align: center;
+}
+
+.shopTitle,
+.cardTitle,
+.mythTitle,
+.mythCardTitle,
+.membersTitle {
   font-family: var(--f-display);
-  font-size: clamp(3rem, 12vw, 10rem);
   font-weight: 400;
-  line-height: 0.86;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-
-/* Nothing for sale yet: say so once, with the way to hear when it is. */
-.soon {
-  display: grid;
-  gap: var(--s-4);
-  padding: var(--s-8) var(--l-gutter);
-  background: var(--c-bg);
-}
-
-.soonTitle {
-  margin: 0;
-  font-family: var(--f-display);
-  font-size: var(--fs-h2);
   line-height: 1;
   text-transform: uppercase;
 }
 
-.soon form {
-  max-width: 520px;
+.shopTitle {
+  font-size: clamp(40px, 5vw, 72px);
 }
 
-/* Members: the account under its own name, on obsidian. */
-.members {
+/* Campaign */
+.campaign {
   display: grid;
-  gap: var(--s-6);
-  padding: var(--s-9) var(--l-gutter);
-  background: var(--c-obsidian);
+  grid-template-columns: minmax(0, 1fr);
+  scroll-margin-top: var(--l-chrome);
+}
+
+.campaignField {
+  display: flex;
+  align-items: center;
+  padding: var(--s-7) clamp(24px, 5vw, 96px);
+  background: var(--c-brand) url('/brand/patroon-varsity.svg') center / cover;
   color: var(--c-cream);
-  /* An obsidian shadow would not show on obsidian. */
-  --c-shadow: var(--c-brand);
 }
 
-.membersTitle {
-  margin: 0;
-  font-family: var(--f-display);
-  font-size: clamp(4rem, 17vw, 15rem);
-  font-weight: 400;
-  line-height: 0.82;
-  letter-spacing: -0.01em;
+.card {
+  max-width: 440px;
+  padding: 32px var(--s-5);
+  border: 2px solid var(--c-obsidian);
+  border-radius: var(--r-ui);
+  background: var(--c-brand);
+  box-shadow: 12px 12px 0 var(--c-obsidian);
+}
+
+.cardTitle {
+  margin: var(--s-4) 0 20px;
+  font-size: clamp(32px, 4vw, 60px);
+  line-height: 0.95;
+}
+
+.card > a {
+  margin-top: 28px;
+}
+
+/* A picture that is still to be made: the place it goes, with what it has to show. */
+.slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-4);
+  border: 2px dashed var(--c-border-strong);
+  background: var(--c-ground);
+}
+
+.slotLabel {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--c-text-muted);
 }
 
-.membersText {
+.slotNote {
+  font-size: var(--fs-small);
+  color: var(--c-text-muted);
+}
+
+.campaignSlot {
+  min-height: 480px;
+  padding: 28px;
+}
+
+/* De mythe achter 7ENO */
+.myth {
+  max-width: var(--l-max);
+  margin: 0 auto;
+  padding: 88px var(--l-gutter) 96px;
+  scroll-margin-top: var(--l-chrome);
+}
+
+.mythHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-6);
+  margin-bottom: var(--s-7);
+}
+
+.mythHeadText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 640px;
+}
+
+.mythTitle {
+  font-size: clamp(36px, 4.2vw, 60px);
+}
+
+.mythIntro {
+  max-width: 420px;
+  font-size: 18px;
+}
+
+.cards {
   display: grid;
-  justify-items: start;
-  gap: var(--s-5);
+  grid-template-columns: 1fr;
+  gap: var(--s-6);
 }
 
-.membersLine {
-  max-width: 30ch;
-  margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.5;
+.mythSlot {
+  aspect-ratio: 4 / 5;
+  margin-bottom: 20px;
+  padding: var(--s-5);
+  border-radius: var(--r-ui);
 }
 
-/* About: a campaign picture on one half, the two facts and the way in on the
-   other. A plain navy field, so it stands apart from the crimson footer. */
-.about {
-  display: grid;
+.mythCardTitle {
+  margin-bottom: 10px;
+  font-size: 28px;
+  line-height: 1.05;
+}
+
+.mythText {
+  max-width: 400px;
+}
+
+/* Word 7ONE */
+.members {
   background: var(--c-inverse-bg);
   color: var(--c-inverse-text);
 }
 
-.aboutMedia {
-  position: relative;
-  aspect-ratio: 5 / 4;
-  overflow: hidden;
-  background: var(--c-surface);
-}
-
-/* The studio photo, cropped to the model. */
-.aboutImage {
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-
-.aboutText {
+.membersInner {
   display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: var(--s-5);
-  padding: var(--s-8) var(--l-gutter);
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--s-7);
+  max-width: var(--l-max);
+  margin: 0 auto;
+  padding: 120px var(--l-gutter);
 }
 
-.aboutTitle {
-  margin: 0;
-  font-family: var(--f-display);
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  font-weight: 400;
-  line-height: 0.92;
-  text-transform: uppercase;
+.membersTitle {
+  margin: var(--s-3) 0 var(--s-4);
+  font-size: clamp(32px, 3.6vw, 52px);
 }
 
-.aboutLine {
-  max-width: 34ch;
-  margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.5;
+.membersLine {
+  max-width: 420px;
 }
 
-@media (min-width: 768px) {
-  .about {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 761px) {
+  .hero {
+    min-height: 820px;
   }
 
-  .aboutMedia {
-    aspect-ratio: auto;
-    min-height: 620px;
+  .uspList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px 96px;
   }
 
-  .aboutText {
-    padding-inline: var(--s-9);
+  .usp {
+    width: auto;
   }
 
-  /* Two panels side by side. */
-  .panels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .campaign {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    height: 560px;
   }
 
-  .panel:nth-child(2) {
-    display: block;
+  .card {
+    padding: 32px 36px;
   }
 
-}
-
-@media (min-width: 1024px) {
-  .members {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: end;
+  .cardTitle {
+    font-size: clamp(36px, 4vw, 60px);
   }
-  .panels {
+
+  .campaignSlot {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .panel:nth-child(3) {
-    display: block;
-  }
-
-  .heroCopy {
-    padding-bottom: var(--s-8);
-  }
-
-  /* One line across the panels. */
-  .heroTitle {
-    font-size: 7.4vw;
-    white-space: nowrap;
+  .membersInner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
