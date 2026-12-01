@@ -409,7 +409,8 @@
   }
 }
 
-/* Laptop and wider: every part of the page is one screen under the header. */
+/* Laptop and wider: every part of the page is one screen under the header,
+   except the members band, which keeps its own height. */
 @media (min-width: 1024px) {
   .first {
     height: calc(100svh - var(--l-chrome));
@@ -428,8 +429,7 @@
 
   .shop,
   .campaign,
-  .myth,
-  .members {
+  .myth {
     min-height: calc(100svh - var(--l-chrome));
   }
 
@@ -456,13 +456,4 @@
     min-height: 200px;
   }
 
-  .members {
-    display: flex;
-    align-items: center;
-  }
-
-  .membersInner {
-    width: 100%;
-    padding-block: var(--s-7);
-  }
 }
