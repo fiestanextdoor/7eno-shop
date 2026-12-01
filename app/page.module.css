@@ -19,13 +19,20 @@
   color: var(--c-accent);
 }
 
-/* Hero */
+/* The first screen: the hero fills what the header leaves; on a laptop the
+   four promises share that screen. */
+.first {
+  display: flex;
+  flex-direction: column;
+}
+
 .hero {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 620px;
+  height: calc(100svh - var(--l-chrome));
+  min-height: 480px;
   overflow: hidden;
   background: var(--c-bg);
 }
@@ -39,7 +46,7 @@
   padding-bottom: 40px;
   font-family: var(--f-display);
   font-weight: 400;
-  font-size: clamp(130px, 25vw, 400px);
+  font-size: clamp(130px, min(25vw, 44svh), 400px);
   line-height: 0.9;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -72,6 +79,62 @@
   max-width: var(--l-max);
   margin: 0 auto;
   padding: var(--s-7) var(--l-gutter);
+}
+
+/* Load-in: the letters land one by one, the model steps up, the buttons follow. */
+.letter {
+  display: inline-block;
+  animation: letter-in 600ms var(--m-ease-out) both;
+}
+
+.model {
+  animation: model-in 900ms var(--m-ease-out) both;
+}
+
+.heroButtons {
+  animation: rise 500ms var(--m-ease-out) 500ms both;
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(35%) scale(0.92);
+  }
+}
+
+/* Transform only: the model is the largest picture on the page and must paint at once. */
+@keyframes model-in {
+  from {
+    transform: translateX(-50%) translateY(9%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* Scroll-in: a block rises into place while it enters the screen. Tied to the
+   scroll position itself, so it needs no script; a browser without scroll
+   timelines shows the page as it is. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .mythCard:nth-child(2) {
+      animation-range: entry 10% entry 75%;
+    }
+
+    .mythCard:nth-child(3) {
+      animation-range: entry 20% entry 90%;
+    }
+  }
 }
 
 /* The outline button lies over the picture: it keeps the page colour as its fill. */
@@ -123,8 +186,8 @@
   gap: 40px;
   padding: 80px var(--l-gutter);
   overflow: hidden;
-  background: var(--c-cream);
-  color: var(--c-text);
+  background: var(--c-inverse-bg);
+  color: var(--c-inverse-text);
   scroll-margin-top: var(--l-chrome);
 }
 
@@ -134,6 +197,12 @@
   align-items: center;
   gap: var(--s-3);
   text-align: center;
+}
+
+.shopBody {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 .shopTitle,
@@ -167,7 +236,8 @@
 }
 
 .card {
-  max-width: 440px;
+  width: fit-content;
+  max-width: 100%;
   padding: 32px var(--s-5);
   border: 2px solid var(--c-obsidian);
   border-radius: var(--r-ui);
@@ -179,6 +249,10 @@
   margin: var(--s-4) 0 20px;
   font-size: clamp(32px, 4vw, 60px);
   line-height: 0.95;
+}
+
+.card > p:not(.label) {
+  max-width: 34ch;
 }
 
 .card > a {
@@ -254,6 +328,7 @@
 
 .mythSlot {
   aspect-ratio: 4 / 5;
+  overflow: hidden;
   margin-bottom: 20px;
   padding: var(--s-5);
   border-radius: var(--r-ui);
@@ -295,9 +370,6 @@
 }
 
 @media (min-width: 761px) {
-  .hero {
-    min-height: 820px;
-  }
 
   .uspList {
     flex-direction: row;
@@ -313,7 +385,6 @@
 
   .campaign {
     grid-template-columns: minmax(0, 1fr) 440px;
-    height: 560px;
   }
 
   .card {
@@ -335,5 +406,63 @@
 
   .membersInner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Laptop and wider: every part of the page is one screen under the header. */
+@media (min-width: 1024px) {
+  .first {
+    height: calc(100svh - var(--l-chrome));
+    min-height: 600px;
+  }
+
+  .hero {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  .uspList {
+    padding-block: var(--s-5);
+  }
+
+  .shop,
+  .campaign,
+  .myth,
+  .members {
+    min-height: calc(100svh - var(--l-chrome));
+  }
+
+  .shop {
+    justify-content: center;
+    padding-block: var(--s-7);
+  }
+
+  .myth {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: var(--s-7);
+  }
+
+  .mythHead {
+    margin-bottom: var(--s-6);
+  }
+
+  /* The picture gives way first, so the three cards and their text stay on the screen. */
+  .mythSlot {
+    aspect-ratio: auto;
+    height: calc(100svh - var(--l-chrome) - 420px);
+    min-height: 200px;
+  }
+
+  .members {
+    display: flex;
+    align-items: center;
+  }
+
+  .membersInner {
+    width: 100%;
+    padding-block: var(--s-7);
   }
 }

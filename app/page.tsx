@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import FitPicker, { type Fit } from '@/components/home/FitPicker'
 import { buttonClasses } from '@/components/ui/Button/Button'
+import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
 import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
 import { MODEL_DUNE } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
@@ -144,9 +145,16 @@ export default async function HomePage() {
 
   return (
     <main className={styles.page} lang="nl">
-      <section className={styles.hero} aria-label="Editie 02, OLYMPN Sport">
-        {/* The logo as the page's heading: the letters with the outline and hard shadow of the wordmark. */}
-        <h1 className={styles.wordmark}><span>7ENO</span></h1>
+      <HeroWatch />
+      {/* The first screen: the hero with the four promises under it. */}
+      <div className={styles.first}>
+      <section className={styles.hero} data-overlay-hero aria-label="Editie 02, OLYMPN Sport">
+        {/* The logo as the page's heading: the letters with the outline and hard shadow of the wordmark, landing one by one. */}
+        <h1 className={styles.wordmark} aria-label="7ENO">
+          {[...'7ENO'].map((letter, i) => (
+            <span key={letter} aria-hidden="true" className={styles.letter} style={{ animationDelay: `${i * 80}ms` }}>{letter}</span>
+          ))}
+        </h1>
         <Image
           src={MODEL_DUNE.src}
           alt="Model in de OLYMPN Sport Relaxed hoodie in Dune"
@@ -176,18 +184,21 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
+      </div>
 
-      <section id="shop" className={styles.shop} aria-labelledby="home-shop-title">
-        <div className={styles.shopHead}>
+      <section id="shop" className={styles.shop} data-tone="dark" aria-labelledby="home-shop-title">
+        <div className={`${styles.shopHead} ${styles.reveal}`}>
           <p className={styles.label}>Editie 02 · OLYMPN Sport</p>
           <h2 id="home-shop-title" className={styles.shopTitle}>Kies je fit</h2>
         </div>
-        <FitPicker fits={fits} />
+        <div className={`${styles.shopBody} ${styles.reveal}`}>
+          <FitPicker fits={fits} />
+        </div>
       </section>
 
       <section id="drop" className={styles.campaign} aria-labelledby="home-drop-title">
         <div className={styles.campaignField} data-tone="dark">
-          <div className={styles.card}>
+          <div className={`${styles.card} ${styles.reveal}`}>
             <p className={styles.label}>Editie 02 · sinds 1 november</p>
             <h2 id="home-drop-title" className={styles.cardTitle}>Divine<br />Authority.</h2>
             <p>OLYMPN Sport. Zeus-inspired streetwear uit Eindhoven, gemaakt om in te leven.</p>
@@ -202,7 +213,7 @@ export default async function HomePage() {
       </section>
 
       <section id="mythe" className={styles.myth} aria-labelledby="home-myth-title">
-        <div className={styles.mythHead}>
+        <div className={`${styles.mythHead} ${styles.reveal}`}>
           <div className={styles.mythHeadText}>
             <p className={`${styles.label} ${styles.brandInk}`}>Zeus-inspired streetwear</p>
             <h2 id="home-myth-title" className={styles.mythTitle}>De mythe achter 7ENO</h2>
@@ -211,7 +222,7 @@ export default async function HomePage() {
         </div>
         <div className={styles.cards}>
           {MYTHS.map((myth) => (
-            <article key={myth.title} className={styles.mythCard}>
+            <article key={myth.title} className={`${styles.mythCard} ${styles.reveal}`}>
               <div className={`${styles.slot} ${styles.mythSlot}`}>
                 <p className={styles.slotLabel}>{myth.slot}</p>
                 <p>{myth.brief}</p>
@@ -224,7 +235,7 @@ export default async function HomePage() {
       </section>
 
       <section className={styles.members} data-tone="dark" aria-labelledby="home-members-title">
-        <div className={styles.membersInner}>
+        <div className={`${styles.membersInner} ${styles.reveal}`}>
           <div>
             <p className={`${styles.label} ${styles.accentInk}`}>Editie 03 · binnenkort</p>
             <h2 id="home-members-title" className={styles.membersTitle}>Betreed de Olympus</h2>

@@ -37,6 +37,19 @@ button {
   font-family: inherit;
 }
 
+/* A jump to a part of the page (the menu, the hero buttons) travels there. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* The fit picker: the chosen hoodie moves to its place, the rest fades. */
+  ::view-transition-group(*) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

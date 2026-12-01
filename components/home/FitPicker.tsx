@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import Image from 'next/image'
 import Link from 'next/link'
 import Button from '@/components/ui/Button/Button'
@@ -31,6 +32,19 @@ export interface Fit {
 }
 
 /**
+ * Runs a state change as a view transition where the browser has them: the
+ * hoodie that keeps its name (`fit-oversized`) moves from where it was to
+ * where it lands, everything else fades. Elsewhere the change just happens.
+ */
+function withTransition(update: () => void) {
+  if (typeof document.startViewTransition !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    update()
+    return
+  }
+  document.startViewTransition(() => flushSync(update))
+}
+
+/**
  * "Kies je fit": first the two hoodies side by side, nothing else. Choosing
  * one swaps the pair for that hoodie with its colours, sizes and the button
  * that puts it in the cart.
@@ -50,8 +64,8 @@ export default function FitPicker({ fits }: { fits: Fit[] }) {
     return (
       <div className={styles.choose}>
         {fits.map((f, i) => (
-          <button key={f.id} type="button" className={styles.pick} onClick={() => setChosenId(f.id)} aria-label={`Kies de ${f.name}`}>
-            <span className={styles.bob} data-second={i === 1 ? 'true' : undefined}>
+          <button key={f.id} type="button" className={styles.pick} onClick={() => withTransition(() => setChosenId(f.id))} aria-label={`Kies de ${f.name}`}>
+            <span className={styles.bob} data-second={i === 1 ? 'true' : undefined} style={{ viewTransitionName: `fit-${f.id}` }}>
               <Image src={f.colours[colourOf[f.id] ?? 0].src} alt="" width={1000} height={1000} sizes="(min-width: 1000px) 456px, 46vw" className={styles.cutout} />
             </span>
           </button>
@@ -67,7 +81,7 @@ export default function FitPicker({ fits }: { fits: Fit[] }) {
   return (
     <div className={styles.detail}>
       <div className={styles.stage}>
-        <span className={styles.bob}>
+        <span className={styles.bob} style={{ viewTransitionName: `fit-${fit.id}` }}>
           <Image src={colour.src} alt={`${fit.name} in ${colour.name}`} width={1000} height={1000} sizes="(min-width: 761px) 480px, 88vw" className={styles.cutout} />
         </span>
       </div>
@@ -78,8 +92,8 @@ export default function FitPicker({ fits }: { fits: Fit[] }) {
         colour={colour}
         colourIndex={index}
         nameRef={nameRef}
-        onColour={(i) => setColourOf({ ...colourOf, [fit.id]: i })}
-        switchTo={other ? { label: `Liever de ${other.short.toLowerCase()} fit →`, go: () => setChosenId(other.id) } : null}
+        onColour={(i) => withTransition(() => setColourOf({ ...colourOf, [fit.id]: i }))}
+        switchTo={other ? { label: `Liever de ${other.short.toLowerCase()} fit →`, go: () => withTransition(() => setChosenId(other.id)) } : null}
       />
     </div>
   )

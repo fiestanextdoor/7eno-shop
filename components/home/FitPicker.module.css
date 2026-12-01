@@ -1,11 +1,12 @@
-/* The two hoodies as floating cut-outs on the cream band, each on the hard
-   shadow the logo carries. */
+/* The two hoodies as floating cut-outs on the navy band, each on the hard
+   shadow the logo carries. Sizes follow the height of the screen, so the band
+   stays one screen on a laptop. */
 .choose {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-4);
   width: 100%;
-  max-width: 960px;
+  max-width: min(960px, calc((100svh - var(--l-chrome) - 260px) * 2 + 48px));
 }
 
 .pick {
@@ -70,7 +71,7 @@
 }
 
 .stage .bob {
-  width: 88%;
+  width: min(88%, calc(100svh - var(--l-chrome) - 260px));
 }
 
 .buy {
@@ -130,6 +131,7 @@
   padding: 8px;
   border: 0;
   background: none;
+  color: inherit;
 }
 
 .chip {
@@ -137,11 +139,11 @@
   width: 28px;
   height: 28px;
   border-radius: var(--r-ui);
-  box-shadow: 0 0 0 1px var(--c-text);
+  box-shadow: 0 0 0 1px currentColor;
 }
 
 .swatch[aria-checked='true'] .chip {
-  box-shadow: 0 0 0 2px var(--c-cream), 0 0 0 4px var(--c-text);
+  box-shadow: 0 0 0 2px var(--c-inverse-bg), 0 0 0 4px currentColor;
 }
 
 .sizeHead {
@@ -165,17 +167,17 @@
   min-width: 52px;
   height: 48px;
   padding: 0 var(--s-3);
-  border: 1px solid var(--c-text);
+  border: 1px solid currentColor;
   border-radius: var(--r-ui);
   background: transparent;
-  color: var(--c-text);
+  color: inherit;
   font-size: var(--fs-small);
   font-weight: 600;
 }
 
 .size[aria-pressed='true'] {
-  background: var(--c-text);
-  color: var(--c-inverse-text);
+  background: var(--c-inverse-text);
+  color: var(--c-inverse-bg);
 }
 
 .size[data-sold-out] {
@@ -192,7 +194,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--c-text);
+  color: inherit;
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.08em;

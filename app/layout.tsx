@@ -96,6 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="nl"
+      data-scroll-behavior="smooth"
       className={`${ultra.variable} ${archivo.variable}`}
     >
       <head>

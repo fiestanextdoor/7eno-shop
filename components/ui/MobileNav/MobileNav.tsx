@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRef } from 'react'
 import { useFocusTrap, useScrollLock } from '@/hooks/useFocusTrap'
-import { HELP_NAV, isActivePath, type NavItem } from '@/lib/nav'
+import { HELP_NAV, isActivePath, scrollToPart, type NavItem } from '@/lib/nav'
 import styles from './MobileNav.module.css'
 
 export interface MobileNavProps {
@@ -49,7 +49,7 @@ export default function MobileNav({ nav, open, onClose, onAccountOpen, currentPa
               <Link
                 href={item.href}
                 className={styles.link}
-                onClick={onClose}
+                onClick={(event) => { onClose(); scrollToPart(event, item.href, currentPath) }}
                 aria-current={isActivePath(item.activeOn ?? item.href, currentPath) ? 'page' : undefined}
               >
                 {item.label}

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import AccountButton from '@/components/AccountButton/AccountButton'
 import { LogoWordmark } from '@/components/Logo/Logo'
-import { isActivePath, type NavItem } from '@/lib/nav'
+import { isActivePath, scrollToPart, type NavItem } from '@/lib/nav'
 import styles from './SiteHeader.module.css'
 
 export interface SiteHeaderProps {
@@ -48,6 +48,7 @@ export default function SiteHeader({ nav, cartCount, currentPath, menuOpen, onMe
                 <Link
                   href={item.href}
                   className={styles.navLink}
+                  onClick={(event) => scrollToPart(event, item.href, currentPath)}
                   aria-current={isActivePath(item.activeOn ?? item.href, currentPath) ? 'page' : undefined}
                 >
                   {item.label}

@@ -37,6 +37,19 @@ export const LEGAL_NAV: NavItem[] = [
   { label: 'Privacy policy', href: '/privacy' },
 ]
 
+/**
+ * On the home page a menu item such as "/#shop" travels to that part of the
+ * page (smoothly, by the page's scroll-behavior) instead of jumping there.
+ */
+export function scrollToPart(event: { preventDefault(): void }, href: string, path: string): void {
+  if (path !== '/' || !href.startsWith('/#')) return
+  const target = document.getElementById(href.slice(2))
+  if (!target) return
+  event.preventDefault()
+  target.scrollIntoView()
+  window.history.replaceState(null, '', href.slice(1))
+}
+
 /** True when `path` is `href` itself or a page below it. */
 export function isActivePath(href: string, path: string): boolean {
   if (href === '/') return path === '/'
