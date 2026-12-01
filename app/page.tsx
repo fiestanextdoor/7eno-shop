@@ -8,10 +8,9 @@ import { HERO_GROUND, MODEL_DUNE } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs } from '@/lib/drops'
 import { MEMBERS_NAME } from '@/lib/members'
-import { formatEuro } from '@/lib/money'
 import { isPreviewSession } from '@/lib/preview-session'
 import { BRAND, absoluteUrl } from '@/lib/seo'
-import { FLAT_SHIPPING_RATE, FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
+import { FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
 import { toTiles, type TileProduct } from '@/lib/tiles'
 import styles from './page.module.css'
 
@@ -50,7 +49,7 @@ const FITS = [
     match: 'Oversized',
     name: 'Oversized hoodie',
     short: 'Oversized',
-    lead: 'Ruim en laag op de schouder. Voor wie groot wil vallen.',
+    lead: 'Oversized fit. Valt ruim, met een lage schouder.',
     colours: [
       { name: 'Pistachio', src: '/drops/olympn-sport/pistachio.webp', swatch: 'var(--c-swatch-pistachio)' },
       { name: 'Rose Red', src: '/drops/olympn-sport/rose-red.webp', swatch: 'var(--c-swatch-rose-red)' },
@@ -63,7 +62,7 @@ const FITS = [
     match: 'Relaxed',
     name: 'Relaxed hoodie',
     short: 'Relaxed',
-    lead: 'Net wat ruimer dan normaal. Voor elke dag.',
+    lead: 'Relaxed fit. Valt iets ruimer dan normaal.',
     colours: [
       { name: 'Dune', src: '/drops/olympn-sport/dune.webp', swatch: 'var(--c-swatch-dune)' },
       { name: 'Maritime', src: '/drops/olympn-sport/maritime.webp', swatch: 'var(--c-swatch-maritime)' },
@@ -73,25 +72,22 @@ const FITS = [
   },
 ]
 
+// One line each, a fact with its number, the way other shops put it.
 const USPS = [
   {
-    title: 'Gratis verzending',
-    line: `Vanaf €${FREE_SHIPPING_THRESHOLD}, anders ${formatEuro(FLAT_SHIPPING_RATE)}`,
+    title: `Gratis verzending vanaf €${FREE_SHIPPING_THRESHOLD}`,
     icon: <><path d="M1 6h13v10H1zM14 10h5l4 4v2h-9" /><circle cx="6" cy="18" r="2" /><circle cx="18" cy="18" r="2" /></>,
   },
   {
-    title: '14 dagen retour',
-    line: 'Simpel aanmelden online',
+    title: '14 dagen retourneren',
     icon: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></>,
   },
   {
     title: 'Veilig betalen',
-    line: 'Afrekenen via Stripe',
     icon: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></>,
   },
   {
     title: 'Op bestelling gemaakt',
-    line: 'Geen overproductie, geen voorraad',
     icon: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.1 8.1 20 20M8.1 15.9 20 4" /></>,
   },
 ]
@@ -177,10 +173,7 @@ export default async function HomePage() {
           {USPS.map((usp) => (
             <li key={usp.title} className={styles.usp}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className={styles.uspIcon}>{usp.icon}</svg>
-              <div>
-                <p className={styles.label}>{usp.title}</p>
-                <p className={styles.uspLine}>{usp.line}</p>
-              </div>
+              <p className={styles.label}>{usp.title}</p>
             </li>
           ))}
         </ul>
@@ -200,9 +193,9 @@ export default async function HomePage() {
       <section id="drop" className={styles.campaign} aria-labelledby="home-drop-title">
         <div className={styles.campaignField} data-tone="dark">
           <div className={`${styles.card} ${styles.reveal}`}>
-            <p className={styles.label}>Editie 02 · sinds 1 november</p>
+            <p className={styles.label}>New in · Editie 02</p>
             <h2 id="home-drop-title" className={styles.cardTitle}>Divine<br />Authority.</h2>
-            <p>OLYMPN Sport. Zeus-inspired streetwear uit Eindhoven, gemaakt om in te leven.</p>
+            <p>OLYMPN Sport. Twee hoodies, oversized en relaxed, elk in vier kleuren.</p>
             <a href="#shop" className={buttonClasses('primary', 'lg')}>Kies je fit</a>
           </div>
         </div>
@@ -238,11 +231,11 @@ export default async function HomePage() {
       <section className={styles.members} data-tone="dark" aria-labelledby="home-members-title">
         <div className={`${styles.membersInner} ${styles.reveal}`}>
           <div>
-            <p className={`${styles.label} ${styles.accentInk}`}>Editie 03 · binnenkort</p>
+            <p className={`${styles.label} ${styles.accentInk}`}>Nieuwsbrief</p>
             <h2 id="home-members-title" className={styles.membersTitle}>Betreed de Olympus</h2>
-            <p className={styles.membersLine}>Word {MEMBERS_NAME}. Leden horen het eerst als een nieuwe editie live gaat. Geen spam, alleen drops.</p>
+            <p className={styles.membersLine}>Word {MEMBERS_NAME}. Schrijf je in en hoor als eerste wanneer een nieuwe drop live gaat.</p>
           </div>
-          <WaitlistForm label="E-mailadres" submitLabel="Meld je aan" solid />
+          <WaitlistForm label="E-mailadres" submitLabel="Inschrijven" solid />
         </div>
       </section>
     </main>

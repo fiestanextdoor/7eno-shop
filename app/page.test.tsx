@@ -68,7 +68,7 @@ describe('home', () => {
     render(await HomePage())
     const usps = screen.getByRole('region', { name: 'Onze beloftes' })
     expect(within(usps).getAllByRole('listitem')).toHaveLength(4)
-    expect(usps).toHaveTextContent('Vanaf €75, anders €4,95')
+    expect(usps).toHaveTextContent('Gratis verzending vanaf €75')
   })
 
   it('is the shop: the menu item lands on the section, which first shows only the two hoodies', async () => {
@@ -84,7 +84,7 @@ describe('home', () => {
     render(await HomePage())
     fireEvent.click(screen.getByRole('button', { name: 'Kies de Oversized hoodie' }))
     expect(screen.getByRole('heading', { level: 3, name: 'Oversized hoodie' })).toHaveFocus()
-    expect(screen.getByText('Ruim en laag op de schouder. Voor wie groot wil vallen.')).toBeInTheDocument()
+    expect(screen.getByText('Oversized fit. Valt ruim, met een lage schouder.')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Oversized hoodie in Pistachio' })).toBeInTheDocument()
     const colours = within(screen.getByRole('radiogroup', { name: 'Kleur' })).getAllByRole('radio')
     expect(colours.map((c) => c.getAttribute('aria-label'))).toEqual(['Pistachio', 'Rose Red', 'Mocha', 'Obsidian'])
@@ -108,7 +108,7 @@ describe('home', () => {
   it('offers the alert instead of sizes while a colour is not in the shop', async () => {
     render(await HomePage())
     fireEvent.click(screen.getByRole('button', { name: 'Kies de Relaxed hoodie' }))
-    expect(screen.getByText('Binnenkort te koop')).toBeInTheDocument()
+    expect(screen.getByText('Binnenkort beschikbaar')).toBeInTheDocument()
     expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /winkelmand|maat/i })).toBeNull()
   })
@@ -121,13 +121,13 @@ describe('home', () => {
     expect(screen.getByRole('link', { name: 'Maattabel' })).toHaveAttribute('href', '/size-guide')
     fireEvent.click(screen.getByRole('radio', { name: 'Mocha' }))
     // A new colour is another product: no size is carried over, and none is chosen yet.
-    const add = screen.getByRole('button', { name: 'Kies eerst een maat' })
+    const add = screen.getByRole('button', { name: 'Kies je maat' })
     expect(add).toBeDisabled()
     expect(useCartStore.getState().items).toHaveLength(0)
     fireEvent.click(screen.getByRole('button', { name: 'M' }))
     expect(screen.getByRole('button', { name: 'M' })).toHaveAttribute('aria-pressed', 'true')
-    fireEvent.click(screen.getByRole('button', { name: 'In winkelmand · M' }))
-    expect(screen.getByRole('button', { name: 'Toegevoegd ✓' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Voeg toe aan winkelwagen · M' }))
+    expect(screen.getByRole('button', { name: 'Toegevoegd aan winkelwagen' })).toBeInTheDocument()
     expect(useCartStore.getState().isCartOpen).toBe(true)
     expect(useCartStore.getState().items).toEqual([
       expect.objectContaining({
@@ -151,7 +151,7 @@ describe('home', () => {
     expect(screen.getByRole('button', { name: 'L' })).toHaveAttribute('aria-pressed', 'false')
     fireEvent.click(screen.getByRole('button', { name: 'L' }))
     fireEvent.click(screen.getByRole('radio', { name: 'Relaxed' }))
-    expect(screen.getByRole('button', { name: 'Kies eerst een maat' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Kies je maat' })).toBeDisabled()
   })
 
   it('tells the campaign and the myth, each with the way back to the shop or its three cards', async () => {
@@ -167,9 +167,9 @@ describe('home', () => {
   it('signs members up through the waitlist form', async () => {
     render(await HomePage())
     const members = screen.getByRole('region', { name: 'Betreed de Olympus' })
-    expect(members).toHaveTextContent('Word 7ONE. Leden horen het eerst als een nieuwe editie live gaat. Geen spam, alleen drops.')
+    expect(members).toHaveTextContent('Word 7ONE. Schrijf je in en hoor als eerste wanneer een nieuwe drop live gaat.')
     expect(within(members).getByLabelText('E-mailadres')).toHaveAttribute('type', 'email')
-    expect(within(members).getByRole('button', { name: 'Meld je aan' })).toBeInTheDocument()
+    expect(within(members).getByRole('button', { name: 'Inschrijven' })).toBeInTheDocument()
   })
 
   it('keeps rendering when the shop cannot be reached', async () => {

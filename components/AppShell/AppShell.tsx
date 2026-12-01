@@ -83,7 +83,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className={styles.skipLink}>Naar de inhoud</a>
       <CookieBanner />
       <div className={styles.chrome}>
-        <p className={styles.announce} lang="nl">Gratis verzending vanaf €{FREE_SHIPPING_THRESHOLD} · 14 dagen retour · Editie 02 is live</p>
+        <p className={styles.announce} lang="nl">Gratis verzending vanaf €{FREE_SHIPPING_THRESHOLD} · 14 dagen retourneren</p>
         <SiteHeader
           nav={MAIN_NAV}
           cartCount={cartCount}

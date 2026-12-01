@@ -130,10 +130,10 @@ function BuyColumn({ fit, colour, colourIndex, nameRef, onColour, fits, onFit }:
   }
 
   const cartLabel = purchase.added
-    ? 'Toegevoegd ✓'
+    ? 'Toegevoegd aan winkelwagen'
     : purchase.needsSize
-      ? 'Kies eerst een maat'
-      : sizeLabel ? `In winkelmand · ${sizeLabel}` : 'In winkelmand'
+      ? 'Kies je maat'
+      : sizeLabel ? `Voeg toe aan winkelwagen · ${sizeLabel}` : 'Voeg toe aan winkelwagen'
 
   return (
     <div className={styles.buy}>
@@ -196,7 +196,7 @@ function BuyColumn({ fit, colour, colourIndex, nameRef, onColour, fits, onFit }:
         </>
       ) : (
         <div className={styles.group}>
-          <p className={styles.label}>Binnenkort te koop</p>
+          <p className={styles.label}>Binnenkort beschikbaar</p>
           <WaitlistForm dropId="olympn-sport" />
         </div>
       )}

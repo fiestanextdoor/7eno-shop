@@ -170,18 +170,13 @@
 
 .usp {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
   width: 240px;
 }
 
 .uspIcon {
   flex: none;
-}
-
-.uspLine {
-  margin-top: var(--s-1);
-  font-size: var(--fs-small);
 }
 
 /* Kies je fit */
