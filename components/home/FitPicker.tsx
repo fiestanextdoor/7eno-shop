@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -45,71 +45,59 @@ function withTransition(update: () => void) {
 }
 
 /**
- * "Kies je fit": first the two hoodies side by side, nothing else. Choosing
- * one swaps the pair for that hoodie with its colours, sizes and the button
- * that puts it in the cart.
+ * "Kies je fit" as a product explainer: the hoodie in the middle, a card on
+ * the left that says what it is (the two fits as its tabs, then the colours)
+ * and a card on the right where it is bought. A thin line ties each card to
+ * the hoodie.
  */
 export default function FitPicker({ fits }: { fits: Fit[] }) {
-  const [chosenId, setChosenId] = useState<string | null>(null)
+  const [fitId, setFitId] = useState(fits[0].id)
   const [colourOf, setColourOf] = useState<Record<string, number>>({})
-  const nameRef = useRef<HTMLHeadingElement>(null)
-  const fit = fits.find((f) => f.id === chosenId) ?? null
-
-  // The button that was pressed is gone after choosing: hand the focus to the hoodie's name.
-  useEffect(() => {
-    if (chosenId) nameRef.current?.focus()
-  }, [chosenId])
-
-  if (!fit) {
-    return (
-      <div className={styles.choose}>
-        {fits.map((f, i) => (
-          <button key={f.id} type="button" className={styles.pick} onClick={() => withTransition(() => setChosenId(f.id))} aria-label={`Kies de ${f.name}`}>
-            <span className={styles.bob} data-second={i === 1 ? 'true' : undefined} style={{ viewTransitionName: `fit-${f.id}` }}>
-              <Image src={f.colours[colourOf[f.id] ?? 0].src} alt="" width={1000} height={1000} sizes="(min-width: 1000px) 456px, 46vw" className={styles.cutout} />
-            </span>
-          </button>
-        ))}
-      </div>
-    )
-  }
-
+  const fit = fits.find((f) => f.id === fitId) ?? fits[0]
   const index = colourOf[fit.id] ?? 0
   const colour = fit.colours[index]
 
   return (
-    <div className={styles.detail}>
+    <div className={styles.explainer}>
+      <div className={styles.left}>
+        <div className={`${styles.card} ${styles.info}`}>
+          {/* The two fits are the tabs of the card. */}
+          <div role="radiogroup" aria-label="Fit" className={styles.tabs}>
+            {fits.map((f) => (
+              <button key={f.id} type="button" role="radio" aria-checked={f.id === fit.id} className={styles.tab} onClick={() => f.id !== fit.id && withTransition(() => setFitId(f.id))}>
+                {f.short}
+              </button>
+            ))}
+          </div>
+          <h3 className={styles.name}>{fit.name}</h3>
+          <p className={styles.colourLine}>{fit.colours.map((c) => c.name).join(' / ')}</p>
+          <p className={styles.lead}>{fit.lead}</p>
+        </div>
+        <div className={`${styles.card} ${styles.colours}`}>
+          <p className={styles.label}>Kleur · {colour.name}</p>
+          <div role="radiogroup" aria-label="Kleur" className={styles.swatches}>
+            {fit.colours.map((c, i) => (
+              <button key={c.name} type="button" role="radio" aria-checked={i === index} aria-label={c.name} className={styles.swatch} onClick={() => withTransition(() => setColourOf({ ...colourOf, [fit.id]: i }))}>
+                <span className={styles.chip} style={{ background: c.swatch }} />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
       <div className={styles.stage}>
-        <span className={styles.bob} style={{ viewTransitionName: `fit-${fit.id}` }}>
-          <Image src={colour.src} alt={`${fit.name} in ${colour.name}`} width={1000} height={1000} sizes="(min-width: 761px) 480px, 88vw" className={styles.cutout} />
+        <span className={styles.bob} style={{ viewTransitionName: 'fit-hoodie' }}>
+          <Image src={colour.src} alt={`${fit.name} in ${colour.name}`} width={1000} height={1000} sizes="(min-width: 1000px) 520px, 88vw" className={styles.cutout} />
         </span>
       </div>
+
       {/* Keyed on fit and colour: each colour is its own product, so its sizes and the chosen size start clean. */}
-      <BuyColumn
-        key={`${fit.id}-${colour.name}`}
-        fit={fit}
-        colour={colour}
-        colourIndex={index}
-        nameRef={nameRef}
-        onColour={(i) => withTransition(() => setColourOf({ ...colourOf, [fit.id]: i }))}
-        fits={fits}
-        onFit={(id) => withTransition(() => setChosenId(id))}
-      />
+      <BuyCard key={`${fit.id}-${colour.name}`} fit={fit} colour={colour} />
     </div>
   )
 }
 
-interface BuyColumnProps {
-  fit: Fit
-  colour: FitColour
-  colourIndex: number
-  nameRef: React.RefObject<HTMLHeadingElement | null>
-  onColour(index: number): void
-  fits: Fit[]
-  onFit(id: string): void
-}
-
-function BuyColumn({ fit, colour, colourIndex, nameRef, onColour, fits, onFit }: BuyColumnProps) {
+function BuyCard({ fit, colour }: { fit: Fit; colour: FitColour }) {
   const buy = colour.buy ?? null
   const openCart = useCartStore((s) => s.openCart)
   // The product page's own buy state. A colour that is not in the shop yet has no variants and so no sizes.
@@ -136,39 +124,13 @@ function BuyColumn({ fit, colour, colourIndex, nameRef, onColour, fits, onFit }:
       : sizeLabel ? `Voeg toe aan winkelwagen · ${sizeLabel}` : 'Voeg toe aan winkelwagen'
 
   return (
-    <div className={styles.buy}>
-      {/* The other fit is one press away, top right of the block. */}
-      <div role="radiogroup" aria-label="Fit" className={styles.fitSwitch}>
-        {fits.map((f) => (
-          <button key={f.id} type="button" role="radio" aria-checked={f.id === fit.id} className={styles.fitOption} onClick={() => f.id !== fit.id && onFit(f.id)}>
-            {f.short}
-          </button>
-        ))}
-      </div>
-      <div className={styles.head}>
-        <h3 ref={nameRef} tabIndex={-1} className={styles.name}>{fit.name}</h3>
-        {buy && purchase.price && <p className={styles.price}>{purchase.price}</p>}
-      </div>
-      <p className={styles.lead}>{fit.lead}</p>
-
-      <div className={styles.group}>
-        <p className={styles.label}>Kleur · {colour.name}</p>
-        <div role="radiogroup" aria-label="Kleur" className={styles.swatches}>
-          {fit.colours.map((c, i) => (
-            <button key={c.name} type="button" role="radio" aria-checked={i === colourIndex} aria-label={c.name} className={styles.swatch} onClick={() => onColour(i)}>
-              <span className={styles.chip} style={{ background: c.swatch }} />
-            </button>
-          ))}
-        </div>
-      </div>
-
+    <div className={`${styles.card} ${styles.buy}`}>
       {buy ? (
         <>
           <div className={styles.group}>
             <div className={styles.sizeHead}>
               <p className={styles.label}>Maat</p>
-              {/* shortcut: a link to the size guide page, not the dialog; the dialog needs the Printful table per product, load it here once the hoodies are in the shop. */}
-              <Link href="/size-guide" className={styles.guide}>Maattabel</Link>
+              {purchase.price && <p className={styles.price}>{purchase.price}</p>}
             </div>
             <div className={styles.sizes}>
               {purchase.sizes.map((size) => (
@@ -185,6 +147,8 @@ function BuyColumn({ fit, colour, colourIndex, nameRef, onColour, fits, onFit }:
                 </button>
               ))}
             </div>
+            {/* shortcut: a link to the size guide page, not the dialog; the dialog needs the Printful table per product, load it here once the hoodies are in the shop. */}
+            <Link href="/size-guide" className={styles.guide}>Maattabel</Link>
           </div>
           {purchase.selectionSoldOut ? (
             <Link href={buy.href} className={styles.guide}>Uitverkocht. Meld je aan op de productpagina.</Link>

@@ -17,11 +17,19 @@ Wat die versie is, gemeten op 1568 bij 765:
 - **Onderin de hero:** de vier beloftes op één rij met een icoon (gratis verzending vanaf €75, 14 dagen retourneren, veilig betalen, op bestelling gemaakt), op een vervaagde strook van de foto.
 - **Daarna:** "Kies je fit" op Maritime navy met het label "Editie 02 · OLYMPN Sport", de kop in Ultra en de twee hoodies naast elkaar als packshot met harde schaduw; dan de campagne "Divine Authority." op crimson met het patroon, de mythe en de 7ONE-band.
 
-Drie correcties van Joep op die versie:
+Correcties van Joep op die versie:
 
 1. **Het woordmerk achter het model was verkeerd.** Het was getypte tekst in Ultra, crimson met een zwarte rand: een andere 7 en een andere kleur dan het logo. Het moet hetzelfde woordmerk zijn als in het midden van de header: het Varsity-woordmerk met de bliksem-7, cream letters, rand en harde schaduw. Verwerkt: de hero gebruikt nu hetzelfde bestand als de header (`WORDMARK.varsity`).
 2. **De achtergrond was een beetje vreemd.** De tempelfoto was een toeristisch kiekje (hekpaaltjes, een verbodsbord) en stond van opzij, terwijl het model van bovenaf gefotografeerd is: twee perspectieven in één beeld. Vervangen door een onweerswolk met strijklicht, zonder horizon (`public/brand/hero-wolken.webp`, foto Mila Young, CC0, Wikimedia Commons "Cloudy sky 1 (Unsplash)"). Regel voor een volgende achtergrond: geen horizon en geen gebouwen, zodat het perspectief van het model nergens mee botst; donker bovenin en onderin, zodat de header en de beloftes leesbaar blijven; warm licht, dat past bij cream en bij de Dune-hoodie.
 3. **"Op bestelling gemaakt" is geen USP.** De vier beloftes onderin de hero zijn nu: Gratis verzending vanaf €75, 14 dagen retourneren, Betaal met iDEAL, Track & trace bij elke bestelling. Alle vier zijn feiten uit de FAQ. Echte product-USP's (stofgewicht, borduursel, pasvorm) ontbreken nog omdat die gegevens niet in de repo staan; zodra Joep ze aanlevert vervangen ze de zwakste twee.
+
+4. **"Kies je fit" in de opzet van Superpower Labs** (zie 4.7). De oude kiezer liet eerst twee zwevende hoodies zien en wisselde na een klik naar een koopkolom. Nu staat de hoodie in het midden met aan weerszijden een lichte kaart op de navy band, elk met een dunne lijn naar de hoodie:
+   - **Links, kaart 1:** de twee fits als tabs (Oversized, Relaxed), de naam in Ultra, de vier kleurnamen op één regel gescheiden door schuine strepen, en de zin over de pasvorm.
+   - **Links, kaart 2 (smal, eronder):** "Kleur · naam" met de vier kleurvakjes. Kiezen wisselt de hoodie.
+   - **Midden:** de packshot met harde schaduw.
+   - **Rechts:** maat en prijs, de maten, de link naar de maattabel en de knop. Is een kleur nog niet te koop, dan "Binnenkort beschikbaar" met het e-mailveld.
+   - Raster vanaf 1000 px: 340 px, vrije ruimte, 340 px. Op een telefoon onder elkaar: hoodie, kaarten links, koopkaart.
+   - Bestanden: `components/home/FitPicker.tsx` en `FitPicker.module.css`.
 
 **Hoe de rest van dit document zich hiertoe verhoudt:** hoofdstuk 2 (huisstijl) en hoofdstuk 4 (webshops) blijven gelden. Hoofdstuk 3 (UNBORDERED) deelt het kernidee met de gekozen versie: woordmerk groot, model ervoor. Hoofdstuk 6 beschrijft een verdergaande posterversie daarvan en is een studie, geen opdracht; onderdelen eruit worden alleen overgenomen als Joep erom vraagt. Hoofdstuk 8 (fotobriefing) blijft bruikbaar voor de beelden die nog ontbreken.
 

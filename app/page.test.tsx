@@ -71,19 +71,20 @@ describe('home', () => {
     expect(usps).toHaveTextContent('Gratis verzending vanaf €75')
   })
 
-  it('is the shop: the menu item lands on the section, which first shows only the two hoodies', async () => {
+  it('is the shop: the menu item lands on the section, which opens on the first fit', async () => {
     const { container } = render(await HomePage())
     expect(MAIN_NAV[0]).toMatchObject({ label: 'Shop', href: '/#shop' })
     const shop = container.querySelector<HTMLElement>('#shop')!
     expect(within(shop).getByRole('heading', { level: 2, name: 'Kies je fit' })).toBeInTheDocument()
-    expect(within(shop).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Kies de Oversized hoodie', 'Kies de Relaxed hoodie'])
-    expect(within(shop).queryByRole('heading', { level: 3 })).toBeNull()
+    const fit = within(shop).getByRole('radiogroup', { name: 'Fit' })
+    expect(within(fit).getAllByRole('radio').map((r) => r.textContent)).toEqual(['Oversized', 'Relaxed'])
+    expect(within(fit).getByRole('radio', { name: 'Oversized' })).toHaveAttribute('aria-checked', 'true')
+    expect(within(shop).getByRole('heading', { level: 3, name: 'Oversized hoodie' })).toBeInTheDocument()
   })
 
   it('shows the chosen fit with its colours, and swaps the picture on a colour', async () => {
     render(await HomePage())
-    fireEvent.click(screen.getByRole('button', { name: 'Kies de Oversized hoodie' }))
-    expect(screen.getByRole('heading', { level: 3, name: 'Oversized hoodie' })).toHaveFocus()
+    expect(screen.getByRole('heading', { level: 3, name: 'Oversized hoodie' })).toBeInTheDocument()
     expect(screen.getByText('Oversized fit. Valt ruim, met een lage schouder.')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Oversized hoodie in Pistachio' })).toBeInTheDocument()
     const colours = within(screen.getByRole('radiogroup', { name: 'Kleur' })).getAllByRole('radio')
@@ -96,7 +97,6 @@ describe('home', () => {
 
   it('switches straight to the other fit', async () => {
     render(await HomePage())
-    fireEvent.click(screen.getByRole('button', { name: 'Kies de Oversized hoodie' }))
     const fit = screen.getByRole('radiogroup', { name: 'Fit' })
     expect(within(fit).getByRole('radio', { name: 'Oversized' })).toHaveAttribute('aria-checked', 'true')
     fireEvent.click(within(fit).getByRole('radio', { name: 'Relaxed' }))
@@ -107,7 +107,7 @@ describe('home', () => {
 
   it('offers the alert instead of sizes while a colour is not in the shop', async () => {
     render(await HomePage())
-    fireEvent.click(screen.getByRole('button', { name: 'Kies de Relaxed hoodie' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'Relaxed' }))
     expect(screen.getByText('Binnenkort beschikbaar')).toBeInTheDocument()
     expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /winkelmand|maat/i })).toBeNull()
@@ -116,7 +116,6 @@ describe('home', () => {
   it('puts the chosen product, colour and size in the cart and opens the cart', async () => {
     mockGetShopProducts.mockResolvedValue(IN_SHOP)
     render(await HomePage())
-    fireEvent.click(screen.getByRole('button', { name: 'Kies de Oversized hoodie' }))
     expect(screen.getByText('€89,95')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Maattabel' })).toHaveAttribute('href', '/size-guide')
     fireEvent.click(screen.getByRole('radio', { name: 'Mocha' }))
@@ -145,7 +144,6 @@ describe('home', () => {
   it('drops the chosen size when the colour or the fit changes', async () => {
     mockGetShopProducts.mockResolvedValue(IN_SHOP)
     render(await HomePage())
-    fireEvent.click(screen.getByRole('button', { name: 'Kies de Oversized hoodie' }))
     fireEvent.click(screen.getByRole('button', { name: 'L' }))
     fireEvent.click(screen.getByRole('radio', { name: 'Mocha' }))
     expect(screen.getByRole('button', { name: 'L' })).toHaveAttribute('aria-pressed', 'false')
@@ -176,6 +174,6 @@ describe('home', () => {
     jest.spyOn(console, 'error').mockImplementation(() => undefined)
     mockGetShopProducts.mockRejectedValue(new Error('offline'))
     render(await HomePage())
-    expect(screen.getByRole('button', { name: 'Kies de Relaxed hoodie' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Relaxed' })).toBeInTheDocument()
   })
 })

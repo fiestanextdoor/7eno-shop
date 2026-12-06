@@ -1,30 +1,93 @@
-/* The two hoodies as floating cut-outs on the navy band, each on the hard
-   shadow the logo carries. Sizes follow the height of the screen, so the band
-   stays one screen on a laptop. */
-.choose {
+/* "Kies je fit" as a product explainer on the navy band: the hoodie in the
+   middle, a light card on either side, a thin line from each card to the
+   hoodie. On a phone the three stack: hoodie, what it is, buy. */
+.explainer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+/* A card is a light island on the dark band, so the accent goes back to crimson on it. */
+.card {
+  --c-live: var(--c-brand);
+  --c-on-live: var(--c-cream);
+  --c-accent-ink: var(--c-brand);
+  --c-focus: var(--c-text);
+  position: relative;
+  width: 100%;
+  padding: var(--s-5);
+  border-radius: var(--r-ui);
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-top: 0;
+}
+
+.colours {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  width: auto;
+  padding: var(--s-2) var(--s-4);
+}
+
+/* The two fits as the tabs along the top edge of the card. */
+.tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-4);
-  width: 100%;
-  max-width: min(960px, calc((100svh - var(--l-chrome) - 260px) * 2 + 48px));
+  margin: 0 calc(var(--s-5) * -1) var(--s-2);
+  border-bottom: 1px solid var(--c-stone);
 }
 
-.pick {
-  display: block;
-  padding: 0;
+.tab {
+  min-height: 48px;
   border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
   background: none;
-  transition: transform var(--m-base) var(--m-ease);
+  color: var(--c-text-muted);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.pick:hover {
-  transform: scale(1.04);
+.tab[aria-checked='true'] {
+  border-bottom-color: var(--c-brand);
+  color: var(--c-text);
 }
 
-.pick:focus-visible,
+.colourLine {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.lead {
+  font-size: var(--fs-small);
+}
+
 .swatch:focus-visible,
 .size:focus-visible,
-.fitOption:focus-visible,
+.tab:focus-visible,
 .guide:focus-visible {
   outline: 2px solid var(--c-focus);
   outline-offset: 3px;
@@ -56,16 +119,9 @@
   filter: drop-shadow(12px 12px 0 var(--c-obsidian));
 }
 
-.detail {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-5);
-  align-items: center;
-  width: 100%;
-  max-width: 1040px;
-}
-
 .stage {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
 }
@@ -90,7 +146,7 @@
 .name {
   font-family: var(--f-display);
   font-weight: 400;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(24px, 2.2vw, 30px);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -101,7 +157,7 @@
 
 .price {
   font-family: var(--f-display);
-  font-size: 28px;
+  font-size: 22px;
   line-height: 1;
 }
 
@@ -120,9 +176,8 @@
 
 .swatches {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--s-1);
-  margin-left: -8px;
+  margin-right: -8px;
 }
 
 .swatch {
@@ -143,7 +198,7 @@
 }
 
 .swatch[aria-checked='true'] .chip {
-  box-shadow: 0 0 0 2px var(--c-inverse-bg), 0 0 0 4px currentColor;
+  box-shadow: 0 0 0 2px var(--c-bg), 0 0 0 4px currentColor;
 }
 
 .sizeHead {
@@ -176,8 +231,8 @@
 }
 
 .size[aria-pressed='true'] {
-  background: var(--c-inverse-text);
-  color: var(--c-inverse-bg);
+  background: var(--c-text);
+  color: var(--c-bg);
 }
 
 .size[data-sold-out] {
@@ -188,35 +243,6 @@
   width: 100%;
 }
 
-/* Two halves of one control; the chosen fit is the filled half. */
-.fitSwitch {
-  align-self: flex-end;
-  display: inline-flex;
-  padding: 3px;
-  border: 1px solid currentColor;
-  border-radius: var(--r-ui);
-}
-
-.fitOption {
-  min-width: 108px;
-  min-height: 44px;
-  padding: 0 var(--s-4);
-  border: 0;
-  border-radius: calc(var(--r-ui) - 2px);
-  background: none;
-  color: inherit;
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: background-color var(--m-base) var(--m-ease), color var(--m-base) var(--m-ease);
-}
-
-.fitOption[aria-checked='true'] {
-  background: var(--c-inverse-text);
-  color: var(--c-inverse-bg);
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -225,14 +251,35 @@
   clip-path: inset(50%);
 }
 
-@media (min-width: 761px) {
-  .choose {
+@media (min-width: 1000px) {
+  .explainer {
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr) minmax(260px, 340px);
     gap: var(--s-7);
   }
 
-  .detail {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: var(--s-7);
+  .left {
+    order: -1;
+  }
+
+  /* The line from each card to the hoodie, under the picture. */
+  .info::after,
+  .buy::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(var(--s-7) + 56px);
+    height: 1px;
+    background: var(--c-inverse-text);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .info::after {
+    left: 100%;
+  }
+
+  .buy::before {
+    right: 100%;
   }
 }
 
