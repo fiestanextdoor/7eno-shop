@@ -66,8 +66,8 @@ export const APP_ICONS: BrandIcon[] = [
 export const OLYMPN_SPORT_WORDMARK: BrandImage = { src: '/brand/olympn-sport-wordmark-orange.png', width: 1600, height: 519 }
 export const OLYMPN_BADGE: BrandImage = { src: '/brand/olympn-badge-orange.png', width: 800, height: 238 }
 export const SOMETHING_IS_COMING: BrandImage = { src: '/brand/something-is-coming.webp', width: 1080, height: 1080 }
-/** Behind the home page's hero: the Temple of Poseidon at Cape Sounion. Photo by George E. Koronaios, CC0 (Wikimedia Commons, "The Temple of Poseidon at Sounion on June 9, 2018"). */
-export const HERO_GROUND: BrandImage = { src: '/brand/hero-griekenland.webp', width: 2400, height: 1600 }
+/** Behind the home page's hero: a storm cloud lit from the side, no horizon, so it sits with a model shot from above. Photo by Mila Young, CC0 (Wikimedia Commons, "Cloudy sky 1 (Unsplash)"). */
+export const HERO_GROUND: BrandImage = { src: '/brand/hero-wolken.webp', width: 2400, height: 1350 }
 export const MODEL_DUNE: BrandImage = { src: '/brand/model-dune.webp', width: 1176, height: 1529 }
 /** Square 7ENO tile (Varsity wordmark on crimson): the schema.org organisation logo. */
 export const SEVENO_TILE: BrandImage = generatedImage('7eno-tile.png')
