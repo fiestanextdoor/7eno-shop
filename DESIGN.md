@@ -192,7 +192,18 @@ Les: hetzelfde idee als de pin (woord en figuur delen de ruimte), bewezen in een
 
 Les: twee keuzes naast elkaar is een volwaardig scherm. Dat is precies de situatie van 7ENO met twee hoodies.
 
-### 4.7 Wat alle winkels gemeen hebben
+### 4.7 Mobbin (gezocht op 6 december 2026)
+
+- **Superpower Labs** (https://mobbin.com/sites/sections/57a1e1f4-c526-4fcf-be1d-6ec3bbec1753 en https://mobbin.com/sites/sections/2f1c22cc-9959-4bbf-83ef-7f892258a79d). De meest verwante site: één hoodie in twee kleuren. Lichtgrijze vlakke grond. Eén staande foto in het midden (x 34% tot x 66%, y 9% tot y 79%, licht afgeronde hoeken) met de kop in een schrijfmachineletter over twee regels die van links half over de foto loopt. Header: logo midden, rechts alleen twee knoppen tussen blokhaken ("[Join]", "[Buy hoodie]"), geen menu. Rechts van de foto de twee kleuren als kleine packshots, elk in vier hoekjes. Linksonder drie regels over het product, rechtsonder drie regels met cijfers onder elkaar uitgelijnd: "100% biodegradable, 100% organic cotton, 0% toxins".
+  Les: de USP's zijn productfeiten met een getal, geen servicebeloftes. En de kleuren staan als packshot al in de hero.
+- **Rains** (https://mobbin.com/sites/sections/931e92d8-7b4a-4a76-bed3-f7464c339ffc). Foto van rand tot rand met daaroverheen het woord in één regel over de volle breedte (x 1% tot x 98%), half doorzichtig grijs. Eén regel tekst en één kleine pilknop linksonder het woord.
+  Les: een woord over de volle breedte werkt ook óp een foto, mits de foto rustig en donker is.
+- **Runway, Physical Matter** (https://mobbin.com/sites/sections/1fcb7257-0639-4121-b5c3-74491b005663). Lichtgrijs vlak met het woord in twee regels als reliëf, toon-op-toon met alleen een schaduw. Linksonder een wit kaartje met plaats, jaartal en twee regels uitleg.
+  Les: toon-op-toon met schaduw, hetzelfde idee als het logo van 7ENO.
+
+Bruikbaar voor de gekozen richting (hoofdstuk 0): de beloftes onderin de hero als productfeiten met getal zodra die bekend zijn (stofgewicht, borduursel, editie), en de twee hoodies als kleine packshots in de hero met een sprong naar "Kies je fit".
+
+### 4.8 Wat alle winkels gemeen hebben
 
 - Foto van rand tot rand, naad van 0 tot 2 px, geen kaarten en geen afgeronde hoeken op beeld.
 - Header doorzichtig over de hero, woordmerk klein.
