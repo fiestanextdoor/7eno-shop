@@ -49,16 +49,12 @@
   align-items: center;
   justify-content: center;
   padding-top: var(--l-nav);
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-size: clamp(130px, min(25vw, 44svh), 400px);
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  color: var(--c-brand);
-  -webkit-text-stroke: 7px var(--c-obsidian);
-  paint-order: stroke fill;
-  text-shadow: 16px 16px 0 var(--c-obsidian);
+}
+
+/* The wordmark file carries its own outline and shadow, so nothing is drawn here. */
+.wordmark img {
+  width: clamp(300px, min(58vw, 101svh), 920px);
+  height: auto;
 }
 
 .model {

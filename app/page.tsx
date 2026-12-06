@@ -4,7 +4,7 @@ import FitPicker, { type Fit } from '@/components/home/FitPicker'
 import { buttonClasses } from '@/components/ui/Button/Button'
 import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
 import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
-import { HERO_GROUND, MODEL_DUNE } from '@/lib/brand'
+import { HERO_GROUND, MODEL_DUNE, WORDMARK } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs } from '@/lib/drops'
 import { MEMBERS_NAME } from '@/lib/members'
@@ -146,11 +146,17 @@ export default async function HomePage() {
       <div className={styles.first}>
       <Image src={HERO_GROUND.src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className={styles.ground} />
       <section className={styles.hero} data-overlay-hero aria-label="Editie 02, OLYMPN Sport">
-        {/* The logo as the page's heading: the letters with the outline and hard shadow of the wordmark, landing one by one. */}
-        <h1 className={styles.wordmark} aria-label="7ENO">
-          {[...'7ENO'].map((letter, i) => (
-            <span key={letter} aria-hidden="true" className={styles.letter} style={{ animationDelay: `${i * 80}ms` }}>{letter}</span>
-          ))}
+        {/* The logo as the page's heading: the same wordmark file as the one in the header, large behind the model. */}
+        <h1 className={styles.wordmark}>
+          <Image
+            src={WORDMARK.varsity.src}
+            alt="7ENO"
+            width={WORDMARK.varsity.width}
+            height={WORDMARK.varsity.height}
+            sizes="(min-width: 761px) 60vw, 92vw"
+            loading="eager"
+            className={styles.letter}
+          />
         </h1>
         <Image
           src={MODEL_DUNE.src}
