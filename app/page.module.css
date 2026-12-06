@@ -24,7 +24,8 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--c-hero-ground);
+  /* A studio backdrop: one lamp above the middle, the corners falling into shade. */
+  background: radial-gradient(ellipse 62% 78% at 50% 44%, var(--c-hero-light) 0%, var(--c-hero-ground) 46%, var(--c-hero-shade) 100%);
 }
 
 .hero {
@@ -63,6 +64,22 @@
   object-fit: contain;
   object-position: center bottom;
   transform: translateX(-50%);
+  /* The lamp throws his shadow on the floor and across the wordmark behind him. */
+  filter: drop-shadow(22px 34px 38px rgb(0 0 0 / 0.5));
+}
+
+/* The dark patch on the floor where he stands. */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -3%;
+  z-index: 1;
+  width: min(34%, 520px);
+  height: 12%;
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 70%);
+  transform: translateX(-42%);
+  pointer-events: none;
 }
 
 .heroButtons {

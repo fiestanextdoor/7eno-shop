@@ -28,6 +28,9 @@
   --c-obsidian: #141414;
   /* The flat grey behind the home page's hero: dark enough for cream text, light enough to show the logo's black outline and shadow. */
   --c-hero-ground: #8C8C8A;
+  /* The same grey under the studio lamp and in the unlit corners. */
+  --c-hero-light: #B4B4B1;
+  --c-hero-shade: #4A4A49;
   --c-inverse-bg: #1F3550;
   --c-inverse-text: #F2F0EA;
   --c-success: #3E5A2E;
