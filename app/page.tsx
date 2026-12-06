@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import FitPicker, { type Fit } from '@/components/home/FitPicker'
+import Link from 'next/link'
 import { buttonClasses } from '@/components/ui/Button/Button'
 import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
 import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
@@ -11,7 +11,7 @@ import { MEMBERS_NAME } from '@/lib/members'
 import { isPreviewSession } from '@/lib/preview-session'
 import { BRAND, absoluteUrl } from '@/lib/seo'
 import { FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
-import { toTiles, type TileProduct } from '@/lib/tiles'
+import { toTiles } from '@/lib/tiles'
 import styles from './page.module.css'
 
 const HOME_DESCRIPTION = `7ENO (spreek uit: Zeno) is het kledinglabel van ${BRAND.parent} uit ${BRAND.address.city}. Gratis verzending vanaf €${FREE_SHIPPING_THRESHOLD} en 14 dagen retourneren.`
@@ -50,6 +50,7 @@ const FITS = [
     name: 'Oversized hoodie',
     short: 'Oversized',
     lead: 'Oversized fit. Valt ruim, met een lage schouder.',
+    brief: 'Eén model, begin 20, in de Oversized hoodie in Pistachio. Van heup tot hoofd, recht van voren, handen in de buidelzak, capuchon af. Vlakke lichtgrijze studio-achtergrond, hard licht van links. Staand 4:5.',
     colours: [
       { name: 'Pistachio', src: '/drops/olympn-sport/pistachio.webp', swatch: 'var(--c-swatch-pistachio)' },
       { name: 'Rose Red', src: '/drops/olympn-sport/rose-red.webp', swatch: 'var(--c-swatch-rose-red)' },
@@ -63,6 +64,7 @@ const FITS = [
     name: 'Relaxed hoodie',
     short: 'Relaxed',
     lead: 'Relaxed fit. Valt iets ruimer dan normaal.',
+    brief: 'Hetzelfde model in de Relaxed hoodie in Dune. Van heup tot hoofd, driekwart gedraaid, één hand aan de capuchon. Zelfde studio-achtergrond en hetzelfde licht als de Oversized. Staand 4:5.',
     colours: [
       { name: 'Dune', src: '/drops/olympn-sport/dune.webp', swatch: 'var(--c-swatch-dune)' },
       { name: 'Maritime', src: '/drops/olympn-sport/maritime.webp', swatch: 'var(--c-swatch-maritime)' },
@@ -126,18 +128,13 @@ export default async function HomePage() {
   }
 
   const tiles = await toTiles(products.filter((p) => p.drop.id === 'olympn-sport'), now, products)
-  const inShop = (piece: string, colour: string): TileProduct | undefined =>
-    tiles.find((tile) => tile.name.includes(piece) && tile.name.toLowerCase().includes(colour.toLowerCase()))
-  const fits: Fit[] = FITS.map(({ match, ...fit }) => ({
-    ...fit,
-    colours: fit.colours.map((colour) => {
-      const tile = inShop(match, colour.name)
-      return {
-        ...colour,
-        buy: tile?.quick ? { productName: tile.name, href: tile.href, image: tile.image, quick: tile.quick } : null,
-      }
-    }),
-  }))
+  // A colour is its own product page. The card leads to the first colour that is in the shop, and to the drop until one is.
+  const cards = FITS.map((fit) => {
+    const tile = fit.colours
+      .map((colour) => tiles.find((t) => t.name.includes(fit.match) && t.name.toLowerCase().includes(colour.name.toLowerCase())))
+      .find(Boolean)
+    return { ...fit, href: tile?.href ?? '/collections/olympn-sport', price: tile?.price ?? null }
+  })
 
   return (
     <main className={styles.page} lang="nl">
@@ -190,9 +187,33 @@ export default async function HomePage() {
           <p className={styles.label}>Editie 02 · OLYMPN Sport</p>
           <h2 id="home-shop-title" className={styles.shopTitle}>Kies je fit</h2>
         </div>
-        <div className={`${styles.shopBody} ${styles.reveal}`}>
-          <FitPicker fits={fits} />
-        </div>
+        <ul className={styles.products}>
+          {cards.map((card) => (
+            <li key={card.id} className={styles.product}>
+              <Link href={card.href} className={styles.productLink}>
+                <div className={styles.productPhoto}>
+                  {/* The model picture is still to be made: until then the card says what it has to be. */}
+                  <div className={`${styles.slot} ${styles.productSlot}`}>
+                    <p className={styles.slotLabel}>Modelfoto · nog te maken · staand 4:5</p>
+                    <p className={styles.slotNote}>{card.brief}</p>
+                  </div>
+                  {/* On hover the hoodie itself, the way a shop swaps the model for the product. */}
+                  <Image src={card.colours[0].src} alt="" width={1000} height={1000} sizes="(min-width: 761px) 40vw, 92vw" className={styles.productPack} />
+                </div>
+                <div className={styles.productLine}>
+                  <h3 className={styles.productName}>{card.name}</h3>
+                  <p className={styles.productPrice}>{card.price ?? 'Binnenkort beschikbaar'}</p>
+                </div>
+                <div className={styles.productColours}>
+                  {card.colours.map((colour) => (
+                    <span key={colour.name} className={styles.productChip} style={{ background: colour.swatch }} />
+                  ))}
+                  <span className={styles.label}>{card.colours.map((colour) => colour.name).join(' / ')}</span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="drop" className={styles.campaign} aria-labelledby="home-drop-title">

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import type { ShopProduct } from '@/lib/catalog'
 import { DROPS } from '@/lib/drops'
 import { useCartStore } from '@/store/cart'
@@ -71,85 +71,29 @@ describe('home', () => {
     expect(usps).toHaveTextContent('Gratis verzending vanaf €75')
   })
 
-  it('is the shop: the menu item lands on the section, which opens on the first fit', async () => {
+  it('is the shop: two product cards, each with its name, colours and the picture still to be made', async () => {
     const { container } = render(await HomePage())
     expect(MAIN_NAV[0]).toMatchObject({ label: 'Shop', href: '/#shop' })
     const shop = container.querySelector<HTMLElement>('#shop')!
     expect(within(shop).getByRole('heading', { level: 2, name: 'Kies je fit' })).toBeInTheDocument()
-    const fit = within(shop).getByRole('radiogroup', { name: 'Fit' })
-    expect(within(fit).getAllByRole('radio').map((r) => r.textContent)).toEqual(['Oversized', 'Relaxed'])
-    expect(within(fit).getByRole('radio', { name: 'Oversized' })).toHaveAttribute('aria-checked', 'true')
-    expect(within(shop).getByRole('heading', { level: 3, name: 'Oversized hoodie' })).toBeInTheDocument()
+    expect(within(shop).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Oversized hoodie', 'Relaxed hoodie'])
+    expect(within(shop).getAllByText('Modelfoto · nog te maken · staand 4:5')).toHaveLength(2)
+    expect(within(shop).getByText('Pistachio / Rose Red / Mocha / Obsidian')).toBeInTheDocument()
   })
 
-  it('shows the chosen fit with its colours, and swaps the picture on a colour', async () => {
-    render(await HomePage())
-    expect(screen.getByRole('heading', { level: 3, name: 'Oversized hoodie' })).toBeInTheDocument()
-    expect(screen.getByText('Oversized fit. Valt ruim, met een lage schouder.')).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Oversized hoodie in Pistachio' })).toBeInTheDocument()
-    const colours = within(screen.getByRole('radiogroup', { name: 'Kleur' })).getAllByRole('radio')
-    expect(colours.map((c) => c.getAttribute('aria-label'))).toEqual(['Pistachio', 'Rose Red', 'Mocha', 'Obsidian'])
-    fireEvent.click(screen.getByRole('radio', { name: 'Mocha' }))
-    expect(screen.getByRole('img', { name: 'Oversized hoodie in Mocha' })).toBeInTheDocument()
-    expect(screen.getByRole('radio', { name: 'Mocha' })).toHaveAttribute('aria-checked', 'true')
-    expect(screen.getByText('Kleur · Mocha')).toBeInTheDocument()
+  it('leads each card to the drop while its hoodie is not in the shop', async () => {
+    const { container } = render(await HomePage())
+    const links = within(container.querySelector<HTMLElement>('#shop')!).getAllByRole('link')
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/collections/olympn-sport', '/collections/olympn-sport'])
+    expect(within(links[0]).getByText('Binnenkort beschikbaar')).toBeInTheDocument()
   })
 
-  it('switches straight to the other fit', async () => {
-    render(await HomePage())
-    const fit = screen.getByRole('radiogroup', { name: 'Fit' })
-    expect(within(fit).getByRole('radio', { name: 'Oversized' })).toHaveAttribute('aria-checked', 'true')
-    fireEvent.click(within(fit).getByRole('radio', { name: 'Relaxed' }))
-    expect(screen.getByRole('heading', { level: 3, name: 'Relaxed hoodie' })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Relaxed hoodie in Dune' })).toBeInTheDocument()
-    expect(within(screen.getByRole('radiogroup', { name: 'Fit' })).getByRole('radio', { name: 'Relaxed' })).toHaveAttribute('aria-checked', 'true')
-  })
-
-  it('offers the alert instead of sizes while a colour is not in the shop', async () => {
-    render(await HomePage())
-    fireEvent.click(screen.getByRole('radio', { name: 'Relaxed' }))
-    expect(screen.getByText('Binnenkort beschikbaar')).toBeInTheDocument()
-    expect(screen.getByLabelText('Mail mij als de drop opent')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /winkelmand|maat/i })).toBeNull()
-  })
-
-  it('puts the chosen product, colour and size in the cart and opens the cart', async () => {
+  it('leads each card to the product page, with the price, once a colour is in the shop', async () => {
     mockGetShopProducts.mockResolvedValue(IN_SHOP)
-    render(await HomePage())
-    expect(screen.getByText('€89,95')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Maattabel' })).toHaveAttribute('href', '/size-guide')
-    fireEvent.click(screen.getByRole('radio', { name: 'Mocha' }))
-    // A new colour is another product: no size is carried over, and none is chosen yet.
-    const add = screen.getByRole('button', { name: 'Kies je maat' })
-    expect(add).toBeDisabled()
-    expect(useCartStore.getState().items).toHaveLength(0)
-    fireEvent.click(screen.getByRole('button', { name: 'M' }))
-    expect(screen.getByRole('button', { name: 'M' })).toHaveAttribute('aria-pressed', 'true')
-    fireEvent.click(screen.getByRole('button', { name: 'Voeg toe aan winkelwagen · M' }))
-    expect(screen.getByRole('button', { name: 'Toegevoegd aan winkelwagen' })).toBeInTheDocument()
-    expect(useCartStore.getState().isCartOpen).toBe(true)
-    expect(useCartStore.getState().items).toEqual([
-      expect.objectContaining({
-        provider: 'printful',
-        productId: 'olympn-sport-oversized-hoodie-mocha',
-        variantId: 'olympn-sport-oversized-hoodie-mocha-M',
-        productName: 'OLYMPN Sport Oversized Hoodie Mocha',
-        price: '89.95',
-        quantity: 1,
-        imageUrl: '/img/olympn-sport-oversized-hoodie-mocha.png',
-      }),
-    ])
-  })
-
-  it('drops the chosen size when the colour or the fit changes', async () => {
-    mockGetShopProducts.mockResolvedValue(IN_SHOP)
-    render(await HomePage())
-    fireEvent.click(screen.getByRole('button', { name: 'L' }))
-    fireEvent.click(screen.getByRole('radio', { name: 'Mocha' }))
-    expect(screen.getByRole('button', { name: 'L' })).toHaveAttribute('aria-pressed', 'false')
-    fireEvent.click(screen.getByRole('button', { name: 'L' }))
-    fireEvent.click(screen.getByRole('radio', { name: 'Relaxed' }))
-    expect(screen.getByRole('button', { name: 'Kies je maat' })).toBeDisabled()
+    const { container } = render(await HomePage())
+    const links = within(container.querySelector<HTMLElement>('#shop')!).getAllByRole('link')
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/shop/olympn-sport-oversized-hoodie-pistachio', '/shop/olympn-sport-relaxed-hoodie-dune'])
+    expect(within(links[0]).getByText('€89,95')).toBeInTheDocument()
   })
 
   it('tells the campaign and the myth, each with the way back to the shop or its three cards', async () => {
@@ -174,6 +118,6 @@ describe('home', () => {
     jest.spyOn(console, 'error').mockImplementation(() => undefined)
     mockGetShopProducts.mockRejectedValue(new Error('offline'))
     render(await HomePage())
-    expect(screen.getByRole('radio', { name: 'Relaxed' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3, name: 'Relaxed hoodie' })).toBeInTheDocument()
   })
 })
