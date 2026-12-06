@@ -1,20 +1,39 @@
-/* A small square in the bottom right corner, out of the way of the page. */
+/* A cream card in the bottom right corner, on the hard shadow the logo and the
+   buttons carry, so it reads as part of the brand and not as a system notice. */
 .banner {
   position: fixed;
-  right: var(--s-4);
-  bottom: var(--s-4);
+  right: var(--s-5);
+  bottom: var(--s-5);
   z-index: 999;
   display: grid;
-  gap: var(--s-4);
-  width: min(248px, calc(100vw - 2 * var(--s-4)));
-  padding: var(--s-4);
-  background: var(--c-obsidian);
-  color: var(--c-cream);
-  --c-inverse-text: var(--c-cream);
+  gap: var(--s-3);
+  width: min(20rem, calc(100vw - 2 * var(--s-4)));
+  padding: var(--s-5);
+  border: 2px solid var(--c-obsidian);
+  border-radius: var(--r-ui);
+  background: var(--c-cream);
+  color: var(--c-obsidian);
+  box-shadow: 8px 8px 0 var(--c-obsidian);
+  animation: cookie-in 400ms var(--m-ease-out) 600ms both;
+}
+
+@keyframes cookie-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.375rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--c-brand);
 }
 
 .text {
-  flex: 1;
   margin: 0;
   font-family: var(--f-body);
   font-size: var(--fs-small);
@@ -24,18 +43,25 @@
 .policyLink {
   display: inline-block;
   padding-block: var(--s-1);
-  color: var(--c-inverse-text);
+  color: var(--c-brand);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+.policyLink:focus-visible {
+  outline: 2px solid var(--c-obsidian);
+  outline-offset: 2px;
+}
+
+/* Two buttons of the same size: saying no is as easy as saying yes. */
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--s-2);
+  margin-top: var(--s-1);
 }
 
-/* The standard buttons, narrowed to fit two side by side in the square. */
 .actions button {
   min-width: 0;
   padding: 0 var(--s-2);
@@ -43,28 +69,20 @@
   letter-spacing: 0.06em;
 }
 
-.policyLink:focus-visible {
-  outline: 2px solid var(--c-inverse-text);
-  outline-offset: 2px;
-}
-
-/* On a phone the square shrinks so it leaves the page's own button clear. */
+/* On a phone the card spans the screen, clear of the edges. */
 @media (max-width: 480px) {
   .banner {
-    right: var(--s-2);
-    bottom: var(--s-2);
-    gap: var(--s-3);
-    width: 208px;
-    padding: var(--s-3);
+    right: var(--s-3);
+    bottom: var(--s-3);
+    left: var(--s-3);
+    width: auto;
+    padding: var(--s-4);
+    box-shadow: 6px 6px 0 var(--c-obsidian);
   }
+}
 
-  .text {
-    font-size: var(--fs-label);
-    line-height: 1.4;
-  }
-
-  .actions button {
-    min-height: 40px;
-    letter-spacing: 0.02em;
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
   }
 }

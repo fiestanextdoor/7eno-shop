@@ -30,7 +30,8 @@ export default function CookieBanner() {
   if (!visible) return null
 
   return (
-    <div className={styles.banner} role="region" aria-label="Cookies" lang="nl" data-cookie-banner data-ground="dark">
+    <div className={styles.banner} role="region" aria-labelledby="cookie-title" lang="nl" data-cookie-banner>
+      <p id="cookie-title" className={styles.title}>Cookies</p>
       <p className={styles.text}>
         Alleen functionele cookies, zodat je winkelwagen werkt.{' '}
         <Link href="/privacy" className={styles.policyLink}>Privacy</Link>
