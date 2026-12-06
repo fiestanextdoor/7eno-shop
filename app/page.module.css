@@ -1,6 +1,6 @@
-/* Home: the wordmark with the model in front on a plain ground, the two
-   hoodies in a dark band under it, the campaign, the four promises, the shop,
-   the myth and the members band. */
+/* Home, v3: the wordmark with the model in front, the four promises, the two
+   hoodies to choose from, the campaign, the myth and the members band. The
+   first screen starts at the very top: the header lies on its picture. */
 
 .label {
   font-size: var(--fs-label);
@@ -17,11 +17,19 @@
   color: var(--c-accent);
 }
 
-/* The first screen, under the header: the hero and the band with the two hoodies. */
+/* The first screen: the hero fills what the header leaves; on a laptop the
+   four promises share that screen. */
 .first {
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding-top: var(--l-chrome);
+  overflow: hidden;
+  background: var(--c-obsidian);
+}
+
+/* The Greek valley behind the whole first screen. */
+.ground {
+  object-fit: cover;
 }
 
 .hero {
@@ -29,57 +37,37 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: calc(100svh - var(--l-chrome));
+  height: 100svh;
   min-height: 480px;
   overflow: hidden;
-  /* On a phone the buttons get the foot of the hero to themselves; the model stands above them. */
-  --hero-foot: 168px;
 }
 
 .wordmark {
   position: absolute;
-  inset: 104px 0 var(--hero-foot);
+  inset: 0;
   display: flex;
-  /* On a phone the letters stand above the model, whose head rises into them. */
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
+  padding-top: var(--l-nav);
   font-family: var(--f-display);
   font-weight: 400;
-  font-size: min(25vw, 44svh, 400px);
+  font-size: clamp(130px, min(25vw, 44svh), 400px);
   line-height: 0.9;
   letter-spacing: -0.01em;
   white-space: nowrap;
   color: var(--c-brand);
-}
-
-/* The two small lines in the corners of the hero, each on a short rule. */
-.note {
-  position: absolute;
-  z-index: 3;
-  padding-bottom: var(--s-3);
-  border-bottom: 1px solid currentColor;
-  line-height: 1.8;
-  letter-spacing: 0.24em;
-}
-
-.noteStart {
-  top: var(--s-6);
-  left: var(--l-gutter);
-}
-
-.noteEnd {
-  display: none;
-  right: var(--l-gutter);
-  bottom: var(--s-7);
+  -webkit-text-stroke: 7px var(--c-obsidian);
+  paint-order: stroke fill;
+  text-shadow: 16px 16px 0 var(--c-obsidian);
 }
 
 .model {
   position: absolute;
   left: 50%;
-  bottom: var(--hero-foot);
+  bottom: 0;
   z-index: 2;
   width: auto;
-  height: calc(100% - var(--hero-foot) - 104px - min(12vw, 22svh));
+  height: 86%;
   max-width: 92%;
   object-fit: contain;
   object-position: center bottom;
@@ -95,7 +83,7 @@
   width: 100%;
   max-width: var(--l-max);
   margin: 0 auto;
-  padding: var(--s-5) var(--l-gutter);
+  padding: var(--s-7) var(--l-gutter);
 }
 
 /* Load-in: the letters land one by one, the model steps up, the buttons follow. */
@@ -160,69 +148,26 @@
   color: var(--c-text);
 }
 
-/* The two hoodies */
-.fits {
-  background: var(--c-obsidian);
-  color: var(--c-inverse-text);
-}
-
-.fitList {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-5);
-  max-width: var(--l-max);
-  margin: 0 auto;
-  padding: var(--s-5) var(--l-gutter);
-  list-style: none;
-}
-
-.fit {
-  display: flex;
-  align-items: center;
-  gap: var(--s-5);
-}
-
-.fitThumb {
-  flex: none;
-  width: 112px;
-  height: 112px;
-  background: var(--c-ground);
-  object-fit: contain;
-}
-
-.fitName {
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.fitLead {
-  max-width: 28ch;
-  margin: var(--s-2) 0 var(--s-3);
-}
-
-.fitLink {
-  padding-bottom: 2px;
-  border-bottom: 1px solid currentColor;
-  color: inherit;
-  text-decoration: none;
-}
-
-.fitLink:hover {
-  color: var(--c-cream);
-  border-bottom-width: 2px;
-}
-
-.fitLink:focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 3px;
-}
-
 /* The four promises */
+/* On the picture, in cream, with a shade rising behind them. */
 .usps {
-  border-block: 1px solid var(--c-stone);
+  position: relative;
+  z-index: 3;
+  color: var(--c-cream);
+}
+
+/* The picture blurs and darkens behind the promises and clears again above them. */
+.usps::before {
+  content: '';
+  position: absolute;
+  inset: -40px 0 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(20 20 20 / 0.75), rgb(20 20 20 / 0));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to top, #000 45%, transparent);
+  mask-image: linear-gradient(to top, #000 45%, transparent);
+  pointer-events: none;
 }
 
 .uspList {
@@ -300,14 +245,24 @@
   display: flex;
   align-items: center;
   padding: var(--s-7) clamp(24px, 5vw, 96px);
-  background: var(--c-ground);
+  background: var(--c-brand) url('/brand/patroon-varsity.svg') center / cover;
+  color: var(--c-cream);
+}
+
+.card {
+  width: fit-content;
+  max-width: 100%;
+  padding: 32px var(--s-5);
+  border: 2px solid var(--c-obsidian);
+  border-radius: var(--r-ui);
+  background: var(--c-brand);
+  box-shadow: 12px 12px 0 var(--c-obsidian);
 }
 
 .cardTitle {
   margin: var(--s-4) 0 20px;
-  font-size: clamp(44px, 7vw, 112px);
+  font-size: clamp(32px, 4vw, 60px);
   line-height: 0.95;
-  color: var(--c-brand);
 }
 
 .card > p:not(.label) {
@@ -430,35 +385,6 @@
 
 @media (min-width: 761px) {
 
-  .hero {
-    --hero-foot: 0px;
-  }
-
-  .wordmark {
-    inset: 0;
-    align-items: center;
-  }
-
-  .model {
-    height: 86%;
-  }
-
-  .heroButtons {
-    padding-block: var(--s-7);
-  }
-
-  .noteEnd {
-    display: block;
-  }
-
-  .fitList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .fit {
-    justify-content: center;
-  }
-
   .uspList {
     flex-direction: row;
     flex-wrap: wrap;
@@ -475,6 +401,14 @@
     grid-template-columns: minmax(0, 1fr) 440px;
   }
 
+  .card {
+    padding: 32px 36px;
+  }
+
+  .cardTitle {
+    font-size: clamp(36px, 4vw, 60px);
+  }
+
   .campaignSlot {
     min-height: 0;
     overflow: hidden;
@@ -489,18 +423,31 @@
   }
 }
 
-/* Laptop and wider: the hero and the two hoodies share the first screen; the
-   shop, the campaign and the myth are each one screen under the header. */
+/* Laptop and wider: every part of the page is one screen under the header,
+   except the members band, which keeps its own height. */
 @media (min-width: 1024px) {
   .first {
     height: 100svh;
-    min-height: 680px;
+    min-height: 600px;
+  }
+
+  /* The buttons stand in the header here. */
+  .heroButtons {
+    display: none;
+  }
+
+  .usps {
+    padding-top: var(--s-8);
   }
 
   .hero {
     flex: 1;
     height: auto;
     min-height: 0;
+  }
+
+  .uspList {
+    padding-block: var(--s-5);
   }
 
   .shop,

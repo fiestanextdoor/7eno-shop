@@ -60,19 +60,8 @@ describe('home', () => {
     expect(within(hero).getByRole('img', { name: 'Model in de OLYMPN Sport Relaxed hoodie in Dune' })).toBeInTheDocument()
     expect(within(hero).getByRole('link', { name: 'Shop de drop' })).toHaveAttribute('href', '#shop')
     expect(within(hero).getByRole('link', { name: 'Het verhaal' })).toHaveAttribute('href', '#drop')
-    expect(hero).toHaveTextContent('Editie 02OLYMPN Sport')
-    expect(hero).toHaveTextContent('Twee hoodiesVier kleuren')
+    expect(hero.querySelectorAll('p')).toHaveLength(0)
     expect(container.querySelectorAll('video')).toHaveLength(0)
-  })
-
-  it('shows the two hoodies under the hero, each with a link that opens it in the shop', async () => {
-    render(await HomePage())
-    const band = screen.getByRole('region', { name: 'De twee hoodies' })
-    expect(within(band).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Oversized', 'Relaxed'])
-    const link = within(band).getByRole('link', { name: 'Shop relaxed' })
-    expect(link).toHaveAttribute('href', '#shop')
-    fireEvent.click(link)
-    expect(screen.getByRole('heading', { level: 3, name: 'Relaxed hoodie' })).toBeInTheDocument()
   })
 
   it('states the four promises with the amounts from the shipping rules', async () => {
@@ -95,7 +84,7 @@ describe('home', () => {
     render(await HomePage())
     fireEvent.click(screen.getByRole('button', { name: 'Kies de Oversized hoodie' }))
     expect(screen.getByRole('heading', { level: 3, name: 'Oversized hoodie' })).toHaveFocus()
-    expect(within(document.querySelector<HTMLElement>('#shop')!).getByText('Oversized fit. Valt ruim, met een lage schouder.')).toBeInTheDocument()
+    expect(screen.getByText('Oversized fit. Valt ruim, met een lage schouder.')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Oversized hoodie in Pistachio' })).toBeInTheDocument()
     const colours = within(screen.getByRole('radiogroup', { name: 'Kleur' })).getAllByRole('radio')
     expect(colours.map((c) => c.getAttribute('aria-label'))).toEqual(['Pistachio', 'Rose Red', 'Mocha', 'Obsidian'])

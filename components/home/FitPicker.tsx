@@ -60,16 +60,6 @@ export default function FitPicker({ fits }: { fits: Fit[] }) {
     if (chosenId) nameRef.current?.focus()
   }, [chosenId])
 
-  // A link elsewhere on the page (the band under the hero) names its hoodie in data-fit: open that one here.
-  useEffect(() => {
-    const open = (event: MouseEvent) => {
-      const id = (event.target as Element).closest<HTMLElement>('a[data-fit]')?.dataset.fit
-      if (id) setChosenId(id)
-    }
-    document.addEventListener('click', open)
-    return () => document.removeEventListener('click', open)
-  }, [])
-
   if (!fit) {
     return (
       <div className={styles.choose}>

@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import FitPicker, { type Fit } from '@/components/home/FitPicker'
 import { buttonClasses } from '@/components/ui/Button/Button'
+import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
 import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
-import { MODEL_DUNE } from '@/lib/brand'
+import { HERO_GROUND, MODEL_DUNE } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs } from '@/lib/drops'
 import { MEMBERS_NAME } from '@/lib/members'
@@ -140,11 +141,12 @@ export default async function HomePage() {
 
   return (
     <main className={styles.page} lang="nl">
-      {/* The first screen: the wordmark with the model in front, and the two hoodies under it. */}
+      <HeroWatch />
+      {/* The first screen: the hero with the four promises under it. */}
       <div className={styles.first}>
-      <section className={styles.hero} aria-label="Editie 02, OLYMPN Sport">
-        <p className={`${styles.label} ${styles.note} ${styles.noteStart}`}>Editie 02<br />OLYMPN Sport</p>
-        {/* The logo as the page's heading: flat letters behind the model, landing one by one. */}
+      <Image src={HERO_GROUND.src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className={styles.ground} />
+      <section className={styles.hero} data-overlay-hero aria-label="Editie 02, OLYMPN Sport">
+        {/* The logo as the page's heading: the letters with the outline and hard shadow of the wordmark, landing one by one. */}
         <h1 className={styles.wordmark} aria-label="7ENO">
           {[...'7ENO'].map((letter, i) => (
             <span key={letter} aria-hidden="true" className={styles.letter} style={{ animationDelay: `${i * 80}ms` }}>{letter}</span>
@@ -164,40 +166,6 @@ export default async function HomePage() {
           <a href="#shop" className={buttonClasses('primary', 'lg')}>Shop de drop</a>
           <a href="#drop" className={`${buttonClasses('ghost', 'lg')} ${styles.onPage}`}>Het verhaal</a>
         </div>
-        <p className={`${styles.label} ${styles.note} ${styles.noteEnd}`}>Twee hoodies<br />Vier kleuren</p>
-      </section>
-
-      {/* The whole offer in one band: a link opens that hoodie in the shop below (FitPicker reads data-fit). */}
-      <section className={styles.fits} data-tone="dark" aria-label="De twee hoodies">
-        <ul className={styles.fitList}>
-          {fits.map((fit) => (
-            <li key={fit.id} className={styles.fit}>
-              <Image src={fit.colours[0].src} alt="" width={1000} height={1000} sizes="112px" className={styles.fitThumb} />
-              <div>
-                <h2 className={styles.fitName}>{fit.short}</h2>
-                <p className={styles.fitLead}>{fit.lead}</p>
-                <a href="#shop" data-fit={fit.id} className={`${styles.label} ${styles.fitLink}`}>Shop {fit.short.toLowerCase()}</a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-      </div>
-
-      <section id="drop" className={styles.campaign} aria-labelledby="home-drop-title">
-        <div className={styles.campaignField}>
-          <div className={`${styles.card} ${styles.reveal}`}>
-            <p className={styles.label}>New in · Editie 02</p>
-            <h2 id="home-drop-title" className={styles.cardTitle}>Divine<br />Authority.</h2>
-            <p>OLYMPN Sport. Twee hoodies, oversized en relaxed, elk in vier kleuren.</p>
-            <a href="#shop" className={buttonClasses('primary', 'lg')}>Kies je fit</a>
-          </div>
-        </div>
-        <figure className={`${styles.slot} ${styles.campaignSlot}`}>
-          <p className={styles.slotLabel}>Campagnebeeld · nog te maken · staand 4:5</p>
-          <p>Eén model, begin 20, in de Oversized hoodie in Obsidian, baggy jeans. Kikvorsperspectief: de camera laag, het model kijkt kalm omlaag in de lens, als een god die neerkijkt. Achter hem een witte marmeren zuil en een strakblauwe Griekse lucht. Harde middagzon, scherpe schaduwen, warme korrelige film. Hoodie en gezicht in het bovenste derde, zodat het naast “Divine Authority.” werkt.</p>
-          <p className={styles.slotNote}>Waarom: de kop belooft goddelijk gezag; dit beeld laat het zien. Obsidian contrasteert met het crimson ernaast.</p>
-        </figure>
       </section>
 
       <section className={styles.usps} aria-label="Onze beloftes">
@@ -210,6 +178,7 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
+      </div>
 
       <section id="shop" className={styles.shop} data-tone="dark" aria-labelledby="home-shop-title">
         <div className={`${styles.shopHead} ${styles.reveal}`}>
@@ -219,6 +188,22 @@ export default async function HomePage() {
         <div className={`${styles.shopBody} ${styles.reveal}`}>
           <FitPicker fits={fits} />
         </div>
+      </section>
+
+      <section id="drop" className={styles.campaign} aria-labelledby="home-drop-title">
+        <div className={styles.campaignField} data-tone="dark">
+          <div className={`${styles.card} ${styles.reveal}`}>
+            <p className={styles.label}>New in · Editie 02</p>
+            <h2 id="home-drop-title" className={styles.cardTitle}>Divine<br />Authority.</h2>
+            <p>OLYMPN Sport. Twee hoodies, oversized en relaxed, elk in vier kleuren.</p>
+            <a href="#shop" className={buttonClasses('primary', 'lg')}>Kies je fit</a>
+          </div>
+        </div>
+        <figure className={`${styles.slot} ${styles.campaignSlot}`}>
+          <p className={styles.slotLabel}>Campagnebeeld · nog te maken · staand 4:5</p>
+          <p>Eén model, begin 20, in de Oversized hoodie in Obsidian, baggy jeans. Kikvorsperspectief: de camera laag, het model kijkt kalm omlaag in de lens, als een god die neerkijkt. Achter hem een witte marmeren zuil en een strakblauwe Griekse lucht. Harde middagzon, scherpe schaduwen, warme korrelige film. Hoodie en gezicht in het bovenste derde, zodat het naast “Divine Authority.” werkt.</p>
+          <p className={styles.slotNote}>Waarom: de kop belooft goddelijk gezag; dit beeld laat het zien. Obsidian contrasteert met het crimson ernaast.</p>
+        </figure>
       </section>
 
       <section id="mythe" className={styles.myth} aria-labelledby="home-myth-title">
