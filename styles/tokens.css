@@ -122,6 +122,14 @@
   }
 }
 
+/* Wide desktop screens: the page keeps using the width instead of sitting in a 1600px column. */
+@media (min-width: 1920px) {
+  :root {
+    --l-max: 88vw;
+    --l-gutter: 48px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --m-fast: 0.01ms;

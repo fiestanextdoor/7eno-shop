@@ -53,7 +53,7 @@
 
 /* The wordmark file carries its own outline and shadow, so nothing is drawn here. */
 .wordmark img {
-  width: clamp(340px, min(84vw, 146svh), 1320px);
+  width: clamp(340px, min(84vw, 146svh), 2400px);
   height: auto;
 }
 
