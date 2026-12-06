@@ -31,6 +31,8 @@ Correcties van Joep op die versie:
    - Raster vanaf 1000 px: 340 px, vrije ruimte, 340 px. Op een telefoon onder elkaar: hoodie, kaarten links, koopkaart.
    - Bestanden: `components/home/FitPicker.tsx` en `FitPicker.module.css`.
 
+5. **Brede schermen.** Op een scherm van 2560 px stond de pagina in een kolom van 1600 px met kleine tekst. Vanaf 1920 px groeit nu alles mee: de basisletter loopt van 16 px (1920) naar 20 px (2560) en maximaal 22 px (`styles/globals.css`), de paginabreedte is 88% van het scherm met een marge van 48 px (`--l-max`, `--l-gutter`), het woordmerk in de hero mag tot 2400 px breed en "Kies je fit" tot 66% van het scherm. Onder 1920 px verandert er niets. Onder 1000 px staan de kaarten van "Kies je fit" onder elkaar: fits en kleuren, hoodie, kopen.
+
 **Hoe de rest van dit document zich hiertoe verhoudt:** hoofdstuk 2 (huisstijl) en hoofdstuk 4 (webshops) blijven gelden. Hoofdstuk 3 (UNBORDERED) deelt het kernidee met de gekozen versie: woordmerk groot, model ervoor. Hoofdstuk 6 beschrijft een verdergaande posterversie daarvan en is een studie, geen opdracht; onderdelen eruit worden alleen overgenomen als Joep erom vraagt. Hoofdstuk 8 (fotobriefing) blijft bruikbaar voor de beelden die nog ontbreken.
 
 ## 1. Scope (ligt vast)
