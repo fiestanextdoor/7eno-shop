@@ -8,40 +8,6 @@
   color: var(--c-text);
 }
 
-/* On the hero of the home page (data-overlay-hero, until HeroWatch marks it
-   past) the header lies on the picture: see-through, cream, with a shade
-   behind it so the logo and icons keep their contrast. */
-:global(html:has([data-overlay-hero]):not([data-past-hero])) .header {
-  position: relative;
-  border-bottom-color: transparent;
-  background: transparent;
-  color: var(--c-cream);
-  --c-focus: var(--c-cream);
-}
-
-:global(html:has([data-overlay-hero]):not([data-past-hero])) .header::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: 150px;
-  /* The picture blurs and darkens behind the header and clears again below it. */
-  background: linear-gradient(to bottom, rgb(20 20 20 / 0.6), rgb(20 20 20 / 0));
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
-  mask-image: linear-gradient(to bottom, #000 35%, transparent);
-  pointer-events: none;
-}
-
-:global(html:has([data-overlay-hero]):not([data-past-hero])) .cart {
-  border-color: transparent;
-}
-
-.heroLinks {
-  display: none;
-}
-
 .inner {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -160,18 +126,6 @@
 
   .nav {
     display: block;
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-  }
-
-  :global(html:has([data-overlay-hero]):not([data-past-hero])) .nav {
-    display: none;
-  }
-
-  :global(html:has([data-overlay-hero]):not([data-past-hero])) .heroLinks {
-    display: flex;
-    gap: 28px;
     grid-column: 1;
     grid-row: 1;
     justify-self: start;

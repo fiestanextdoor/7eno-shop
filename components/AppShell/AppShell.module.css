@@ -10,36 +10,7 @@
   z-index: 300;
 }
 
-/* On a page with a hero (data-overlay-hero) the header belongs to the hero: it
-   stays where it is and scrolls away with it. Once three quarters of the hero
-   have gone by (HeroWatch sets data-past-hero) it slides in from the top and
-   stays. */
-:global(html:has([data-overlay-hero]):not([data-past-hero])) .chrome {
-  position: absolute;
-}
-
-:global(html[data-past-hero]) .chrome {
-  animation: chrome-in var(--m-slow) var(--m-ease-out);
-}
-
-@keyframes chrome-in {
-  from {
-    transform: translateY(-100%);
-  }
-}
-
-:global(html[data-hero-leaving]) .chrome {
-  animation: chrome-out 300ms var(--m-ease) forwards;
-}
-
-@keyframes chrome-out {
-  to {
-    transform: translateY(-100%);
-  }
-}
-
-/* In the hero there is no announcement bar: the header lies on the picture by itself. */
-:global(html:has([data-overlay-hero]):not([data-past-hero])) .announce {
+.announce {
   display: none;
 }
 
