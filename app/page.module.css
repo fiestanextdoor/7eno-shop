@@ -56,10 +56,11 @@
 .model {
   position: absolute;
   left: 50%;
-  bottom: 0;
+  /* Lifted off the lower edge, so his shadow and the patch under his feet fade out before the hero ends. */
+  bottom: 6%;
   z-index: 2;
   width: auto;
-  height: 86%;
+  height: 82%;
   max-width: 92%;
   object-fit: contain;
   object-position: center bottom;
@@ -73,10 +74,10 @@
   content: '';
   position: absolute;
   left: 50%;
-  bottom: -3%;
+  bottom: 1.5%;
   z-index: 1;
   width: min(34%, 520px);
-  height: 12%;
+  height: 10%;
   background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 70%);
   transform: translateX(-42%);
   pointer-events: none;
