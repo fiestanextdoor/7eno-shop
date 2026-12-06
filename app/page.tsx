@@ -4,7 +4,7 @@ import FitPicker, { type Fit } from '@/components/home/FitPicker'
 import { buttonClasses } from '@/components/ui/Button/Button'
 import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
 import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
-import { HERO_GROUND, MODEL_DUNE, WORDMARK } from '@/lib/brand'
+import { MODEL_DUNE, WORDMARK_XL } from '@/lib/brand'
 import { getShopProducts, type ShopProduct } from '@/lib/catalog'
 import { currentTimeMs } from '@/lib/drops'
 import { MEMBERS_NAME } from '@/lib/members'
@@ -144,16 +144,15 @@ export default async function HomePage() {
       <HeroWatch />
       {/* The first screen: the hero with the four promises under it. */}
       <div className={styles.first}>
-      <Image src={HERO_GROUND.src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className={styles.ground} />
       <section className={styles.hero} data-overlay-hero aria-label="Editie 02, OLYMPN Sport">
         {/* The logo as the page's heading: the same wordmark file as the one in the header, large behind the model. */}
         <h1 className={styles.wordmark}>
           <Image
-            src={WORDMARK.varsity.src}
+            src={WORDMARK_XL.src}
             alt="7ENO"
-            width={WORDMARK.varsity.width}
-            height={WORDMARK.varsity.height}
-            sizes="(min-width: 761px) 60vw, 92vw"
+            width={WORDMARK_XL.width}
+            height={WORDMARK_XL.height}
+            sizes="84vw"
             loading="eager"
             className={styles.letter}
           />

@@ -26,6 +26,8 @@
   /* The hard shadow under a pressed-up button, the way the logo carries one. */
   --c-shadow: var(--c-obsidian);
   --c-obsidian: #141414;
+  /* The flat grey behind the home page's hero: dark enough for cream text, light enough to show the logo's black outline and shadow. */
+  --c-hero-ground: #8C8C8A;
   --c-inverse-bg: #1F3550;
   --c-inverse-text: #F2F0EA;
   --c-success: #3E5A2E;

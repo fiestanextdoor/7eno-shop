@@ -33,6 +33,10 @@ Correcties van Joep op die versie:
 
 5. **Brede schermen.** Op een scherm van 2560 px stond de pagina in een kolom van 1600 px met kleine tekst. Vanaf 1920 px groeit nu alles mee: de basisletter loopt van 16 px (1920) naar 20 px (2560) en maximaal 22 px (`styles/globals.css`), de paginabreedte is 88% van het scherm met een marge van 48 px (`--l-max`, `--l-gutter`), het woordmerk in de hero mag tot 2400 px breed en "Kies je fit" tot 66% van het scherm. Onder 1920 px verandert er niets. Onder 1000 px staan de kaarten van "Kies je fit" onder elkaar: fits en kleuren, hoodie, kopen.
 
+6. **Hero op vlak grijs** (verzoek Joep: grijs of zwart proberen). De wolkenfoto is weg; de grond is één vlak grijs `#8C8C8A` (`--c-hero-ground`). Grijs en niet zwart: op zwart verdwijnen de zwarte rand en schaduw van het woordmerk en blijft er een plat cream woord over, op grijs staat het logo er volledig. Dit is ook de grond van de hoofdreferentie (hoofdstuk 3). De cream tekst in de header en de beloftes blijft leesbaar door de donkere verlopen boven en onder.
+7. **Woordmerk scherp.** De hero gebruikte het bestand van 720 px breed dat voor de header bedoeld is, opgerekt tot ruim 2000 px. Nu het bronbestand op volle grootte (2400 px, `7eno-wordmark-varsity-xl.png`). Scherper dan dat kan pas met een SVG van het logo.
+8. **Cookiemelding** als cream kaart rechtsonder met een zwarte rand van 2 px en een harde schaduw van 8 px, de titel "Cookies" in Ultra crimson, en twee even grote knoppen (Weigeren, Akkoord). Op een telefoon over de volle breedte.
+
 **Hoe de rest van dit document zich hiertoe verhoudt:** hoofdstuk 2 (huisstijl) en hoofdstuk 4 (webshops) blijven gelden. Hoofdstuk 3 (UNBORDERED) deelt het kernidee met de gekozen versie: woordmerk groot, model ervoor. Hoofdstuk 6 beschrijft een verdergaande posterversie daarvan en is een studie, geen opdracht; onderdelen eruit worden alleen overgenomen als Joep erom vraagt. Hoofdstuk 8 (fotobriefing) blijft bruikbaar voor de beelden die nog ontbreken.
 
 ## 1. Scope (ligt vast)

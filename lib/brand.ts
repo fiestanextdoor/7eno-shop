@@ -45,6 +45,9 @@ export const WORDMARK: Record<BrandTone, BrandImage> = {
   maritime: generatedImage('7eno-wordmark-maritime.png'),
 }
 
+/** The Varsity wordmark at the full size of the source, for the home page's hero. */
+export const WORDMARK_XL: BrandImage = generatedImage('7eno-wordmark-varsity-xl.png')
+
 /** The 7 with the lightning bolt, the favicon and footer mark. */
 export const BEELDMERK: Record<BrandTone, BrandImage> = {
   varsity: generatedImage('beeldmerk-varsity.png'),
@@ -66,8 +69,6 @@ export const APP_ICONS: BrandIcon[] = [
 export const OLYMPN_SPORT_WORDMARK: BrandImage = { src: '/brand/olympn-sport-wordmark-orange.png', width: 1600, height: 519 }
 export const OLYMPN_BADGE: BrandImage = { src: '/brand/olympn-badge-orange.png', width: 800, height: 238 }
 export const SOMETHING_IS_COMING: BrandImage = { src: '/brand/something-is-coming.webp', width: 1080, height: 1080 }
-/** Behind the home page's hero: a storm cloud lit from the side, no horizon, so it sits with a model shot from above. Photo by Mila Young, CC0 (Wikimedia Commons, "Cloudy sky 1 (Unsplash)"). */
-export const HERO_GROUND: BrandImage = { src: '/brand/hero-wolken.webp', width: 2400, height: 1350 }
 export const MODEL_DUNE: BrandImage = { src: '/brand/model-dune.webp', width: 1176, height: 1529 }
 /** Square 7ENO tile (Varsity wordmark on crimson): the schema.org organisation logo. */
 export const SEVENO_TILE: BrandImage = generatedImage('7eno-tile.png')

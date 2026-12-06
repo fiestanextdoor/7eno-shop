@@ -25,6 +25,8 @@ async function save(name, pipeline) {
 async function logos() {
   for (const name of COLLECTIONS) {
     await save(`7eno-wordmark-${name}.png`, sharp(path.join(SRC, `woordmerk/7ENO_woordmerk_${name}.png`)).resize({ width: 720 }))
+    // The hero shows the wordmark across the screen: the source at full size, so it stays sharp on a wide monitor.
+    if (name === 'varsity') await save('7eno-wordmark-varsity-xl.png', sharp(path.join(SRC, 'woordmerk/7ENO_woordmerk_varsity.png')))
     await save(`beeldmerk-${name}.png`, sharp(path.join(SRC, `beeldmerk/7ENO_beeldmerk_${name}.png`)).resize({ height: 512 }))
   }
 }
