@@ -37,6 +37,8 @@ Correcties van Joep op die versie:
 7. **Woordmerk scherp.** De hero gebruikte het bestand van 720 px breed dat voor de header bedoeld is, opgerekt tot ruim 2000 px. Nu het bronbestand op volle grootte (2400 px, `7eno-wordmark-varsity-xl.png`). Scherper dan dat kan pas met een SVG van het logo.
 8. **Cookiemelding** als cream kaart rechtsonder met een zwarte rand van 2 px en een harde schaduw van 8 px, de titel "Cookies" in Ultra crimson, en twee even grote knoppen (Weigeren, Akkoord). Op een telefoon over de volle breedte.
 
+9. **Geen aankondigingsbalk.** De navy balk boven de header ("Gratis verzending vanaf €75 · 14 dagen retourneren") is weg, op alle pagina's. Beide feiten staan al bij de beloftes onderin de hero.
+
 **Hoe de rest van dit document zich hiertoe verhoudt:** hoofdstuk 2 (huisstijl) en hoofdstuk 4 (webshops) blijven gelden. Hoofdstuk 3 (UNBORDERED) deelt het kernidee met de gekozen versie: woordmerk groot, model ervoor. Hoofdstuk 6 beschrijft een verdergaande posterversie daarvan en is een studie, geen opdracht; onderdelen eruit worden alleen overgenomen als Joep erom vraagt. Hoofdstuk 8 (fotobriefing) blijft bruikbaar voor de beelden die nog ontbreken.
 
 ## 1. Scope (ligt vast)

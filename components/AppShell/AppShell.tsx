@@ -12,7 +12,6 @@ import MobileNav from '@/components/ui/MobileNav/MobileNav'
 import SiteFooter from '@/components/ui/SiteFooter/SiteFooter'
 import { ACCOUNT_OPEN_EVENT, type AccountMode } from '@/lib/members'
 import { MAIN_NAV } from '@/lib/nav'
-import { FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
 import { useCartStore } from '@/store/cart'
 import styles from './AppShell.module.css'
 
@@ -83,7 +82,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className={styles.skipLink}>Naar de inhoud</a>
       <CookieBanner />
       <div className={styles.chrome}>
-        <p className={styles.announce} lang="nl">Gratis verzending vanaf €{FREE_SHIPPING_THRESHOLD} · 14 dagen retourneren</p>
         <SiteHeader
           nav={MAIN_NAV}
           cartCount={cartCount}

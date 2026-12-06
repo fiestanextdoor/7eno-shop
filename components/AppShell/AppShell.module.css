@@ -38,27 +38,6 @@
   }
 }
 
-/* In the hero there is no announcement bar: the header lies on the picture by itself. */
-:global(html:has([data-overlay-hero]):not([data-past-hero])) .announce {
-  display: none;
-}
-
-.announce {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--l-announce);
-  padding: 0 var(--s-4);
-  background: var(--c-inverse-bg);
-  color: var(--c-inverse-text);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-align: center;
-  text-transform: uppercase;
-}
-
 .page {
   display: flex;
   flex-direction: column;

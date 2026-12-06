@@ -78,7 +78,7 @@ const TOKENS: [string, string][] = [
   ['--l-max', '1600px'],
   ['--l-text-max', '68ch'],
   ['--l-nav', '56px'],
-  ['--l-announce', '52px'],
+  ['--l-announce', '0px'],
   ['--l-chrome', 'calc(var(--l-announce) + var(--l-nav))'],
   ['--m-fast', '120ms'],
   ['--m-base', '200ms'],
