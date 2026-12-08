@@ -4,7 +4,7 @@
   position: fixed;
   right: var(--s-5);
   bottom: var(--s-5);
-  z-index: 999;
+  z-index: 390;
   display: grid;
   gap: var(--s-3);
   width: min(20rem, calc(100vw - 2 * var(--s-4)));

@@ -239,7 +239,6 @@
   overflow: hidden;
   background: var(--c-inverse-bg);
   color: var(--c-inverse-text);
-  scroll-margin-top: var(--l-chrome);
 }
 
 .shopHead {
@@ -317,6 +316,14 @@
   transform: none;
 }
 
+/* No hover on a touch screen: show the hoodie itself. */
+@media (hover: none) {
+  .productPack {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .productLine {
   display: flex;
   justify-content: space-between;
@@ -375,7 +382,6 @@
 .campaign {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  scroll-margin-top: var(--l-chrome);
 }
 
 .campaignField {
@@ -443,7 +449,6 @@
   max-width: var(--l-max);
   margin: 0 auto;
   padding: 88px var(--l-gutter) 96px;
-  scroll-margin-top: var(--l-chrome);
 }
 
 .mythHead {
@@ -482,7 +487,6 @@
   overflow: hidden;
   margin-bottom: 20px;
   padding: var(--s-5);
-  border-radius: var(--r-ui);
 }
 
 .mythCardTitle {
@@ -537,10 +541,6 @@
     width: auto;
   }
 
-  .campaign {
-    grid-template-columns: minmax(0, 1fr) 440px;
-  }
-
   .card {
     padding: 32px 36px;
   }
@@ -566,6 +566,10 @@
 /* Laptop and wider: every part of the page is one screen under the header,
    except the members band, which keeps its own height. */
 @media (min-width: 1024px) {
+  .campaign {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+
   .first {
     height: 100svh;
     min-height: 600px;

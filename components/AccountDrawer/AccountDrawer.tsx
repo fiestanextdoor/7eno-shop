@@ -153,6 +153,8 @@ export default function AccountDrawer({ open, onClose, startOn = 'login' }: Acco
               onChange={(e) => setEmail(e.target.value)}
               required
               autoComplete="email"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'account-error' : undefined}
             />
             <label htmlFor="account-password" className={styles.label}>Wachtwoord</label>
             <input
@@ -164,10 +166,11 @@ export default function AccountDrawer({ open, onClose, startOn = 'login' }: Acco
               required
               minLength={mode === 'register' ? MIN_PASSWORD : undefined}
               autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-              aria-describedby={mode === 'register' ? 'account-password-hint' : undefined}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={[mode === 'register' && 'account-password-hint', error && 'account-error'].filter(Boolean).join(' ') || undefined}
             />
             {mode === 'register' && <p id="account-password-hint" className={styles.hint}>Minstens {MIN_PASSWORD} tekens.</p>}
-            {error && <p className={styles.error} role="alert">{error}</p>}
+            {error && <p id="account-error" className={styles.error} role="alert">{error}</p>}
             <Button type="submit" loading={busy}>{mode === 'login' ? 'Inloggen' : 'Account aanmaken'}</Button>
           </form>
           <p className={styles.switch}>

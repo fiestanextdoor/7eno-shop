@@ -92,22 +92,7 @@
   gap: var(--s-3);
 }
 
-.ctaBtn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 var(--s-5);
-  border-radius: var(--r-0);
-  background: var(--c-text);
-  color: var(--c-inverse-text);
-  font-family: var(--f-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.blockLink:focus-visible,
-.ctaBtn:focus-visible {
+.blockLink:focus-visible {
   outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }

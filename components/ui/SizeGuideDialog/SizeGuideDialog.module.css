@@ -17,7 +17,7 @@
 
 .dialog {
   width: min(640px, calc(100vw - 2 * var(--l-gutter)));
-  max-height: calc(100vh - 2 * var(--s-6));
+  max-height: calc(100dvh - 2 * var(--s-6));
   /* The global reset zeroes every margin; a modal dialog centres with auto. */
   margin: auto;
   padding: 0;

@@ -61,6 +61,8 @@
 }
 
 .link {
+  display: block;
+  padding-block: var(--s-2);
   font-family: var(--f-display);
   font-size: var(--fs-h1);
   font-weight: 400;
@@ -85,6 +87,9 @@
 }
 
 .secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;

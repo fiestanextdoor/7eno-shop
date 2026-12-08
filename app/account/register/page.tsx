@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import GoogleSignIn from '@/components/GoogleSignIn/GoogleSignIn'
+import { buttonClasses } from '@/components/ui/Button/Button'
 import styles from '../login/login.module.css'
 
 export default function RegisterPage() {
@@ -109,7 +110,7 @@ export default function RegisterPage() {
 
           {error && <p className={styles.error} role="alert">{error}</p>}
 
-          <button type="submit" className={styles.submitBtn} disabled={loading}>
+          <button type="submit" className={`${buttonClasses('primary', 'lg')} ${styles.submitBtn}`} disabled={loading}>
             {loading ? 'Bezig...' : 'Account aanmaken'}
           </button>
         </form>

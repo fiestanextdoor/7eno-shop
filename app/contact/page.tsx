@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { absoluteUrl, BASE_URL, BRAND, breadcrumbJsonLd } from '@/lib/seo'
+import { buttonClasses } from '@/components/ui/Button/Button'
 import styles from '@/components/ui/TextPage/TextPage.module.css'
 
 const DESCRIPTION =
@@ -48,8 +49,8 @@ export default function ContactPage() {
             mens antwoordt, meestal binnen één werkdag.
           </p>
           <div className={styles.ctaRow}>
-            <a href={`mailto:${BRAND.email}`} className={styles.cta}>Mail {BRAND.email}</a>
-            <Link href="/faq" className={styles.ctaGhost}>Veelgestelde vragen</Link>
+            <a href={`mailto:${BRAND.email}`} className={buttonClasses('primary', 'lg')}>Mail {BRAND.email}</a>
+            <Link href="/faq" className={buttonClasses('ghost', 'lg')}>Veelgestelde vragen</Link>
           </div>
         </header>
 
@@ -102,7 +103,7 @@ export default function ContactPage() {
               <span className={styles.relatedNote}>Hoe de kleding valt en hoe je jezelf opmeet.</span>
             </Link>
             <Link href="/about" className={styles.relatedCard}>
-              <span className={styles.relatedTitle}>Over ons</span>
+              <span className={styles.relatedTitle}>Over 7ENO</span>
               <span className={styles.relatedNote}>Wie er achter 7ENO zit.</span>
             </Link>
           </div>

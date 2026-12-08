@@ -151,6 +151,7 @@ export default async function HomePage() {
             height={WORDMARK_XL.height}
             sizes="84vw"
             loading="eager"
+            fetchPriority="high"
             className={styles.letter}
           />
         </h1>
@@ -261,7 +262,7 @@ export default async function HomePage() {
             <h2 id="home-members-title" className={styles.membersTitle}>Betreed de Olympus</h2>
             <p className={styles.membersLine}>Word {MEMBERS_NAME}. Schrijf je in en hoor als eerste wanneer een nieuwe drop live gaat.</p>
           </div>
-          <WaitlistForm label="E-mailadres" submitLabel="Inschrijven" solid />
+          <WaitlistForm label="E-mailadres" submitLabel="Inschrijven" solid doneMessage="Je staat op de lijst. Je hoort als eerste wanneer een nieuwe drop live gaat." />
         </div>
       </section>
     </main>

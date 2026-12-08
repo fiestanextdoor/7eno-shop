@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { currentTimeMs } from '@/lib/drops'
 import { notFoundLinks } from '@/lib/not-found'
+import { buttonClasses } from '@/components/ui/Button/Button'
 import styles from './not-found.module.css'
 
 export default function NotFound() {
@@ -14,7 +15,7 @@ export default function NotFound() {
           <ul className={styles.links}>
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className={styles.link}>{link.label}</Link>
+                <Link href={link.href} className={buttonClasses('ghost', 'md')}>{link.label}</Link>
               </li>
             ))}
           </ul>

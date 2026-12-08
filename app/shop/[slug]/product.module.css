@@ -32,8 +32,17 @@
   .buy {
     position: sticky;
     top: calc(var(--l-chrome) + var(--s-5));
-    max-height: calc(100vh - var(--l-chrome) - var(--s-7));
+    max-height: calc(100dvh - var(--l-chrome) - var(--s-7));
     overflow-y: auto;
     padding: var(--s-7) var(--l-gutter) var(--s-8) var(--s-7);
+  }
+}
+
+/* A low window: the panel scrolls with the page, or the buy button hides in its own scroll box. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .buy {
+    position: static;
+    max-height: none;
+    overflow: visible;
   }
 }

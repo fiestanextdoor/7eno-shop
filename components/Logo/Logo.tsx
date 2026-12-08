@@ -19,7 +19,7 @@ interface WordmarkProps {
 }
 
 function eager(priority: boolean) {
-  return priority ? ({ loading: 'eager', fetchPriority: 'high' } as const) : {}
+  return priority ? ({ loading: 'eager' } as const) : {}
 }
 
 export function LogoBadge({ variant = 'varsity', size = 64, priority = false }: BadgeProps) {

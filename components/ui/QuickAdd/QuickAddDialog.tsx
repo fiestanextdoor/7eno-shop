@@ -140,7 +140,7 @@ function QuickAddBody({ tile, quick, tiles, onClose, onSwitch }: BodyProps) {
           </div>
         </div>
         <div className={styles.buttons}>
-          <Button variant="primary" size="lg" onClick={viewCart}>Bekijk winkelwagen</Button>
+          <Button variant="primary" size="lg" onClick={viewCart} autoFocus>Bekijk winkelwagen</Button>
           <Button variant="ghost" size="lg" onClick={onClose}>Verder winkelen</Button>
         </div>
       </div>

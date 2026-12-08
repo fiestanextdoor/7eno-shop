@@ -1,6 +1,7 @@
 /*
- * Stacking order: chrome 300 < cart drawer 350/351 < mobile nav and Drawer
- * 400 < skip link 500 < cookie banner 999. Overlays must cover the chrome.
+ * Stacking order: chrome 300 < cart drawer 350/351 < cookie banner 390 <
+ * mobile nav and Drawer 400 < skip link 500. Overlays must cover the chrome
+ * and the banner, or the banner hides the checkout button of an open drawer.
  */
 .chrome {
   position: fixed;

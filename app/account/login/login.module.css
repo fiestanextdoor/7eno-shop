@@ -95,27 +95,9 @@
   color: var(--c-error);
 }
 
+/* The look comes from Button; this only places it in the form. */
 .submitBtn {
-  min-height: 48px;
   margin-top: var(--s-4);
-  border: 0;
-  border-radius: var(--r-0);
-  background: var(--c-text);
-  color: var(--c-inverse-text);
-  font-family: var(--f-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: opacity var(--m-fast) var(--m-ease);
-}
-
-.submitBtn:hover {
-  opacity: 0.85;
-}
-
-.submitBtn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .switchLink {

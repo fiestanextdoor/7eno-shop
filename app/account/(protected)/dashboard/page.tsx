@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import type { Order, Address, Fulfillment } from '@/lib/supabase/types'
 import { deriveOrderStatus } from '@/lib/order-status'
+import { buttonClasses } from '@/components/ui/Button/Button'
 import styles from './dashboard.module.css'
 
 export default async function DashboardPage() {
@@ -81,7 +82,7 @@ export default async function DashboardPage() {
       </div>
 
       <div className={styles.cta}>
-        <Link href="/shop" className={styles.ctaBtn}>
+        <Link href="/shop" className={buttonClasses('primary', 'lg')}>
           Naar de shop
         </Link>
       </div>

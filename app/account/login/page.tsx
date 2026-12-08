@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import GoogleSignIn from '@/components/GoogleSignIn/GoogleSignIn'
+import { buttonClasses } from '@/components/ui/Button/Button'
 import styles from './login.module.css'
 
 function LoginForm() {
@@ -78,7 +79,7 @@ function LoginForm() {
 
           {error && <p className={styles.error} role="alert">{error}</p>}
 
-          <button type="submit" className={styles.submitBtn} disabled={loading}>
+          <button type="submit" className={`${buttonClasses('primary', 'lg')} ${styles.submitBtn}`} disabled={loading}>
             {loading ? 'Bezig...' : 'Inloggen'}
           </button>
         </form>

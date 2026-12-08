@@ -145,8 +145,9 @@ export default function BuyPanel({ product, drop, siblings, purchase, sizeGuide,
                 variant="primary"
                 size="lg"
                 className={styles.cta}
-                onClick={purchase.addToCart}
-                disabled={purchase.needsSize}
+                onClick={purchase.needsSize
+                  ? () => document.getElementById(anchors.sizes)?.querySelector<HTMLElement>('[role="radio"][tabindex="0"]')?.focus()
+                  : purchase.addToCart}
                 data-buy-main=""
               >
                 {ctaLabel}

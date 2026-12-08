@@ -81,7 +81,7 @@ export default function Gallery({ images, label }: GalleryProps) {
               src={image.src}
               alt={image.alt}
               fill
-              sizes="(min-width: 1024px) 55vw, 100vw"
+              sizes="(min-width: 1600px) 900px, (min-width: 900px) 58vw, 100vw"
               className={styles.image}
               loading={i === 0 ? 'eager' : 'lazy'}
               fetchPriority={i === 0 ? 'high' : undefined}

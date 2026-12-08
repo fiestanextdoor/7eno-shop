@@ -14,7 +14,7 @@ import styles from './CheckoutHeader.module.css'
 export default function CheckoutHeader() {
   const openCart = useCartStore((s) => s.openCart)
   return (
-    <header className={styles.header} lang="nl">
+    <header className={styles.header} lang="nl" data-ground="dark">
       <Link href="/shop" className={styles.back} onClick={openCart}>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path d="M9 2L4 7l5 5" stroke="currentColor" strokeWidth="1.5" />

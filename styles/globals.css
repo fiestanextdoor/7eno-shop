@@ -12,6 +12,8 @@
 html {
   /* 16px up to a 1920 screen, then the type grows with the screen, to 22px at 2880. */
   font-size: clamp(16px, 0.625vw + 4px, 22px);
+  /* Keeps anchors and focused elements clear of the fixed header. */
+  scroll-padding-top: var(--l-chrome);
   -webkit-font-smoothing: antialiased;
 }
 

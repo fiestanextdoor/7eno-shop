@@ -33,7 +33,7 @@ export default function OrderSummary({
           <li key={cartItemKey(item.provider, item.variantId, item.bundleId, item.productId)} className={styles.line}>
             <div className={styles.lineThumb}>
               {item.imageUrl && (
-                <Image src={item.imageUrl} alt={item.productName} fill sizes="64px" className={styles.lineImage} />
+                <Image src={item.imageUrl} alt="" fill sizes="64px" className={styles.lineImage} />
               )}
             </div>
             <div className={styles.lineInfo}>

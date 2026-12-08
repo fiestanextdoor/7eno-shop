@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'Over ons', path: '/about' },
+    { name: 'Over 7ENO', path: '/about' },
   ])
 
   const aboutJsonLd = {

@@ -58,7 +58,7 @@ describe('SiteHeader', () => {
 
   it('opens the mobile menu and reports its state', () => {
     const props = renderHeader({ menuOpen: false })
-    const menu = screen.getByRole('button', { name: 'Open menu' })
+    const menu = screen.getByRole('button', { name: 'Menu openen' })
     expect(menu).toHaveAttribute('aria-expanded', 'false')
     expect(menu).toHaveAttribute('aria-controls', 'mobile-nav')
     fireEvent.click(menu)
@@ -73,7 +73,7 @@ describe('SiteHeader', () => {
 
   it('shows the Varsity wordmark as the home link', () => {
     renderHeader()
-    const img = screen.getByRole('link', { name: '7ENO home' }).querySelector('img') as HTMLImageElement
+    const img = screen.getByRole('link', { name: '7ENO, naar de homepage' }).querySelector('img') as HTMLImageElement
     expect(decodeURIComponent(img.getAttribute('src') ?? '')).toContain('/brand/7eno-wordmark-varsity.png')
   })
 })

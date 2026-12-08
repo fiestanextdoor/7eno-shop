@@ -85,23 +85,9 @@
   color: var(--c-success);
 }
 
+/* The look comes from Button; this only places it in the form. */
 .saveBtn {
   justify-self: start;
-  min-height: 48px;
-  padding: 0 var(--s-6);
-  border: 0;
-  border-radius: var(--r-0);
-  background: var(--c-text);
-  color: var(--c-inverse-text);
-  font-family: var(--f-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.saveBtn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .input:focus-visible,

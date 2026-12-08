@@ -7,6 +7,7 @@ import {
 import { HIDDEN_SIZES } from '@/lib/product-classify'
 import { productSlug } from '@/lib/slug'
 import { absoluteUrl, breadcrumbJsonLd } from '@/lib/seo'
+import { buttonClasses } from '@/components/ui/Button/Button'
 import styles from '@/components/ui/TextPage/TextPage.module.css'
 
 const DESCRIPTION =
@@ -243,8 +244,8 @@ export default async function SizeGuidePage() {
             borstomvang en het stuk dat je wilt bestellen.
           </p>
           <div className={styles.ctaRow}>
-            <Link href="/shop" className={styles.cta}>Naar de shop</Link>
-            <Link href="/faq" className={styles.ctaGhost}>Veelgestelde vragen</Link>
+            <Link href="/shop" className={buttonClasses('primary', 'lg')}>Naar de shop</Link>
+            <Link href="/faq" className={buttonClasses('ghost', 'lg')}>Veelgestelde vragen</Link>
           </div>
         </section>
       </div>

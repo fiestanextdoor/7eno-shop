@@ -30,14 +30,14 @@ export default function SiteHeader({ nav, cartCount, currentPath, menuOpen, onMe
           onClick={onMenuOpen}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
-          aria-label="Open menu"
+          aria-label="Menu openen"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </button>
 
-        <Link href="/" className={styles.logo} aria-label="7ENO home">
+        <Link href="/" className={styles.logo} aria-label="7ENO, naar de homepage">
           <LogoWordmark variant="varsity" height={38} priority />
         </Link>
 

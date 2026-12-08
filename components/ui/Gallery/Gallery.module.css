@@ -14,7 +14,6 @@
   list-style: none;
   overflow-x: auto;
   overflow-y: hidden;
-  border-radius: var(--r-ui);
   background: var(--c-ground);
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -36,7 +35,7 @@
   aspect-ratio: 4 / 5;
   background: var(--c-ground);
   scroll-snap-align: start;
-  scroll-margin-top: calc(var(--l-chrome) + var(--s-4));
+  scroll-margin-top: var(--s-4);
 }
 
 .image {

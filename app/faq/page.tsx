@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Accordion from '@/components/ui/Accordion/Accordion'
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
+import { buttonClasses } from '@/components/ui/Button/Button'
 import styles from '@/components/ui/TextPage/TextPage.module.css'
 
 const DESCRIPTION =
@@ -170,8 +171,8 @@ export default function FaqPage() {
         <section className={styles.section} data-reveal="up">
           <h2 className={styles.h2}>Verder</h2>
           <div className={styles.ctaRow}>
-            <Link href="/shop" className={styles.cta}>Naar de shop</Link>
-            <Link href="/about" className={styles.ctaGhost}>Over 7ENO</Link>
+            <Link href="/shop" className={buttonClasses('primary', 'lg')}>Naar de shop</Link>
+            <Link href="/about" className={buttonClasses('ghost', 'lg')}>Over 7ENO</Link>
           </div>
         </section>
       </div>

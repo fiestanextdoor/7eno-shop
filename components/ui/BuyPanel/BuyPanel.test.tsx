@@ -84,7 +84,9 @@ describe('BuyPanel', () => {
 
   it('adds the chosen size to the cart store', () => {
     render(<Harness />)
-    expect(screen.getByRole('button', { name: 'Kies een maat' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Kies een maat' }))
+    expect(useCartStore.getState().items).toHaveLength(0)
+    expect(document.activeElement).toHaveAttribute('role', 'radio')
     fireEvent.click(screen.getByRole('radio', { name: 'M' }))
     fireEvent.click(screen.getByRole('button', { name: 'In winkelwagen' }))
     expect(useCartStore.getState().items).toMatchObject([

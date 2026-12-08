@@ -132,8 +132,6 @@
 }
 
 .link:focus-visible,
-.cta:focus-visible,
-.ctaGhost:focus-visible,
 .relatedCard:focus-visible {
   outline: 2px solid var(--c-focus);
   outline-offset: 2px;
@@ -143,46 +141,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-3);
-}
-
-.cta,
-.ctaGhost {
-  display: inline-flex;
-  align-items: center;
-  min-height: 52px;
-  padding: 0 var(--s-7);
-  border: 1px solid var(--c-text);
-  border-radius: var(--r-0);
-  font-family: var(--f-label);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition:
-    background-color var(--m-base) var(--m-ease),
-    color var(--m-base) var(--m-ease),
-    border-color var(--m-base) var(--m-ease),
-    box-shadow var(--m-fast) var(--m-ease),
-    transform var(--m-fast) var(--m-ease);
-}
-
-.cta {
-  background: var(--c-live);
-  border-color: var(--c-live);
-  color: var(--c-on-live);
-}
-
-.ctaGhost {
-  background: transparent;
-  color: var(--c-text);
-}
-
-/* The same hover as every button: lifted on a hard shadow. */
-.cta:hover,
-.ctaGhost:hover {
-  box-shadow: 4px 4px 0 var(--c-shadow);
-  transform: translate(-2px, -2px);
 }
 
 .facts {
@@ -208,8 +166,8 @@
 .relatedCard {
   display: grid;
   gap: var(--s-2);
-  padding: var(--s-5);
-  background: var(--c-ground);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--c-stone);
   color: var(--c-text);
   text-decoration: none;
 }

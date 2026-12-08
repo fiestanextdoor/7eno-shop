@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Address } from '@/lib/supabase/types'
+import { buttonClasses } from '@/components/ui/Button/Button'
 import styles from './profile.module.css'
 
 const COUNTRIES = [
@@ -144,7 +145,7 @@ export default function ProfilePage() {
         {error && <p className={styles.error} role="alert">{error}</p>}
         {saved && <p className={styles.success}>Adres opgeslagen.</p>}
 
-        <button type="submit" className={styles.saveBtn} disabled={loading}>
+        <button type="submit" className={`${buttonClasses('primary', 'lg')} ${styles.saveBtn}`} disabled={loading}>
           {loading ? 'Bezig met opslaan...' : 'Adres opslaan'}
         </button>
       </form>

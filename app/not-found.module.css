@@ -36,25 +36,3 @@
   list-style: none;
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 var(--s-5);
-  border: 1px solid var(--c-text);
-  border-radius: var(--r-0);
-  font-family: var(--f-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: opacity var(--m-fast) var(--m-ease);
-}
-
-.link:hover {
-  opacity: 0.75;
-}
-
-.link:focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 2px;
-}

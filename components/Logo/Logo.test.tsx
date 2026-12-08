@@ -34,7 +34,8 @@ describe('Logo', () => {
     render(<LogoWordmark priority />)
     const img = screen.getByRole('img', { name: '7ENO' })
     expect(img).toHaveAttribute('loading', 'eager')
-    expect(img).toHaveAttribute('fetchpriority', 'high')
+    // High priority is for the page's largest picture, not the small header logo.
+    expect(img).not.toHaveAttribute('fetchpriority')
   })
 
   it('renders the mark as decoration', () => {

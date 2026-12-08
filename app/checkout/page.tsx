@@ -22,6 +22,7 @@ const ADDRESS_FIELDS: { key: keyof AddressForm; label: string; autoComplete: str
 
 export default function CheckoutPage() {
   const items = useCartStore((s) => s.items)
+  const itemCount = items.reduce((n, item) => n + item.quantity, 0)
   const {
     form,
     updateField,
@@ -99,7 +100,7 @@ export default function CheckoutPage() {
             <span className={styles.summaryToggleTotal}>{formatEuro(grandTotal)}</span>
           </button>
           <div id={summaryId} className={styles.summaryBody} data-open={summaryOpen ? 'true' : 'false'}>
-            <h2 className={styles.summaryTitle}>Je bestelling</h2>
+            <p className={styles.summaryTitle}>Je bestelling</p>
             <OrderSummary
               items={items}
               subtotal={subtotal}
@@ -117,7 +118,7 @@ export default function CheckoutPage() {
           <div>
             <h1 className={styles.title}>Afrekenen</h1>
             <p className={styles.count}>
-              {items.length} {items.length > 1 ? 'artikelen' : 'artikel'}
+              {itemCount} {itemCount === 1 ? 'artikel' : 'artikelen'}
             </p>
           </div>
 
@@ -194,7 +195,7 @@ export default function CheckoutPage() {
               </div>
             )}
             {promoMsg && (
-              <p className={styles.message} data-type={promoMsg.type} aria-live="polite">
+              <p className={styles.message} data-type={promoMsg.type} role={promoMsg.type === 'error' ? 'alert' : 'status'}>
                 {promoMsg.text}
                 {promoNeedsLogin && (
                   <>
@@ -212,7 +213,7 @@ export default function CheckoutPage() {
             <p className={styles.guest}>
               Je bestelt als gast.{' '}
               <Link href="/account/login?redirect=/checkout" className={styles.textLink}>
-                Log in
+                Inloggen
               </Link>{' '}
               of{' '}
               <Link href="/account/register" className={styles.textLink}>
@@ -223,7 +224,7 @@ export default function CheckoutPage() {
           )}
 
           {payError && (
-            <p className={styles.error} aria-live="polite">
+            <p className={styles.error} role="alert">
               {payError}
             </p>
           )}

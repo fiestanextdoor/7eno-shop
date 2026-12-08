@@ -61,6 +61,11 @@
   color: var(--c-text);
 }
 
+/* The field is light on a dark band: currentColor would draw the ring navy on navy. */
+.form[data-solid='true'] .input:focus-visible {
+  outline-color: var(--c-focus);
+}
+
 /* In a column the 220px flex basis would become the height. */
 .form[data-compact='true'] .input {
   flex-basis: auto;
