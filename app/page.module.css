@@ -95,88 +95,9 @@
   padding: var(--s-7) var(--l-gutter);
 }
 
-/* Load-in: the letters land one by one, the model steps up, the buttons follow. */
+/* The load-in and the scroll reveals run in GSAP (components/ui/HomeMotion). */
 .letter {
   display: inline-block;
-  animation: letter-in 600ms var(--m-ease-out) both;
-}
-
-.model {
-  animation: model-in 900ms var(--m-ease-out) both;
-}
-
-.heroButtons {
-  animation: rise 500ms var(--m-ease-out) 500ms both;
-}
-
-@keyframes letter-in {
-  from {
-    opacity: 0;
-    transform: translateY(35%) scale(0.92);
-  }
-}
-
-/* Transform only: the model is the largest picture on the page and must paint at once. */
-@keyframes model-in {
-  from {
-    transform: translateX(-50%) translateY(9%);
-  }
-}
-
-/* The picture is drawn open from the bottom edge up. */
-@keyframes unveil {
-  from {
-    clip-path: inset(100% -24px -24px -24px);
-  }
-
-  /* Wider than the picture, so the hover shadow is not cut off. */
-  to {
-    clip-path: inset(-24px);
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-}
-
-/* Scroll-in: a block rises into place while it enters the screen. Tied to the
-   scroll position itself, so it needs no script; a browser without scroll
-   timelines shows the page as it is. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-
-    .product {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-
-    .product:nth-child(2) {
-      animation-range: entry 12% entry 75%;
-    }
-
-    .productPhoto {
-      animation: unveil linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 80%;
-    }
-
-    .mythCard:nth-child(2) {
-      animation-range: entry 10% entry 75%;
-    }
-
-    .mythCard:nth-child(3) {
-      animation-range: entry 20% entry 90%;
-    }
-  }
 }
 
 /* The outline button lies over the picture: it keeps the page colour as its fill. */
@@ -249,119 +170,6 @@
   text-align: center;
 }
 
-/* The two hoodies as product cards: a standing picture, then name and price
-   on one line and the colours under it. The pair is sized from the height of
-   the screen, so the section stays one screen on a laptop. */
-.products {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s-6);
-  width: 100%;
-  max-width: max(560px, calc((100svh - var(--l-chrome) - 340px) * 1.6 + var(--s-6)));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.productLink {
-  display: grid;
-  gap: var(--s-4);
-  color: inherit;
-  text-decoration: none;
-}
-
-.productLink:focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 6px;
-}
-
-/* The picture comes off the page on the hard shadow the logo carries. */
-.productPhoto {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--c-ground);
-  transition: transform var(--m-base) var(--m-ease), box-shadow var(--m-base) var(--m-ease);
-}
-
-.productLink:hover .productPhoto,
-.productLink:focus-visible .productPhoto {
-  transform: translate(-6px, -6px);
-  box-shadow: 12px 12px 0 var(--c-obsidian);
-}
-
-.productSlot {
-  position: absolute;
-  inset: 0;
-  padding: var(--s-5);
-  color: var(--c-text);
-}
-
-.productPack {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 6%;
-  object-fit: contain;
-  background: var(--c-ground);
-  opacity: 0;
-  transform: translateY(4%);
-  transition: opacity var(--m-base) var(--m-ease), transform var(--m-base) var(--m-ease);
-}
-
-.productLink:hover .productPack,
-.productLink:focus-visible .productPack {
-  opacity: 1;
-  transform: none;
-}
-
-/* No hover on a touch screen: show the hoodie itself. */
-@media (hover: none) {
-  .productPack {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.productLine {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--s-4);
-}
-
-.productName {
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-size: clamp(1.25rem, 1.6vw, 1.75rem);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.productPrice {
-  font-size: var(--fs-small);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.productColours {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-}
-
-.productColours .label {
-  margin-left: var(--s-2);
-  opacity: 0.75;
-}
-
-.productChip {
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px currentColor;
-}
 
 .shopTitle,
 .cardTitle,
@@ -525,10 +333,6 @@
 }
 
 @media (min-width: 761px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .uspList {
     flex-direction: row;
     flex-wrap: wrap;
@@ -623,16 +427,4 @@
     min-height: 200px;
   }
 
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .productPhoto,
-  .productPack {
-    transition: none;
-  }
-
-  .productLink:hover .productPhoto,
-  .productLink:focus-visible .productPhoto {
-    transform: none;
-  }
 }

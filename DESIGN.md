@@ -39,6 +39,14 @@ Correcties van Joep op die versie:
 
 9. **Geen aankondigingsbalk.** De navy balk boven de header ("Gratis verzending vanaf €75 · 14 dagen retourneren") is weg, op alle pagina's. Beide feiten staan al bij de beloftes onderin de hero.
 
+10. **"Kies je fit" als draaitafel** (besluit Joep, 8 december; vervangt punt 4, en daarmee vervalt ook de regel "Geen bibliotheek"). Op de navy band staat één product tegelijk op een cream podium (`#F2F0EA`, gelijk aan de achtergrond van de renders) met de harde zwarte schaduw van 12 px. Twee producten: de Fallen Angels Tee en de Sporttas, elk als 36 draaibeelden uit Blender (`public/products/{fallen-angels-tee,sporttas}/spin/`, elke 10 graden, `000` is de voorkant). Ontwerp en afwegingen: `docs/superpowers/specs/2026-12-08-fit-carousel-gsap-design.md`. Code: `components/ui/FitCarousel`.
+   - **Podium:** het product, met de naam groot in Ultra erachter, één tint donkerder dan het podium. De ondergrond van de sectie blijft één token en het podium een los vlak, zodat de sectie later een andere grond kan krijgen.
+   - **Onder of naast het podium:** de naam in Ultra, "Binnenkort beschikbaar", één knop "Op de wachtlijst" naar de 7ONE-band onderaan de homepage (`#wachtlijst`), de teller (01 / 02) en vorige/volgende. Geen prijs, geen productpagina.
+   - **Draaien:** slepen met muis of vinger draait het product, met uitloop; de pijltjes links en rechts draaien per 10 graden als het podium focus heeft. Verticaal scrollen op een telefoon blijft werken.
+   - **Bliksemwissel:** vorige/volgende draait het product een halve slag weg, de bliksem-7 slaat op een crimson flits door het podium, in de flits wisselt het product en het nieuwe draait naar voren. Een live-regio meldt het nieuwe product.
+   - **Scroll:** bij het binnenscrollen draait de tee van voor naar de rugprint. Zodra de bezoeker sleept, een pijltje gebruikt of wisselt, laat de scroll het product met rust.
+   - **Beweging:** GSAP (`gsap`, `@gsap/react`), alles achter `prefers-reduced-motion: no-preference`. Bij reduce draait het product alleen als de bezoeker sleept, zonder uitloop, en is wisselen direct. Zonder JavaScript staan beide producten stil onder elkaar, met naam en knop. Ook de intro van de hero en de onthullingen bij het scrollen lopen nu via GSAP, zodat ze in elke browser werken.
+
 **Hoe de rest van dit document zich hiertoe verhoudt:** hoofdstuk 2 (huisstijl) en hoofdstuk 4 (webshops) blijven gelden. Hoofdstuk 3 (UNBORDERED) deelt het kernidee met de gekozen versie: woordmerk groot, model ervoor. Hoofdstuk 6 beschrijft een verdergaande posterversie daarvan en is een studie, geen opdracht; onderdelen eruit worden alleen overgenomen als Joep erom vraagt. Hoofdstuk 8 (fotobriefing) blijft bruikbaar voor de beelden die nog ontbreken.
 
 ## 1. Scope (ligt vast)

@@ -1,0 +1,178 @@
+/* The turntable: a cream stage on the house's hard black shadow, the name
+   and the way to the waitlist beside it. The stage is its own surface, so
+   the section ground around it can change without touching it. */
+.carousel {
+  display: grid;
+  gap: var(--s-6);
+  width: 100%;
+  max-width: 480px;
+}
+
+/* The stage has the colour baked into the renders, so their edge never shows. */
+.stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--c-bg);
+  box-shadow: 12px 12px 0 var(--c-shadow);
+  /* Sideways is the turntable's, up and down stays the page's scroll. */
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 6px;
+}
+
+/* The name large behind the product, one shade under the stage. */
+.ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 4cqi;
+  font-family: var(--f-display);
+  font-size: 15cqi;
+  line-height: 0.95;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--c-ground);
+  pointer-events: none;
+}
+
+/* The renders are opaque. Darken keeps the darker of picture and stage per
+   pixel: the baked background lets the name through, the product covers it.
+   The name is lighter than the sporttas, so the bag hides it as well. */
+.still,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: darken;
+  -webkit-user-drag: none;
+}
+
+.canvas {
+  visibility: hidden;
+}
+
+.stage[data-live] .canvas {
+  visibility: visible;
+}
+
+.stage[data-live] .still {
+  visibility: hidden;
+}
+
+/* The lightning swap: a crimson flash with the 7 striking through it. Hidden until GSAP shows it. */
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: var(--c-brand);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bolt {
+  width: 46%;
+}
+
+.bolt img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.side {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.info {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+}
+
+.name {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.status {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.cta {
+  margin-top: var(--s-3);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.arrow {
+  width: 44px;
+  padding: 0;
+}
+
+.counter {
+  font-family: var(--f-label);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Without a script the arrows cannot swap; the other product stands below instead. */
+@media (scripting: none) {
+  .controls {
+    display: none;
+  }
+}
+
+/* Laptop and wider: the stage beside its name, sized from the screen height so the section stays one screen. */
+@media (min-width: 1024px) {
+  .carousel {
+    grid-template-columns: auto minmax(240px, 320px);
+    align-items: end;
+    column-gap: var(--s-8);
+    width: auto;
+    max-width: none;
+  }
+
+  .stage {
+    width: clamp(320px, calc((100svh - var(--l-chrome) - 280px) * 0.8), 640px);
+  }
+}
