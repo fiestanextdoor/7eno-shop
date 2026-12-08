@@ -1,0 +1,67 @@
+# "Kies je fit" als draaitafel-carousel, met GSAP
+
+Besluit Joep, 8 december 2026. Branch `feat/fit-carousel`, afgetakt van `huisstijl/v2027`.
+
+## Waarom
+
+De twee kaarten in "Kies je fit" tonen een leeg vak, omdat de modelfoto's nog niet bestaan. Joep wil een carousel waarin het kledingstuk zelf de show is, in 3D, "simpel en effectief", passend bij een shop met maar een paar stukken. Daarnaast moet GSAP de homepage afwerken. Het moet iets eigens van 7ENO zijn, geen kopie van de referenties.
+
+Referenties (Pinterest, allebei video): ORZR (kleding aan een rek, scroll schuift het volgende stuk naar voren) en Entire Studios (één jas groot in het midden, andere varianten wazig aan de zijkant, prijs en één knop).
+
+## Doelen
+
+- "Kies je fit" toont twee nieuwe producten: de **Fallen Angels tee** en de **sporttas**, elk als draaibaar product uit de Blender-renders.
+- Drie eigen momenten: de bliksemwissel, de tee die op scroll naar de rugprint draait, en de productnaam groot achter het product.
+- GSAP op de rest van de homepage: intro van de hero en de scroll-onthullingen.
+
+## Niet doen
+
+- Geen live 3D in de browser (geen three.js, geen GLB of USDZ op de site).
+- De hoodies komen niet in de carousel. Ze blijven bereikbaar via Shop en `/collections/olympn-sport`.
+- Geen productpagina, prijs of koopknop voor de tee en de tas: ze staan nog niet in de shop.
+- De betonnen ruimte (idee Joep, 8 december) wordt nu niet gebouwd. De carousel mag er wel niet tegenin werken: de ondergrond van de sectie blijft één token, het podium is een los vlak.
+
+## Wat mislukt zou zijn
+
+- De pagina wordt merkbaar trager of verspringt bij het laden.
+- De carousel werkt niet zonder muis, of beweegt bij `prefers-reduced-motion: reduce`.
+- Zonder JavaScript of bij een mislukte lading staat er niets: er moet altijd een stilstaand product met naam en knop staan.
+
+## Aanpakken
+
+| | Wat | Afweging |
+|---|---|---|
+| **A, gekozen** | Draaitafel als carousel: één product groot, slepen draait het via 36 draaibeelden | Past bij twee producten, gebruikt wat er ligt, ziet er precies uit als de renders |
+| B | Rek zoals ORZR | Met twee producten hangt er een leeg rek |
+| C | Live 3D | 13 MB per model, trager, andere uitstraling dan de renders |
+
+## Ontwerp
+
+**Beelden.** Bron: `C:\Users\joepa\Documents\Persoonlijk\7eno-blender\producten-3d\{tee,tas}\spin\000.webp` tot en met `350.webp` (36 beelden per product, elke 10 graden, 1200 x 1500, vaste achtergrond `#F2F0EA`, `000` is de voorkant). Ze komen in `public/products/fallen-angels-tee/spin/` en `public/products/sporttas/spin/`. De tas heeft een schaduw in het beeld gebakken.
+
+**Opbouw.** De sectie houdt `id="shop"`, de navy grond en de kop "Kies je fit". Daarin een cream podium (`#F2F0EA`, gelijk aan de renders, zodat de rand van het beeld niet zichtbaar is) met de harde zwarte schaduw van de huisstijl. Op het podium het product, erachter de naam groot in Ultra. Onder het podium: naam, "Binnenkort beschikbaar", één knop naar de wachtlijst onderaan de homepage, een teller (01 / 02) en vorige/volgende.
+
+**Draaien.** Slepen (muis en touch) draait het product, met uitloop. Pijltjes links en rechts draaien per stap als het podium focus heeft. Verticaal scrollen op een telefoon blijft werken.
+
+**Bliksemwissel.** Vorige/volgende: het product draait een halve slag weg, de bliksem-7 uit het beeldmerk slaat als flits door het podium, in de flits wisselt het product, het nieuwe draait naar voren. Naam en teller wisselen mee.
+
+**Scroll.** Bij het binnenscrollen draait de tee van voor naar achter en eindigt met de rugprint naar de kijker. Zodra de bezoeker zelf sleept of wisselt, laat de scroll het product met rust.
+
+**Rest van de homepage.** Hero: woordmerk en model komen bij het laden in één korte beweging binnen, zonder de LCP te vertragen (het beeld is er direct, alleen de beweging is extra). De `.reveal`-onthullingen gaan van CSS scroll-tijdlijnen naar GSAP ScrollTrigger, zodat ze in elke browser werken.
+
+**Toegankelijkheid en terugval.** Alles in `gsap.matchMedia()` achter `prefers-reduced-motion: no-preference`. Bij reduce: geen beweging, wisselen is direct, de tee staat op de rugprint of de voorkant stil. Zonder JS: het eerste beeld van elk product, naam en knop. Knoppen zijn echte `<button>`s met een naam, de wissel wordt aangekondigd via een live-regio.
+
+**Prestaties.** GSAP alleen in clientcomponenten. Het eerste beeld van het actieve product laadt gewoon, de overige 35 pas wanneer de sectie in de buurt komt, de tas pas bij de eerste wissel of in rusttijd.
+
+## Aan de bouwer
+
+- Bestandsindeling, namen en de precieze timing van de animaties.
+- De vorm van de bliksemflits (uit de bestaande merkbestanden in `public/brand` of `lib/brand`).
+- De bestaande tests in `app/page.test.tsx` die de twee hoodiekaarten beschrijven, gaan mee naar de nieuwe opzet.
+- `DESIGN.md` hoofdstuk 0 krijgt een punt 10 dat punt 4 vervangt, en de regel "geen bibliotheek" vervalt daar.
+
+## Keuzes van Claude, niet van Joep
+
+- GSAP als nieuwe dependency (`gsap`, `@gsap/react`); Joep vroeg om GSAP, de pakketkeuze is van mij.
+- De knop gaat naar de bestaande wachtlijst onderaan de homepage (door Joep goedgekeurd als voorstel).
+- Productnamen op de site: "Fallen Angels Tee" en "Sporttas". Aanpassen als Joep andere namen wil.
