@@ -49,7 +49,7 @@ export default function SiteHeader({ nav, cartCount, currentPath, menuOpen, onMe
                   href={item.href}
                   className={styles.navLink}
                   onClick={(event) => scrollToPart(event, item.href, currentPath)}
-                  aria-current={isActivePath(item.activeOn ?? item.href, currentPath) ? 'page' : undefined}
+                  aria-current={isActivePath(item.href, currentPath) ? 'page' : undefined}
                 >
                   {item.label}
                 </Link>

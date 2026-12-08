@@ -1,4 +1,4 @@
-import { FRAME_COUNT, frameAt, frameSrc } from './spin'
+import { FRAME_COUNT, frameAt, frameSrc, stepAngle } from './spin'
 
 describe('frameAt', () => {
   it('rounds an angle to the nearest of the 36 pictures', () => {
@@ -23,5 +23,14 @@ describe('frameSrc', () => {
     expect(frameSrc('sporttas', 0)).toBe('/products/sporttas/spin/000.webp')
     expect(frameSrc('fallen-angels-tee', 18)).toBe('/products/fallen-angels-tee/spin/180.webp')
     expect(frameSrc('sporttas', FRAME_COUNT - 1)).toBe('/products/sporttas/spin/350.webp')
+  })
+})
+
+describe('stepAngle', () => {
+  it('lands one picture on from the nearest one, so a half-turned spin snaps back onto the grid', () => {
+    expect(stepAngle(0, 1)).toBe(10)
+    expect(stepAngle(0, -1)).toBe(-10)
+    expect(stepAngle(183, 1)).toBe(190)
+    expect(stepAngle(187, -1)).toBe(180)
   })
 })

@@ -3,30 +3,28 @@ export interface NavItem {
   href: string
   /** mailto or another site: rendered as a plain anchor, not a route link. */
   external?: boolean
-  /** The path that marks this item as current, when its href is an anchor on another page. */
-  activeOn?: string
 }
 
 /**
  * Header and mobile menu. Short on purpose: the shop holds two pieces, so no
- * mega menu, and "Shop" jumps to those pieces on the home page.
+ * mega menu.
  */
 export const MAIN_NAV: NavItem[] = [
-  { label: 'Shop', href: '/#shop', activeOn: '/shop' },
+  { label: 'Shop', href: '/shop' },
   { label: 'OLYMPN Sport', href: '/#drop' },
   { label: 'Over 7ENO', href: '/about' },
 ]
 
 /** The two buttons of the home page's hero; on a wide screen they stand in the header there. */
 export const HERO_NAV: NavItem[] = [
-  { label: 'Shop de drop', href: '/#shop' },
+  { label: 'Shop de drop', href: '/collections/olympn-sport' },
   { label: 'Het verhaal', href: '/#drop' },
 ]
 
-/** Footer, "Shop": both hoodies are chosen in the same part of the home page. */
+/** Footer, "Shop": both hoodies are chosen on the drop's page. */
 export const SHOP_NAV: NavItem[] = [
-  { label: 'Oversized hoodie', href: '/#shop' },
-  { label: 'Relaxed hoodie', href: '/#shop' },
+  { label: 'Oversized hoodie', href: '/collections/olympn-sport' },
+  { label: 'Relaxed hoodie', href: '/collections/olympn-sport' },
   { label: 'Archief', href: '/archive' },
 ]
 
@@ -44,7 +42,7 @@ export const LEGAL_NAV: NavItem[] = [
 ]
 
 /**
- * On the home page a menu item such as "/#shop" travels to that part of the
+ * On the home page a menu item such as "/#drop" travels to that part of the
  * page (smoothly, by the page's scroll-behavior) instead of jumping there.
  */
 export function scrollToPart(event: { preventDefault(): void }, href: string, path: string): void {

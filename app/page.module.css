@@ -95,9 +95,43 @@
   padding: var(--s-7) var(--l-gutter);
 }
 
-/* The load-in and the scroll reveals run in GSAP (components/ui/HomeMotion). */
 .letter {
   display: inline-block;
+}
+
+/* Load-in, from the first paint on: transform only, so nothing that is painted
+   disappears or jumps, and the LCP picture counts at once. The scroll reveals
+   run in GSAP (components/ui/HomeMotion). */
+@media (prefers-reduced-motion: no-preference) {
+  .letter {
+    animation: letter-in 700ms var(--m-ease-out) both;
+  }
+
+  .model {
+    animation: model-in 900ms var(--m-ease-out) both;
+  }
+
+  .heroButtons {
+    animation: buttons-in 600ms var(--m-ease-out) 200ms both;
+  }
+}
+
+@keyframes letter-in {
+  from {
+    transform: translateY(8%) scale(0.96);
+  }
+}
+
+@keyframes model-in {
+  from {
+    transform: translateX(-50%) translateY(4%);
+  }
+}
+
+@keyframes buttons-in {
+  from {
+    transform: translateY(16px);
+  }
 }
 
 /* The outline button lies over the picture: it keeps the page colour as its fill. */

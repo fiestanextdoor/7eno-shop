@@ -2,11 +2,11 @@ import { render, screen, within } from '@testing-library/react'
 import SiteFooter from './SiteFooter'
 
 describe('SiteFooter', () => {
-  it('sends both hoodies to the shop on the home page, and keeps the archive', () => {
+  it('sends both hoodies to the drop page, and keeps the archive', () => {
     render(<SiteFooter />)
     const shop = screen.getByRole('navigation', { name: 'Shop' })
-    expect(within(shop).getByRole('link', { name: 'Oversized hoodie' })).toHaveAttribute('href', '/#shop')
-    expect(within(shop).getByRole('link', { name: 'Relaxed hoodie' })).toHaveAttribute('href', '/#shop')
+    expect(within(shop).getByRole('link', { name: 'Oversized hoodie' })).toHaveAttribute('href', '/collections/olympn-sport')
+    expect(within(shop).getByRole('link', { name: 'Relaxed hoodie' })).toHaveAttribute('href', '/collections/olympn-sport')
     expect(within(shop).getByRole('link', { name: 'Archief' })).toHaveAttribute('href', '/archive')
   })
 

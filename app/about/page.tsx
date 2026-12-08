@@ -96,7 +96,7 @@ export default function AboutPage() {
             <section className={styles.block}>
               <h2 className={styles.heading}>De collectie</h2>
               <p>
-                <Link href="/#shop" className={styles.link}>OLYMPN Sport</Link>: hoodies in twee pasvormen,
+                <Link href="/collections/olympn-sport" className={styles.link}>OLYMPN Sport</Link>: hoodies in twee pasvormen,
                 Oversized en Relaxed, elk in vier kleuren.
               </p>
               <p>

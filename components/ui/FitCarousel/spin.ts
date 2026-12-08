@@ -11,3 +11,8 @@ export function frameAt(angle: number): number {
 export function frameSrc(slug: string, frame: number): string {
   return `/products/${slug}/spin/${String(frame * FRAME_STEP).padStart(3, '0')}.webp`
 }
+
+/** The angle one picture further (step 1) or back (-1) from the picture nearest to `angle`. */
+export function stepAngle(angle: number, step: number): number {
+  return (Math.round(angle / FRAME_STEP) + step) * FRAME_STEP
+}

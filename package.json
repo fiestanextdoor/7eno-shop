@@ -16,7 +16,6 @@
     "qa:lighthouse": "node scripts/lighthouse-report.mjs"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
     "@stripe/stripe-js": "^9.4.0",
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.105.4",

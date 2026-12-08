@@ -1,30 +1,80 @@
-/* The turntable: a cream stage on the house's hard black shadow, the name
-   and the way to the waitlist beside it. The stage is its own surface, so
-   the section ground around it can change without touching it. */
+/* The turntable: a cream stage on the house's hard black shadow, the product's
+   name very large on the section ground behind it (as the wordmark behind the
+   model in the hero), the arrows right under the stage and the name and the
+   way to the waitlist after them. The stage is its own surface, so the section
+   ground around it can change without touching it. */
 .carousel {
   display: grid;
-  gap: var(--s-6);
+  grid-template-areas:
+    'stage'
+    'controls'
+    'info';
+  gap: var(--s-5);
   width: 100%;
   max-width: 480px;
 }
 
-/* The stage has the colour baked into the renders, so their edge never shows. */
+.stageArea {
+  grid-area: stage;
+  position: relative;
+}
+
+/* Centred on the stage, which is centred in the section; it may run past the
+   section's edges, where the section's overflow cuts it off. */
+.names {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.bigName {
+  grid-area: 1 / 1;
+  justify-self: center;
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 22vw;
+  line-height: 0.8;
+  white-space: pre;
+  text-transform: uppercase;
+  /* Decorative: one step lighter than the navy ground. */
+  color: color-mix(in srgb, var(--c-inverse-bg) 88%, var(--c-inverse-text));
+  visibility: hidden;
+}
+
+.bigName[data-active] {
+  visibility: visible;
+}
+
+.bigName span {
+  display: inline-block;
+}
+
+/* The stage has the colour baked into the renders, so their edge never shows.
+   Narrower than the column on a phone, so the big name shows on both sides. */
 .stage {
   position: relative;
-  isolation: isolate;
-  container-type: inline-size;
+  z-index: 1;
+  width: 84%;
+  margin-inline: auto;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--c-bg);
   box-shadow: 12px 12px 0 var(--c-shadow);
   /* Sideways is the turntable's, up and down stays the page's scroll. */
   touch-action: pan-y;
-  cursor: grab;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.stage:active {
+.stage[data-draggable] {
+  cursor: grab;
+}
+
+.stage[data-draggable]:active {
   cursor: grabbing;
 }
 
@@ -33,34 +83,12 @@
   outline-offset: 6px;
 }
 
-/* The name large behind the product, one shade under the stage. */
-.ghost {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding: 0 4cqi;
-  font-family: var(--f-display);
-  font-size: 15cqi;
-  line-height: 0.95;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--c-ground);
-  pointer-events: none;
-}
-
-/* The renders are opaque. Darken keeps the darker of picture and stage per
-   pixel: the baked background lets the name through, the product covers it.
-   The name is lighter than the sporttas, so the bag hides it as well. */
 .still,
 .canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  mix-blend-mode: darken;
   -webkit-user-drag: none;
 }
 
@@ -99,38 +127,13 @@
   height: auto;
 }
 
-.side {
-  display: grid;
-  gap: var(--s-6);
-}
-
-.info {
-  display: grid;
-  justify-items: start;
-  gap: var(--s-3);
-}
-
-.name {
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.status {
-  font-size: var(--fs-small);
-  font-weight: 600;
-}
-
-.cta {
-  margin-top: var(--s-3);
-}
-
 .controls {
+  grid-area: controls;
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: var(--s-4);
+  margin-top: var(--s-2);
 }
 
 .arrow {
@@ -146,6 +149,31 @@
   font-variant-numeric: tabular-nums;
 }
 
+.info {
+  grid-area: info;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  text-align: center;
+}
+
+.name {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.4vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.status {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.cta {
+  margin-top: var(--s-3);
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -155,24 +183,46 @@
   white-space: nowrap;
 }
 
-/* Without a script the arrows cannot swap; the other product stands below instead. */
+/* Without a script: the other product stands below as a carousel of its own,
+   same width and place. Only then: with a script the noscript holds raw text. */
 @media (scripting: none) {
+  .fallback {
+    display: contents;
+  }
+
   .controls {
     display: none;
   }
 }
 
-/* Laptop and wider: the stage beside its name, sized from the screen height so the section stays one screen. */
+/* Laptop and wider: the stage in the middle of the section, sized from the
+   screen height so the section stays one screen; the name and the button on
+   its left, the arrows on its right, both on the stage's lower edge, under the
+   big name. */
 @media (min-width: 1024px) {
   .carousel {
-    grid-template-columns: auto minmax(240px, 320px);
+    grid-template-areas: 'info stage controls';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: end;
     column-gap: var(--s-8);
-    width: auto;
     max-width: none;
   }
 
   .stage {
     width: clamp(320px, calc((100svh - var(--l-chrome) - 280px) * 0.8), 640px);
+  }
+
+  .bigName {
+    font-size: 16vw;
+  }
+
+  .info {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .controls {
+    justify-content: flex-start;
+    margin-top: 0;
   }
 }

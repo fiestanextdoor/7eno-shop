@@ -1,5 +1,4 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import { MAIN_NAV } from '@/lib/nav'
 import HomePage from './page'
 
 describe('home', () => {
@@ -8,7 +7,7 @@ describe('home', () => {
     expect(screen.getByRole('heading', { level: 1, name: '7ENO' })).toBeInTheDocument()
     const hero = screen.getByRole('region', { name: 'Editie 02, OLYMPN Sport' })
     expect(within(hero).getByRole('img', { name: 'Model in de OLYMPN Sport Relaxed hoodie in Dune' })).toBeInTheDocument()
-    expect(within(hero).getByRole('link', { name: 'Shop de drop' })).toHaveAttribute('href', '#shop')
+    expect(within(hero).getByRole('link', { name: 'Shop de drop' })).toHaveAttribute('href', '/collections/olympn-sport')
     expect(within(hero).getByRole('link', { name: 'Het verhaal' })).toHaveAttribute('href', '#drop')
     expect(hero.querySelectorAll('p')).toHaveLength(0)
     expect(container.querySelectorAll('video')).toHaveLength(0)
@@ -21,11 +20,12 @@ describe('home', () => {
     expect(usps).toHaveTextContent('Gratis verzending vanaf €75')
   })
 
-  it('is the shop: the turntable with the first product, its name, the counter and the way to the waitlist', () => {
+  it('is the new pieces: the turntable with the first product, its name, the counter and the way to the waitlist', () => {
     const { container } = render(<HomePage />)
-    expect(MAIN_NAV[0]).toMatchObject({ label: 'Shop', href: '/#shop' })
     const shop = container.querySelector<HTMLElement>('#shop')!
     expect(within(shop).getByRole('heading', { level: 2, name: 'Kies je fit' })).toBeInTheDocument()
+    expect(shop).toHaveTextContent('Nieuw · binnenkort')
+    expect(shop).not.toHaveTextContent(/hoodie/i)
     expect(within(shop).getByRole('heading', { level: 3, name: 'Fallen Angels Tee' })).toBeInTheDocument()
     expect(within(shop).getByRole('img', { name: 'Fallen Angels Tee, voorkant' })).toHaveAttribute('src', '/products/fallen-angels-tee/spin/000.webp')
     expect(within(shop).getByText('Binnenkort beschikbaar')).toBeInTheDocument()
@@ -52,7 +52,7 @@ describe('home', () => {
     const { container } = render(<HomePage />)
     const drop = container.querySelector<HTMLElement>('#drop')!
     expect(within(drop).getByRole('heading', { level: 2 })).toHaveTextContent('DivineAuthority.')
-    expect(within(drop).getByRole('link', { name: 'Kies je fit' })).toHaveAttribute('href', '#shop')
+    expect(within(drop).getByRole('link', { name: 'Shop de drop' })).toHaveAttribute('href', '/collections/olympn-sport')
     const myth = container.querySelector<HTMLElement>('#mythe')!
     expect(within(myth).getByRole('heading', { level: 2, name: 'De mythe achter 7ENO' })).toBeInTheDocument()
     expect(within(myth).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['De bliksem', 'De olijfkrans', 'De Olympus'])

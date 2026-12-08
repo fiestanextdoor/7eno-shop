@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { buttonClasses } from '@/components/ui/Button/Button'
 import FitCarousel, { type SpinProduct } from '@/components/ui/FitCarousel/FitCarousel'
 import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
@@ -99,7 +100,6 @@ export default function HomePage() {
             loading="eager"
             fetchPriority="high"
             className={styles.letter}
-            data-intro="letter"
           />
         </h1>
         <Image
@@ -111,10 +111,9 @@ export default function HomePage() {
           loading="eager"
           fetchPriority="high"
           className={styles.model}
-          data-intro="model"
         />
-        <div className={styles.heroButtons} data-intro="buttons">
-          <a href="#shop" className={buttonClasses('primary', 'lg')}>Shop de drop</a>
+        <div className={styles.heroButtons}>
+          <Link href="/collections/olympn-sport" className={buttonClasses('primary', 'lg')}>Shop de drop</Link>
           <a href="#drop" className={`${buttonClasses('ghost', 'lg')} ${styles.onPage}`}>Het verhaal</a>
         </div>
       </section>
@@ -133,7 +132,7 @@ export default function HomePage() {
 
       <section id="shop" className={styles.shop} data-tone="dark" aria-labelledby="home-shop-title">
         <div className={styles.shopHead} data-reveal>
-          <p className={styles.label}>Editie 02 · OLYMPN Sport</p>
+          <p className={styles.label}>Nieuw · binnenkort</p>
           <h2 id="home-shop-title" className={styles.shopTitle}>Kies je fit</h2>
         </div>
         <FitCarousel products={SPIN_PRODUCTS} waitlistHref="#wachtlijst" />
@@ -145,7 +144,7 @@ export default function HomePage() {
             <p className={styles.label}>New in · Editie 02</p>
             <h2 id="home-drop-title" className={styles.cardTitle}>Divine<br />Authority.</h2>
             <p>OLYMPN Sport. Twee hoodies, oversized en relaxed, elk in vier kleuren.</p>
-            <a href="#shop" className={buttonClasses('primary', 'lg')}>Kies je fit</a>
+            <Link href="/collections/olympn-sport" className={buttonClasses('primary', 'lg')}>Shop de drop</Link>
           </div>
         </div>
         <figure className={`${styles.slot} ${styles.campaignSlot}`}>
