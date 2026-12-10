@@ -60,8 +60,18 @@ Referenties (Pinterest, allebei video): ORZR (kleding aan een rek, scroll schuif
 - De bestaande tests in `app/page.test.tsx` die de twee hoodiekaarten beschrijven, gaan mee naar de nieuwe opzet.
 - `DESIGN.md` hoofdstuk 0 krijgt een punt 10 dat punt 4 vervangt, en de regel "geen bibliotheek" vervalt daar.
 
+## Aanvulling 10 december 2026: engelen en gespiegelde driedeling
+
+Besluit Joep, 10 december 2026, branch `feat/fit-carousel-engelen`. Naar een referentievideo (een donker beeld achter de tekst dat bij een wissel in één doorlopende beweging naar zijn nieuwe plek glijdt en draait, terwijl de tekstregels één voor één wegschuiven en de nieuwe gestaffeld binnenkomen). Overgenomen is de bewegingskwaliteit, niet het uiterlijk.
+
+- **Engelen achter de producten.** De vallende engel bij de Tee, de aartsengel bij de Sporttas, als still (`public/products/engelen/`, verkleind tot 1400 en 1600 px breed, ongeveer 130 kB elk). Geen live 3D. Decoratie: `alt=""`, `aria-hidden`, geen klikken.
+- **Gespiegelde driedeling.** Laptop: Tee engel, product, maat en winkelwagen; Sporttas precies andersom. Telefoon: de engel boven en achter het podium, links of rechts; pijlen, naam en knop eronder.
+- **Het blok beweegt als geheel.** De engel glijdt achter het podium naar de andere kant en gaat daar over in de andere engel, de regels van het koopblok gaan en komen gestaffeld, product, grote naam en bliksem zoals eerder. Alleen transform en opacity, binnen `gsap.matchMedia()` achter `prefers-reduced-motion: no-preference`. Een klik tijdens een wissel wacht tot de wissel staat.
+- **Kopen.** Dit vervangt "geen prijs of koopknop" uit Niet doen, maar alleen met echte data: krijgt een product `buy` (provider, product-id, varianten), dan toont het koopblok prijs, maatkeuze en "In winkelwagen" met de bestaande winkelwagen. Zonder `buy` blijft het "Binnenkort beschikbaar" met de wachtlijstknop. Op 10 december staan beide producten niet in de Printful-winkel, dus geeft de homepage geen `buy` mee.
+
 ## Keuzes van Claude, niet van Joep
 
 - GSAP als nieuwe dependency (`gsap`, `@gsap/react`); Joep vroeg om GSAP, de pakketkeuze is van mij.
 - De knop gaat naar de bestaande wachtlijst onderaan de homepage (door Joep goedgekeurd als voorstel).
 - Productnamen op de site: "Fallen Angels Tee" en "Sporttas". Aanpassen als Joep andere namen wil.
+- 10 december: de grote naam en de bliksemwissel blijven naast de engelen staan; de pijlen staan voortaan onder het podium in plaats van naast het podium; op een telefoon glijdt de engel minstens een derde van de breedte, omdat de twee kanten daar dicht bij elkaar liggen.

@@ -1,22 +1,38 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
+import { flushSync } from 'react-dom'
 import Image from 'next/image'
-import { buttonClasses } from '@/components/ui/Button/Button'
+import Button, { buttonClasses } from '@/components/ui/Button/Button'
+import SizeSelector from '@/components/ui/SizeSelector/SizeSelector'
+import { usePurchase } from '@/hooks/usePurchase'
 import { BEELDMERK } from '@/lib/brand'
+import type { NormalizedVariant, Provider } from '@/types/catalog'
 import { FRAME_COUNT, frameAt, frameSrc, stepAngle } from './spin'
 import type { SpinMotion } from './motion'
 import styles from './FitCarousel.module.css'
+
+/** What the shop knows about a product once it is for sale: its sizes and prices. */
+export interface SpinBuy {
+  provider: Provider
+  productId: string
+  variants: NormalizedVariant[]
+  soldOut: boolean
+}
 
 export interface SpinProduct {
   /** Folder under public/products holding spin/000.webp to spin/350.webp. */
   slug: string
   name: string
+  /** A figure from the engraving, large behind the product. Decoration only. */
+  angel: { src: string; width: number; height: number }
+  /** Sizes and "In winkelwagen" once the product is in the shop; without it, the waitlist. */
+  buy?: SpinBuy | null
 }
 
 interface FitCarouselProps {
   products: SpinProduct[]
-  /** Where the one button leads: the waitlist on the same page. */
+  /** Where the waitlist button leads: the waitlist on the same page. */
   waitlistHref: string
 }
 
@@ -47,6 +63,9 @@ function preloadAll(slug: string) {
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
+/** Every other product stands mirrored: angel, product, buying becomes buying, product, angel. */
+export const isMirrored = (index: number) => index % 2 === 1
+
 // False in the server's HTML and during hydration, true after: the drag and key hints only exist with a script.
 const noSubscribe = () => () => {}
 const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => false)
@@ -60,27 +79,87 @@ function BigName({ product, index, active }: { product: SpinProduct; index: numb
   )
 }
 
+/** The angel of one product on its own side of the stage; the inactive one waits hidden for a swap. */
+function Angel({ product, index, active }: { product: SpinProduct; index: number; active: boolean }) {
+  const { src, width, height } = product.angel
+  return (
+    <div
+      data-angel={index}
+      data-active={active ? '' : undefined}
+      data-mirrored={isMirrored(index) ? '' : undefined}
+      data-wide={width > height * 1.2 ? '' : undefined}
+      className={styles.angel}
+    >
+      <Image src={src} alt="" width={width} height={height} sizes="(min-width: 1024px) 50vw, 90vw" className={styles.angelImage} draggable={false} />
+    </div>
+  )
+}
+
 /** The still front of a product: what shows before the frames are drawn, when one fails, or without a script. */
 function Still({ product }: { product: SpinProduct }) {
   // Unoptimized so the canvas reuses the same file from the cache instead of fetching a second copy.
   return <Image src={frameSrc(product.slug, 0)} alt={`${product.name}, voorkant`} width={FRAME_W} height={FRAME_H} unoptimized className={styles.still} />
 }
 
-function Info({ product, waitlistHref }: { product: SpinProduct; waitlistHref: string }) {
+/** Size, price and "In winkelwagen", with the shop's own buy state. Lines carry data-line so a swap can move them. */
+function Buy({ product, buy, waitlistHref }: { product: SpinProduct; buy: SpinBuy; waitlistHref: string }) {
+  const purchase = usePurchase({
+    provider: buy.provider,
+    productId: buy.productId,
+    productName: product.name,
+    variants: buy.variants,
+    soldOut: buy.soldOut,
+    imageFor: () => frameSrc(product.slug, 0),
+  })
+  if (buy.soldOut) {
+    return (
+      <>
+        <p data-line className={styles.status}>Uitverkocht</p>
+        <a data-line href={waitlistHref} className={`${buttonClasses('primary', 'lg')} ${styles.cta}`}>Op de wachtlijst</a>
+      </>
+    )
+  }
   return (
-    <div className={styles.info}>
-      <h3 className={styles.name}>{product.name}</h3>
-      <p className={styles.status}>Binnenkort beschikbaar</p>
-      <a href={waitlistHref} className={`${buttonClasses('primary', 'lg')} ${styles.cta}`}>Op de wachtlijst</a>
-    </div>
+    <>
+      {purchase.price && <p data-line className={styles.status}>{purchase.price}</p>}
+      {purchase.sizes.length > 1 && (
+        <div data-line className={styles.sizes}>
+          <SizeSelector sizes={purchase.sizes} value={purchase.selectedSize} onChange={purchase.selectSize} />
+        </div>
+      )}
+      <div data-line className={styles.cta}>
+        <Button variant="primary" size="lg" onClick={purchase.addToCart} disabled={purchase.needsSize || purchase.selectionSoldOut}>
+          {purchase.added ? 'Toegevoegd' : purchase.selectionSoldOut ? 'Uitverkocht' : purchase.needsSize ? 'Kies een maat' : 'In winkelwagen'}
+        </Button>
+      </div>
+    </>
+  )
+}
+
+function InfoLines({ product, waitlistHref }: { product: SpinProduct; waitlistHref: string }) {
+  return (
+    <>
+      <h3 data-line className={styles.name}>{product.name}</h3>
+      {product.buy ? (
+        <Buy product={product} buy={product.buy} waitlistHref={waitlistHref} />
+      ) : (
+        <>
+          <p data-line className={styles.status}>Binnenkort beschikbaar</p>
+          <a data-line href={waitlistHref} className={`${buttonClasses('primary', 'lg')} ${styles.cta}`}>Op de wachtlijst</a>
+        </>
+      )}
+    </>
   )
 }
 
 /**
- * "Kies je fit" as a turntable: one product at a time on a cream stage, turned
- * by dragging or the arrow keys through 36 rendered pictures, swapped with a
- * flash of the lightning 7. The motion layer (GSAP) loads when the section
- * comes near; until then, and without it, the buttons swap at once.
+ * "Kies je fit" as a turntable: one product at a time on a cream stage, its
+ * angel large on one side and the way to buy on the other, mirrored for every
+ * second product. The product turns by dragging or the arrow keys through 36
+ * rendered pictures. A swap moves the whole block: the angel glides behind the
+ * stage to the other side, the lines leave and the new ones come in. The
+ * motion layer (GSAP) loads when the section comes near; until then, and
+ * without it, the buttons swap at once.
  */
 export default function FitCarousel({ products, waitlistHref }: FitCarouselProps) {
   const stageRef = useRef<HTMLDivElement>(null)
@@ -88,6 +167,8 @@ export default function FitCarousel({ products, waitlistHref }: FitCarouselProps
   const flashRef = useRef<HTMLDivElement>(null)
   const boltRef = useRef<HTMLSpanElement>(null)
   const namesRef = useRef<HTMLDivElement>(null)
+  const angelsRef = useRef<HTMLDivElement>(null)
+  const infoRef = useRef<HTMLDivElement>(null)
   const spin = useRef({ angle: 0 })
   const active = useRef(0)
   const drawn = useRef('')
@@ -134,10 +215,10 @@ export default function FitCarousel({ products, waitlistHref }: FitCarouselProps
       preloadAll(products[active.current].slug)
       draw()
       import('./motion').then(({ attachMotion }) => {
-        const [flash, bolt, names] = [flashRef.current, boltRef.current, namesRef.current]
-        if (gone || !flash || !bolt || !names) return
+        const [flash, bolt, names, angels, info] = [flashRef.current, boltRef.current, namesRef.current, angelsRef.current, infoRef.current]
+        if (gone || !flash || !bolt || !names || !angels || !info) return
         motion.current = attachMotion({
-          stage, flash, bolt, names, spin: spin.current, draw,
+          stage, flash, bolt, names, angels, info, spin: spin.current, draw,
           canScrollTurn: () => active.current === 0 && spin.current.angle === 0,
         })
       })
@@ -154,11 +235,18 @@ export default function FitCarousel({ products, waitlistHref }: FitCarouselProps
   const warmAll = () => products.forEach((p) => preloadAll(p.slug))
 
   const swap = (step: number) => {
+    const current = motion.current
+    // A click during a swap is kept and runs when the swap lands, so nothing jumps.
+    if (current?.busy()) {
+      current.whenIdle(() => swap(step))
+      return
+    }
     const from = active.current
     const next = (from + step + products.length) % products.length
     preloadAll(products[next].slug)
-    if (motion.current) {
-      motion.current.swap(from, next, () => show(next))
+    if (current) {
+      // flushSync: the new lines must be in the DOM before the motion layer picks them up.
+      current.swap(from, next, () => flushSync(() => show(next)))
     } else {
       spin.current.angle = 0
       show(next)
@@ -190,10 +278,13 @@ export default function FitCarousel({ products, waitlistHref }: FitCarouselProps
 
   return (
     <>
-      <div className={styles.carousel}>
+      <div className={styles.carousel} data-mirrored={isMirrored(index) ? '' : undefined}>
         <div className={styles.stageArea}>
           <div ref={namesRef} className={styles.names} aria-hidden="true">
             {products.map((p, i) => <BigName key={p.slug} product={p} index={i} active={i === index} />)}
+          </div>
+          <div ref={angelsRef} className={styles.angels} aria-hidden="true">
+            {products.map((p, i) => <Angel key={p.slug} product={p} index={i} active={i === index} />)}
           </div>
           <div ref={stageRef} className={styles.stage} {...turnable}>
             <Still product={product} />
@@ -214,18 +305,22 @@ export default function FitCarousel({ products, waitlistHref }: FitCarouselProps
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
           </button>
         </div>
-        <Info product={product} waitlistHref={waitlistHref} />
+        <div ref={infoRef} className={styles.info}>
+          {/* Keyed: a new product starts with its own, empty size choice. */}
+          <InfoLines key={product.slug} product={product} waitlistHref={waitlistHref} />
+        </div>
         <p className={styles.srOnly} aria-live="polite">{announce}</p>
       </div>
-      {/* Without a script the buttons cannot swap: every other product stands still below the first. */}
+      {/* Without a script the buttons cannot swap: every other product stands still below the first, mirrored as it would be. */}
       <noscript className={styles.fallback}>
         {products.slice(1).map((other, i) => (
-          <div key={other.slug} className={styles.carousel}>
+          <div key={other.slug} className={styles.carousel} data-mirrored={isMirrored(i + 1) ? '' : undefined}>
             <div className={styles.stageArea}>
               <div className={styles.names} aria-hidden="true"><BigName product={other} index={i + 1} active /></div>
+              <div className={styles.angels} aria-hidden="true"><Angel product={other} index={i + 1} active /></div>
               <div className={styles.stage}><Still product={other} /></div>
             </div>
-            <Info product={other} waitlistHref={waitlistHref} />
+            <div className={styles.info}><InfoLines product={other} waitlistHref={waitlistHref} /></div>
           </div>
         ))}
       </noscript>

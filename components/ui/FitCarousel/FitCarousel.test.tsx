@@ -1,10 +1,12 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
-import FitCarousel from './FitCarousel'
+import { useCartStore } from '@/store/cart'
+import type { NormalizedVariant } from '@/types/catalog'
+import FitCarousel, { type SpinProduct } from './FitCarousel'
 
-const PRODUCTS = [
-  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee' },
-  { slug: 'sporttas', name: 'Sporttas' },
+const PRODUCTS: SpinProduct[] = [
+  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', angel: { src: '/products/engelen/gevallen.webp', width: 1400, height: 1456 } },
+  { slug: 'sporttas', name: 'Sporttas', angel: { src: '/products/engelen/aarts.webp', width: 1600, height: 1015 } },
 ]
 
 const carousel = <FitCarousel products={PRODUCTS} waitlistHref="#wachtlijst" />
@@ -31,6 +33,11 @@ function nearAtOnce() {
     disconnect() {}
   } as unknown as typeof IntersectionObserver
 }
+
+const variant = (id: string, size: string): NormalizedVariant => ({
+  provider: 'printful', productId: 'p1', id, name: `Fallen Angels Tee / ${size}`, size, color: 'Black', colorCode: '#000000',
+  priceCents: 3500, currency: 'EUR', inStock: true, imageUrl: null,
+})
 
 afterEach(() => {
   window.matchMedia = originalMatchMedia
@@ -96,5 +103,59 @@ describe('FitCarousel', () => {
     expect(html).not.toContain('tabindex')
     expect(html).not.toContain('pijltjestoetsen')
     expect(html).toMatch(/<noscript[^>]*>[\s\S]*Sporttas[\s\S]*<\/noscript>/)
+  })
+
+  it('mirrors every second product and keeps the angels as decoration that only the active one shows', () => {
+    const { container } = render(carousel)
+    const block = container.firstElementChild as HTMLElement
+    const angels = container.querySelectorAll('[data-angel]')
+    expect(angels).toHaveLength(2)
+    angels.forEach((angel) => {
+      expect(angel.closest('[aria-hidden="true"]')).not.toBeNull()
+      expect(angel.querySelector('img')).toHaveAttribute('alt', '')
+    })
+    expect(block).not.toHaveAttribute('data-mirrored')
+    expect(angels[0]).toHaveAttribute('data-active')
+    expect(angels[1]).toHaveAttribute('data-mirrored')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
+    expect(block).toHaveAttribute('data-mirrored')
+    expect(angels[0]).not.toHaveAttribute('data-active')
+    expect(angels[1]).toHaveAttribute('data-active')
+  })
+
+  it('keeps a click made during a swap and runs it when the swap lands', async () => {
+    prefer('no-preference')
+    nearAtOnce()
+    render(carousel)
+    await waitFor(() => expect(stage()).toHaveAttribute('data-draggable'))
+    fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
+    await waitFor(() => expect(heading()).toHaveTextContent('Sporttas'), { timeout: 2500 })
+    await waitFor(() => expect(heading()).toHaveTextContent('Fallen Angels Tee'), { timeout: 3500 })
+    expect(screen.getByText('01 / 02')).toBeInTheDocument()
+  }, 10000)
+
+  it('without shop data: no price, no sizes, "Binnenkort beschikbaar" and the waitlist', () => {
+    render(carousel)
+    expect(screen.getByText('Binnenkort beschikbaar')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Op de wachtlijst' })).toHaveAttribute('href', '#wachtlijst')
+    expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /winkelwagen|Kies een maat/ })).not.toBeInTheDocument()
+  })
+
+  it('with shop data: the price, a real size choice and "In winkelwagen" that fills the cart', () => {
+    useCartStore.setState({ items: [] })
+    const forSale: SpinProduct[] = [
+      { ...PRODUCTS[0], buy: { provider: 'printful', productId: 'p1', soldOut: false, variants: [variant('v-s', 'S'), variant('v-m', 'M')] } },
+      PRODUCTS[1],
+    ]
+    render(<FitCarousel products={forSale} waitlistHref="#wachtlijst" />)
+    expect(screen.queryByText('Binnenkort beschikbaar')).not.toBeInTheDocument()
+    expect(screen.getByText(/35,00/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Kies een maat' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('radio', { name: 'M' }))
+    fireEvent.click(screen.getByRole('button', { name: 'In winkelwagen' }))
+    expect(useCartStore.getState().items).toEqual([expect.objectContaining({ variantId: 'v-m', productName: 'Fallen Angels Tee', quantity: 1 })])
   })
 })

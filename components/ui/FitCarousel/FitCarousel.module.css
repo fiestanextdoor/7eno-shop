@@ -1,8 +1,10 @@
 /* The turntable: a cream stage on the house's hard black shadow, the product's
    name very large on the section ground behind it (as the wordmark behind the
-   model in the hero), the arrows right under the stage and the name and the
-   way to the waitlist after them. The stage is its own surface, so the section
-   ground around it can change without touching it. */
+   model in the hero), its angel large beside and behind the stage, the arrows
+   right under the stage and the name and the way to buy after them. Every
+   second product is mirrored (data-mirrored): on a laptop angel, product,
+   buying becomes buying, product, angel; on a phone the angel changes side.
+   The stage is its own surface, so the section ground can change without it. */
 .carousel {
   display: grid;
   grid-template-areas:
@@ -17,6 +19,48 @@
 .stageArea {
   grid-area: stage;
   position: relative;
+  /* Room above the stage for the angel's wings on a phone. */
+  padding-top: 40%;
+}
+
+/* The angels: decoration behind the stage, never in the way of a click or a drag. */
+.angels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.angel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80%;
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Inside the column on a phone: no wing or shield runs off the screen. */
+.angel[data-wide] {
+  width: 100%;
+}
+
+.angel[data-mirrored] {
+  left: auto;
+  right: 0;
+}
+
+.angel[data-active] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.angelImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* Centred on the stage, which is centred in the section; it may run past the
@@ -174,6 +218,11 @@
   margin-top: var(--s-3);
 }
 
+.sizes {
+  width: min(100%, 320px);
+  text-align: start;
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -195,17 +244,50 @@
   }
 }
 
-/* Laptop and wider: the stage in the middle of the section, sized from the
-   screen height so the section stays one screen; the name and the button on
-   its left, the arrows on its right, both on the stage's lower edge, under the
-   big name. */
+/* Laptop and wider: three columns, the stage in the middle, sized from the
+   screen height so the section stays one screen. The tee: angel, product,
+   buying; the sporttas mirrored. The angel reaches from behind the stage into
+   its own column, the name and the way to buy stand on the stage's lower edge
+   on the other side, the arrows under the stage. */
 @media (min-width: 1024px) {
   .carousel {
-    grid-template-areas: 'info stage controls';
+    grid-template-areas:
+      '. stage info'
+      '. controls .';
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: end;
     column-gap: var(--s-8);
+    row-gap: var(--s-4);
     max-width: none;
+  }
+
+  .carousel[data-mirrored] {
+    grid-template-areas:
+      'info stage .'
+      '. controls .';
+  }
+
+  .stageArea {
+    padding-top: 0;
+  }
+
+  /* Centred on the stage's height, a third of it behind the stage. */
+  .angel {
+    top: 50%;
+    left: auto;
+    right: 70%;
+    width: 112%;
+    translate: 0 -50%;
+  }
+
+  .angel[data-wide] {
+    top: 42%;
+    width: 136%;
+  }
+
+  .angel[data-mirrored] {
+    right: auto;
+    left: 70%;
   }
 
   .stage {
@@ -217,12 +299,16 @@
   }
 
   .info {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .carousel[data-mirrored] .info {
     justify-items: end;
     text-align: right;
   }
 
   .controls {
-    justify-content: flex-start;
     margin-top: 0;
   }
 }

@@ -33,10 +33,14 @@ export const metadata: Metadata = {
   },
 }
 
-/** The two pieces on the turntable, from the Blender renders. Not in the shop yet: no price, the button leads to the waitlist. */
+/**
+ * The two pieces on the turntable, from the Blender renders, each with its angel from the Doré
+ * engraving on the back of the tee. Not in the shop yet: no `buy`, so no price and the button
+ * leads to the waitlist. Once they are for sale, pass their variants as `buy`.
+ */
 const SPIN_PRODUCTS: SpinProduct[] = [
-  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee' },
-  { slug: 'sporttas', name: 'Sporttas' },
+  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', angel: { src: '/products/engelen/gevallen.webp', width: 1400, height: 1456 } },
+  { slug: 'sporttas', name: 'Sporttas', angel: { src: '/products/engelen/aarts.webp', width: 1600, height: 1015 } },
 ]
 
 // One line each, a fact with its number, the way other shops put it.
