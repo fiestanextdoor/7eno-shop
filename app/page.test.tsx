@@ -20,17 +20,22 @@ describe('home', () => {
     expect(usps).toHaveTextContent('Gratis verzending vanaf €75')
   })
 
-  it('is the new pieces: the turntable with the first product, its name, the counter and the way to the waitlist', () => {
+  it('is the new pieces: the turntable with the first product, its name, the counter and "Bekijk product" to the waitlist', () => {
     const { container } = render(<HomePage />)
     const shop = container.querySelector<HTMLElement>('#shop')!
-    expect(within(shop).getByRole('heading', { level: 2, name: 'Kies je fit' })).toBeInTheDocument()
-    expect(shop).toHaveTextContent('Nieuw · binnenkort')
+    // The section keeps its name for screen readers only; the giant product name is the visible title.
+    const title = within(shop).getByRole('heading', { level: 2, name: 'Kies je fit' })
+    expect(shop).toHaveAccessibleName('Kies je fit')
+    expect(title.className).toMatch(/srOnly/)
+    expect(within(shop).getAllByText('Kies je fit')).toEqual([title])
+    expect(shop).not.toHaveTextContent('Nieuw · binnenkort')
     expect(shop).not.toHaveTextContent(/hoodie/i)
     expect(within(shop).getByRole('heading', { level: 3, name: 'Fallen Angels Tee' })).toBeInTheDocument()
     expect(within(shop).getByRole('img', { name: 'Fallen Angels Tee, voorkant' })).toHaveAttribute('src', '/products/fallen-angels-tee/spin/000.webp')
     expect(within(shop).getByText('Binnenkort beschikbaar')).toBeInTheDocument()
     expect(within(shop).getByText('01 / 02')).toBeInTheDocument()
-    expect(within(shop).getByRole('link', { name: 'Op de wachtlijst' })).toHaveAttribute('href', '#wachtlijst')
+    expect(within(shop).getByRole('link', { name: 'Bekijk product' })).toHaveAttribute('href', '#wachtlijst')
+    expect(within(shop).getByText('Paradise Lost').tagName).toBe('I')
     expect(container.querySelector('#wachtlijst')).toHaveAccessibleName('Betreed de Olympus')
     expect(within(shop).getByRole('group', { name: /Fallen Angels Tee\. Sleep of gebruik de pijltjestoetsen/ })).toHaveAttribute('tabindex', '0')
     expect(shop).not.toHaveTextContent('€')

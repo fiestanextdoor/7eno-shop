@@ -5,8 +5,12 @@ import type { NormalizedVariant } from '@/types/catalog'
 import FitCarousel, { type SpinProduct } from './FitCarousel'
 
 const PRODUCTS: SpinProduct[] = [
-  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', angel: { src: '/products/engelen/buste-gevallen.webp', width: 2560, height: 3200 } },
-  { slug: 'sporttas', name: 'Sporttas', angel: { src: '/products/engelen/buste-aarts.webp', width: 2560, height: 3200 } },
+  {
+    slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', split: ['Fallen', 'Angels'],
+    credit: <>Naar Gustave Doré, <i>Paradise Lost</i></>,
+    angel: { src: '/products/engelen/buste-gevallen.webp', width: 2560, height: 3200 },
+  },
+  { slug: 'sporttas', name: 'Sporttas', split: ['Sport', 'tas'], angel: { src: '/products/engelen/buste-aarts.webp', width: 2560, height: 3200 } },
 ]
 
 const carousel = <FitCarousel products={PRODUCTS} waitlistHref="#wachtlijst" />
@@ -86,15 +90,17 @@ describe('FitCarousel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
     expect(heading()).toHaveTextContent('Sporttas')
     expect(screen.getByText('02 / 02')).toBeInTheDocument()
-    // The mirror is right at once: the block and the sporttas angel, with nothing left inline.
+    expect(screen.getByText('Sporttas, 2 van 2')).toHaveAttribute('aria-live', 'polite')
+    // The mirror is right at once: the block and the sporttas bust, no room opened and nothing left inline.
     const block = stage().closest('[data-mirrored]')
     expect(block).not.toBeNull()
-    const angel = document.querySelector<HTMLElement>('[data-angel="1"]')!
-    expect(angel).toHaveAttribute('data-active')
-    expect(angel.style.opacity).toBe('')
+    expect(block).not.toHaveAttribute('data-handover')
+    const figure = document.querySelector<HTMLElement>('[data-figure="1"]')!
+    expect(figure).toHaveAttribute('data-active')
+    expect(figure.querySelector<HTMLElement>('[data-bust]')!.style.transform).toBe('')
   })
 
-  it('runs the moving swap first when motion is fine, so the name changes later', async () => {
+  it('runs the handover first when motion is fine, so the name changes behind the room', async () => {
     prefer('no-preference')
     nearAtOnce()
     render(carousel)
@@ -104,22 +110,24 @@ describe('FitCarousel', () => {
     await waitFor(() => expect(heading()).toHaveTextContent('Sporttas'), { timeout: 2000 })
   })
 
-  it('leaves nothing inline once a moving swap has landed', async () => {
+  it('opens the room during a swap and leaves nothing inline once it has landed', async () => {
     prefer('no-preference')
     nearAtOnce()
-    const { container } = render(<FitCarousel products={PRODUCTS} waitlistHref="#wachtlijst" head={<h2 data-head-line>Kies je fit</h2>} />)
+    const { container } = render(carousel)
     await waitFor(() => expect(stage()).toHaveAttribute('data-draggable'))
+    const block = container.firstElementChild as HTMLElement
     fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
+    expect(block).toHaveAttribute('data-handover')
     await waitFor(() => expect(heading()).toHaveTextContent('Sporttas'), { timeout: 2000 })
-    // Landed when the old angel no longer carries the glide.
-    await waitFor(() => expect(container.querySelector<HTMLElement>('[data-angel="0"]')!.style.transform).toBe(''), { timeout: 3000 })
-    const info = heading().parentElement!
-    const moved = [...container.querySelectorAll<HTMLElement>('[data-angel], [data-line], [data-head-line]'), info]
+    // Landed when the room is put away again.
+    await waitFor(() => expect(block).not.toHaveAttribute('data-handover'), { timeout: 3000 })
+    const moved = container.querySelectorAll<HTMLElement>('[data-bust], [data-word], [data-line], [data-gaze], [data-figure] ~ div')
+    expect(moved.length).toBeGreaterThan(8)
     moved.forEach((el) => {
       expect(el.style.opacity).toBe('')
       expect(el.style.visibility).toBe('')
       expect(el.style.transform).toBe('')
-      expect(el.style.pointerEvents).toBe('')
+      expect(el.style.clipPath).toBe('')
     })
   }, 10000)
 
@@ -142,23 +150,31 @@ describe('FitCarousel', () => {
     expect(html).toMatch(/<noscript[^>]*>[\s\S]*Sporttas[\s\S]*<\/noscript>/)
   })
 
-  it('mirrors every second product and keeps the angels as decoration that only the active one shows', () => {
+  it('splits the giant name around the bust as decoration, mirrors every second product and shows only the active one', () => {
     const { container } = render(carousel)
     const block = container.firstElementChild as HTMLElement
-    const angels = container.querySelectorAll('[data-angel]')
-    expect(angels).toHaveLength(2)
-    angels.forEach((angel) => {
-      expect(angel.closest('[aria-hidden="true"]')).not.toBeNull()
-      expect(angel.querySelector('img')).toHaveAttribute('alt', '')
+    const figures = container.querySelectorAll('[data-figure]')
+    expect(figures).toHaveLength(2)
+    figures.forEach((figure) => {
+      expect(figure).toHaveAttribute('aria-hidden', 'true')
+      expect(figure.querySelector('img')).toHaveAttribute('alt', '')
     })
+    // First word behind the bust, second in front of it.
+    expect([...figures[0].children].map((el) => el.getAttribute('data-word') ?? 'bust')).toEqual(['back', 'bust', 'front'])
+    expect(figures[0]).toHaveTextContent('FallenAngels')
+    expect(figures[1]).toHaveTextContent('Sporttas')
+    expect(figures[1].querySelector('[data-bust]')).toHaveAttribute('data-mirrored')
+    // The room's navy copies are decoration too.
+    container.querySelectorAll('[data-product]').forEach((word) => expect(word.closest('[aria-hidden="true"]')).not.toBeNull())
     expect(block).not.toHaveAttribute('data-mirrored')
-    expect(angels[0]).toHaveAttribute('data-active')
-    expect(angels[1]).toHaveAttribute('data-mirrored')
+    expect(figures[0]).toHaveAttribute('data-active')
+    expect(figures[1]).not.toHaveAttribute('data-active')
 
     fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
     expect(block).toHaveAttribute('data-mirrored')
-    expect(angels[0]).not.toHaveAttribute('data-active')
-    expect(angels[1]).toHaveAttribute('data-active')
+    expect(figures[0]).not.toHaveAttribute('data-active')
+    expect(figures[1]).toHaveAttribute('data-active')
+    expect(screen.getByText('Sporttas, 2 van 2')).toHaveAttribute('aria-live', 'polite')
   })
 
   it('keeps a click made during a swap and runs it when the swap lands', async () => {
@@ -189,10 +205,14 @@ describe('FitCarousel', () => {
     expect(screen.getByText('02 / 02')).toBeInTheDocument()
   }, 10000)
 
-  it('without shop data: no price, no sizes, "Binnenkort beschikbaar" and the waitlist', () => {
+  it('without shop data: no price, no sizes, "Binnenkort beschikbaar", the credit and "Bekijk product" to the waitlist', () => {
     render(carousel)
     expect(screen.getByText('Binnenkort beschikbaar')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Op de wachtlijst' })).toHaveAttribute('href', '#wachtlijst')
+    expect(screen.getByText('Paradise Lost').tagName).toBe('I')
+    expect(screen.getByText(/Naar Gustave Doré,/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Bekijk product' })).toHaveAttribute('href', '#wachtlijst')
+    expect(screen.getAllByRole('heading')).toHaveLength(1)
+    expect(screen.queryByText('Kies je fit')).not.toBeInTheDocument()
     expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /winkelwagen|Kies een maat/ })).not.toBeInTheDocument()
   })
@@ -217,7 +237,7 @@ describe('FitCarousel', () => {
     const forSale: SpinProduct[] = PRODUCTS.map((p) => ({ ...p, buy: { provider: 'printful', productId: 'p1', soldOut: false, variants: [variant('v-s', 'S'), variant('v-m', 'M')] } }))
     const html = renderToString(<FitCarousel products={forSale} waitlistHref="#wachtlijst" />)
     const fallback = html.match(/<noscript[^>]*>([\s\S]*)<\/noscript>/)![1]
-    expect(fallback).toContain('Op de wachtlijst')
+    expect(fallback).toContain('Bekijk product')
     expect(fallback).not.toContain('winkelwagen')
   })
 })

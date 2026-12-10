@@ -184,28 +184,23 @@
   flex: none;
 }
 
-/* Kies je fit */
+/* Kies je fit: the carousel fills the band edge to edge and sets its own height. */
 .shop {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 40px;
-  padding: 48px var(--l-gutter);
+  position: relative;
   overflow: hidden;
   background: var(--c-inverse-bg);
   color: var(--c-inverse-text);
 }
 
-.shopHead {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s-3);
-  text-align: center;
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-
-.shopTitle,
 .cardTitle,
 .mythTitle,
 .mythCardTitle,
@@ -214,10 +209,6 @@
   font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
-}
-
-.shopTitle {
-  font-size: clamp(40px, 5vw, 72px);
 }
 
 /* Campaign */
@@ -432,15 +423,9 @@
     padding-block: var(--s-5);
   }
 
-  .shop,
   .campaign,
   .myth {
     min-height: calc(100svh - var(--l-chrome));
-  }
-
-  .shop {
-    justify-content: center;
-    padding-block: var(--s-7);
   }
 
   .myth {

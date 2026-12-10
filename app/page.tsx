@@ -34,14 +34,20 @@ export const metadata: Metadata = {
 }
 
 /**
- * The two pieces on the turntable, from the Blender renders, each with its angel from the Doré
- * engraving on the back of the tee. Not in the shop yet: no `buy`, so no price and the button
- * leads to the waitlist. Releasing one for sale means filling in its `buy` here (provider, product
- * id, variants); nothing else holds the sale back.
+ * The two pieces in "Kies je fit", from the Blender renders, each with its bust from the Doré
+ * engraving on the back of the tee and its name split in two around it. Not in the shop yet: no
+ * `buy`, so no price and "Bekijk product" leads to the waitlist. Releasing one for sale means
+ * filling in its `buy` here (provider, product id, variants); nothing else holds the sale back.
  */
 const SPIN_PRODUCTS: SpinProduct[] = [
-  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', angel: { src: '/products/engelen/buste-gevallen.webp', width: 2560, height: 3200 } },
-  { slug: 'sporttas', name: 'Sporttas', angel: { src: '/products/engelen/buste-aarts.webp', width: 2560, height: 3200 } },
+  {
+    slug: 'fallen-angels-tee',
+    name: 'Fallen Angels Tee',
+    split: ['Fallen', 'Angels'],
+    credit: <>Naar Gustave Doré, <i>Paradise Lost</i></>,
+    angel: { src: '/products/engelen/buste-gevallen.webp', width: 2560, height: 3200 },
+  },
+  { slug: 'sporttas', name: 'Sporttas', split: ['Sport', 'tas'], angel: { src: '/products/engelen/buste-aarts.webp', width: 2560, height: 3200 } },
 ]
 
 // One line each, a fact with its number, the way other shops put it.
@@ -136,16 +142,9 @@ export default function HomePage() {
       </div>
 
       <section id="shop" className={styles.shop} data-tone="dark" aria-labelledby="home-shop-title">
-        <FitCarousel
-          products={SPIN_PRODUCTS}
-          waitlistHref="#wachtlijst"
-          head={
-            <div className={styles.shopHead} data-reveal>
-              <p className={styles.label} data-head-line>Nieuw · binnenkort</p>
-              <h2 id="home-shop-title" className={styles.shopTitle} data-head-line>Kies je fit</h2>
-            </div>
-          }
-        />
+        {/* The giant product name is the visible title; the section's name is for screen readers. */}
+        <h2 id="home-shop-title" className={styles.srOnly}>Kies je fit</h2>
+        <FitCarousel products={SPIN_PRODUCTS} waitlistHref="#wachtlijst" />
       </section>
 
       <section id="drop" className={styles.campaign} aria-labelledby="home-drop-title">

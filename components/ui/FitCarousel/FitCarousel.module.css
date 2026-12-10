@@ -1,116 +1,132 @@
-/* The turntable: the section's title, a cream stage on the house's hard black
-   shadow, the product's angel very large behind and beside it, the arrows
-   right under the stage and the name and the way to buy after them. Every
-   second product is mirrored (data-mirrored): from 700 px angel, product,
-   buying becomes buying, product, angel; on a phone the angel changes side.
-   The angels sit under everything else (the stage, the title, the lines) at
-   full light, and run off the section's edges, where its overflow cuts them
-   off. Where an angel runs under the title, a navy glow behind the title keeps
-   it readable. The stage is its own surface, so the
-   section ground can change without it. */
+/* "De zaal". The section is one composition measured in --u: a design frame
+   (390 x 640 on a phone and portrait tablet, 1440 x 900 on a landscape screen)
+   scaled to fit the section, anchored to the section's own edges so wider
+   screens give the name and the bust more room instead of a letterbox.
+   Layers, back to front: the first word of the name (sky), the bust, the second
+   word (cream), the info with its gaze line, the room's shadow and the room
+   (hidden at rest), the card, the control rail. Every second product is the
+   mirror (data-mirrored). */
 .carousel {
-  display: grid;
-  grid-template-areas:
-    'head'
-    'stage'
-    'controls'
-    'info';
-  gap: var(--s-4);
-  width: 100%;
-  max-width: 480px;
-}
-
-/* Above the angels. */
-.head,
-.controls,
-.info {
+  --u: min(100cqw / 390, 100cqh / 640);
+  --shadow: max(6px, 14 * var(--u));
+  /* The info and the rail grow with the frame on a portrait tablet, so the band under the name stays filled. */
+  --text: max(0.9375rem, 16 * var(--u));
   position: relative;
-  z-index: 2;
-}
-
-.head {
-  grid-area: head;
-  display: grid;
-  justify-items: center;
   isolation: isolate;
-  text-shadow: 0 0 14px var(--c-inverse-bg);
-}
-
-/* The angel may run under the title and the label: a navy glow under the
-   letters (above the angel) keeps the label at 4.5:1 and the title at 3:1. It
-   is the section's own colour, so without an angel behind it nothing shows. */
-.head::before {
-  content: '';
-  position: absolute;
-  inset: -24px -48px -6px;
-  z-index: -1;
-  background: radial-gradient(closest-side, var(--c-inverse-bg) 80%, transparent);
-  pointer-events: none;
-}
-
-.stageArea {
-  grid-area: stage;
-  position: relative;
-}
-
-/* The angels: decoration behind the stage, never in the way of a click or a drag. */
-.angels {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* Phone: the driedeling in small. The stage moves to one side (right for the
-   tee, left for the sporttas) and the bust stands in the free strip on the
-   other, on the stage's lower edge: the face in the strip, the shoulder
-   behind the stage and past the screen's edge. */
-.angel {
-  position: absolute;
-  bottom: 0;
-  left: calc(-1 * var(--l-gutter));
-  width: 62%;
-  aspect-ratio: var(--aspect);
-  visibility: hidden;
-  opacity: 0;
-}
-
-.angel[data-mirrored] {
-  left: auto;
-  right: calc(-1 * var(--l-gutter));
-}
-
-.angel[data-active] {
-  visibility: visible;
-  opacity: 1;
-}
-
-.angelImage {
-  display: block;
+  overflow: hidden;
+  container-type: size;
   width: 100%;
-  height: 100%;
+  height: min(100svh - var(--l-chrome), 164vw);
+  min-height: 520px;
+  color: var(--c-inverse-text);
+}
+
+/* One product's bust and name. Not positioned itself: its parts stand in the section. */
+.figure {
+  visibility: hidden;
+}
+
+.figure[data-active] {
+  visibility: visible;
+}
+
+.word {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: calc(78 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The house's hard shadow, scaled with the letters (10 px at 230 px). */
+.figure .word {
+  text-shadow: 0.045em 0.045em 0 var(--c-obsidian);
+}
+
+.word[data-word='back'] {
+  top: calc(16 * var(--u));
+  left: calc(14 * var(--u));
+  color: var(--c-accent);
+}
+
+.word[data-word='back'][data-mirrored] {
+  left: auto;
+  right: calc(14 * var(--u));
+}
+
+.word[data-word='front'] {
+  z-index: 3;
+  top: calc(370 * var(--u));
+  font-size: calc(76 * var(--u));
+  right: calc(12 * var(--u));
+  color: var(--c-inverse-text);
+}
+
+.word[data-word='front'][data-mirrored] {
+  right: auto;
+  left: calc(12 * var(--u));
+}
+
+/* Cool plaster on the house's hard shadow. Decoration: never in the way of a click or a drag. */
+.bust {
+  position: absolute;
+  z-index: 2;
+  top: calc(-50 * var(--u));
+  left: calc(-104 * var(--u));
+  width: calc(400 * var(--u));
+  height: calc(500 * var(--u));
+  filter: grayscale(1) contrast(1.2) brightness(0.92) sepia(0.3) hue-rotate(180deg) saturate(1.3) drop-shadow(var(--shadow) var(--shadow) 0 var(--c-obsidian));
+  /* On a phone the render's cut-off chest ends above the info: let it fade instead of stopping on a line. */
+  mask-image: linear-gradient(#000 80%, transparent 97%);
+  pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
 }
 
-/* The stage has the colour baked into the renders, so their edge never shows. */
+.bust[data-mirrored] {
+  left: auto;
+  right: calc(-104 * var(--u));
+}
+
+/* The card the bust looks at. The stage has the colour baked into the renders, so their edge never shows. */
+.card {
+  position: absolute;
+  z-index: 6;
+  top: calc(112 * var(--u));
+  right: calc(18 * var(--u));
+  width: calc(176 * var(--u));
+  aspect-ratio: 4 / 5;
+}
+
+.carousel[data-mirrored] .card {
+  right: auto;
+  left: calc(18 * var(--u));
+}
+
 .stage {
   position: relative;
-  z-index: 1;
-  width: 66%;
-  margin-inline: auto 0;
-  aspect-ratio: 4 / 5;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background: var(--c-bg);
-  box-shadow: 12px 12px 0 var(--c-shadow);
+  box-shadow: var(--shadow) var(--shadow) 0 var(--c-obsidian);
   /* Sideways is the turntable's, up and down stays the page's scroll. */
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.carousel[data-mirrored] .stage {
-  margin-inline: 0 auto;
+/* During a handover the room carries the shadow. */
+.carousel[data-handover] .stage {
+  box-shadow: none;
 }
 
 .stage[data-draggable] {
@@ -147,63 +163,163 @@
   visibility: hidden;
 }
 
-.controls {
-  grid-area: controls;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--s-4);
-  margin-top: var(--s-2);
+/* In the room the card's edge is gone, so the renders' own edge may not show: fade it out. */
+.carousel[data-handover] .still,
+.carousel[data-handover] .canvas {
+  mask-image: radial-gradient(ellipse 70% 66% at 50% 50%, #000 74%, transparent 100%);
 }
 
-.arrow {
-  width: 44px;
-  padding: 0;
+/* The room the card swells into, over the whole section; GSAP opens it with clip-path. */
+.room,
+.roomShadow {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.counter {
-  font-family: var(--f-label);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  font-variant-numeric: tabular-nums;
+.roomShadow {
+  z-index: 4;
+  translate: var(--shadow) var(--shadow);
+  background: var(--c-obsidian);
 }
 
+.room {
+  z-index: 5;
+  overflow: hidden;
+  background: var(--c-bg);
+}
+
+.room .word {
+  color: var(--c-inverse-bg);
+}
+
+/* Phone: the name, then the way on, under the composition; the rail on the other side, at the thumb. */
 .info {
-  grid-area: info;
-  display: grid;
-  justify-items: center;
-  gap: var(--s-3);
-  text-align: center;
+  position: absolute;
+  z-index: 3;
+  right: calc(18 * var(--u));
+  bottom: calc(20 * var(--u));
+  left: calc(18 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: var(--text);
+  text-align: start;
+}
+
+.carousel[data-mirrored] .info {
+  align-items: flex-end;
+  text-align: end;
 }
 
 .name {
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 2.4vw, 2.5rem);
-  line-height: 1;
+  font-family: var(--f-label);
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
-/* A word at a time can move. The space rides inside the word (pre keeps it at
-   the end of an inline block), so the heading still reads as one name. */
-.word {
-  display: inline-block;
-  white-space: pre;
+/* The bust's gaze, with the name on it. */
+.gaze {
+  display: block;
+  align-self: stretch;
+  height: 2px;
+  margin-top: 7px;
+  background: var(--c-accent);
+  transform-origin: 0 50%;
+}
+
+.carousel[data-mirrored] .gaze {
+  transform-origin: 100% 50%;
 }
 
 .status {
-  font-size: var(--fs-small);
-  font-weight: 600;
+  margin-top: var(--s-3);
+  font-size: 1em;
+}
+
+.credit {
+  margin-top: var(--s-1);
+  font-size: 0.875em;
+  color: var(--c-accent);
 }
 
 .cta {
-  margin-top: var(--s-3);
+  margin-top: var(--s-4);
+  min-height: 3em;
+  padding-inline: 1em;
+  font-size: 0.875em;
+  box-shadow: 6px 6px 0 var(--c-obsidian);
 }
 
 .sizes {
   width: min(100%, 320px);
+  margin-top: var(--s-3);
   text-align: start;
+}
+
+/* The rail: previous, counter, next. */
+.controls {
+  position: absolute;
+  z-index: 7;
+  right: calc(18 * var(--u));
+  bottom: calc(20 * var(--u));
+  display: flex;
+  align-items: stretch;
+  font-size: var(--text);
+  background: var(--c-inverse-bg);
+  border: 2px solid var(--c-bg);
+  box-shadow: 6px 6px 0 var(--c-obsidian);
+}
+
+.carousel[data-mirrored] .controls {
+  right: auto;
+  left: calc(18 * var(--u));
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 3em;
+  height: 3em;
+  padding: 0;
+  font: inherit;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--c-inverse-text);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    background: var(--c-accent);
+    color: var(--c-inverse-bg);
+  }
+}
+
+.arrow:focus-visible {
+  outline: 3px solid var(--c-bg);
+  outline-offset: -6px;
+}
+
+.arrow:hover:focus-visible {
+  outline-color: var(--c-inverse-bg);
+}
+
+.counter {
+  display: grid;
+  place-items: center;
+  min-width: 4.3em;
+  border-inline: 1px solid var(--c-accent);
+  font-family: var(--f-label);
+  font-size: 0.8125em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .srOnly {
@@ -215,8 +331,8 @@
   white-space: nowrap;
 }
 
-/* Without a script: the other product stands below as a carousel of its own,
-   same width and place. Only then: with a script the noscript holds raw text. */
+/* Without a script: the other product stands below as a composition of its own.
+   Only then: with a script the noscript holds raw text. */
 @media (scripting: none) {
   .fallback {
     display: contents;
@@ -227,89 +343,129 @@
   }
 }
 
-/* From 700 px: three columns, the stage in the middle, sized from the screen
-   height so the section stays one screen. The tee: angel, product, buying;
-   the sporttas mirrored. The bust stands in its own column against the
-   section's outer edge, its face beside the stage. The name and the way to buy stand on the stage's lower
-   edge on the other side, the arrows under the stage. */
-@media (min-width: 700px) {
+/* A landscape screen: the 1440 x 900 composition. Horizontal positions hang
+   from the nearest section edge, vertical ones from the middle. The info sits
+   on the gaze line between the bust and the card, the rail on the card's
+   outer top corner. */
+@media (min-width: 900px) and (min-aspect-ratio: 6/5) {
   .carousel {
-    grid-template-areas:
-      'head head head'
-      '. stage info'
-      '. controls .';
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: end;
-    column-gap: var(--s-5);
-    row-gap: var(--s-4);
-    max-width: none;
+    --u: min(100cqw / 1440, 100cqh / 900);
+    --text: 1rem;
+    height: calc(100svh - var(--l-chrome));
+    min-height: 560px;
   }
 
-  .carousel[data-mirrored] {
-    grid-template-areas:
-      'head head head'
-      'info stage .'
-      '. controls .';
+  .word {
+    font-size: calc(230 * var(--u));
   }
 
-  .stage,
-  .carousel[data-mirrored] .stage {
-    margin-inline: auto;
+  .word[data-word='back'] {
+    top: calc(50% - 426 * var(--u));
+    left: calc(40 * var(--u));
   }
 
-  .stage {
-    width: min(clamp(240px, calc((100svh - var(--l-chrome) - 280px) * 0.8), 640px), 34vw);
+  .word[data-word='back'][data-mirrored] {
+    right: calc(155 * var(--u));
   }
 
-  /* A tablet column is narrow: the button may wrap rather than run under the stage. */
-  .info .cta {
-    max-width: 100%;
-    padding-inline: var(--s-4);
-    white-space: normal;
-    text-align: center;
+  .word[data-word='front'] {
+    top: calc(50% + 242 * var(--u));
+    font-size: calc(230 * var(--u));
+    right: calc(40 * var(--u));
   }
 
-  /* The bust stands against the section's outer edge (the stage is centred,
-     so 50% - 50vw is that edge) and runs out through the bottom. */
-  .angel {
-    --angel-h: min((100svh - var(--l-chrome)) * 1.05, 62vw);
-    bottom: calc(var(--angel-h) * -0.22);
-    left: calc(50% - 50vw);
-    width: auto;
-    height: var(--angel-h);
+  .word[data-word='front'][data-mirrored] {
+    left: calc(380 * var(--u));
   }
 
-  .angel[data-mirrored] {
-    left: auto;
-    right: calc(50% - 50vw);
+  .bust {
+    top: calc(50% - 617 * var(--u));
+    left: calc(-61 * var(--u));
+    width: calc(1152 * var(--u));
+    height: calc(1440 * var(--u));
+    mask-image: none;
+  }
+
+  .bust[data-mirrored] {
+    right: calc(-43 * var(--u));
+  }
+
+  .card {
+    top: calc(50% - 210 * var(--u));
+    right: calc(110 * var(--u));
+    width: calc(360 * var(--u));
+  }
+
+  .carousel[data-mirrored] .card {
+    left: calc(110 * var(--u));
   }
 
   .info {
-    justify-items: start;
-    text-align: start;
-  }
-
-  .carousel[data-mirrored] .info {
-    justify-items: end;
+    top: calc(50% - 38 * var(--u));
+    right: calc(494 * var(--u));
+    bottom: auto;
+    left: auto;
+    width: max(320 * var(--u), 260px);
+    align-items: flex-end;
     text-align: end;
   }
 
+  .carousel[data-mirrored] .info {
+    right: auto;
+    left: calc(494 * var(--u));
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .name {
+    font-size: 1.375rem;
+  }
+
+  /* From the bust's face to the card's edge, past the info block. */
+  .gaze {
+    align-self: flex-end;
+    width: calc(404 * var(--u));
+    margin-right: calc(-24 * var(--u));
+    transform-origin: 100% 50%;
+  }
+
+  .carousel[data-mirrored] .gaze {
+    align-self: flex-start;
+    width: calc(380 * var(--u));
+    margin-right: 0;
+    margin-left: calc(-24 * var(--u));
+    transform-origin: 0 50%;
+  }
+
+  .status {
+    margin-top: 15px;
+  }
+
+  .cta {
+    min-height: 48px;
+    margin-top: 22px;
+    padding-inline: var(--s-5);
+  }
+
   .controls {
-    margin-top: 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .carousel {
-    column-gap: var(--s-8);
+    top: calc(50% - 210 * var(--u));
+    right: calc(110 * var(--u) - 60px);
+    bottom: auto;
+    flex-direction: column;
   }
 
-  .stage {
-    width: clamp(320px, calc((100svh - var(--l-chrome) - 280px) * 0.8), 640px);
+  .carousel[data-mirrored] .controls {
+    left: calc(110 * var(--u) - 60px);
   }
 
-  .info .cta {
-    padding-inline: var(--s-7);
-    white-space: nowrap;
+  .arrow {
+    width: 56px;
+    height: 56px;
+  }
+
+  .counter {
+    height: 44px;
+    border-inline: 0;
+    border-block: 1px solid var(--c-accent);
   }
 }
