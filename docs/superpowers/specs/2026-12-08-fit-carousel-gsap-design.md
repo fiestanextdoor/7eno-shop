@@ -66,12 +66,21 @@ Besluit Joep, 10 december 2026, branch `feat/fit-carousel-engelen`. Naar een ref
 
 - **Engelen achter de producten.** De vallende engel bij de Tee, de aartsengel bij de Sporttas, als still (`public/products/engelen/`, verkleind tot 1400 en 1600 px breed, ongeveer 130 kB elk). Geen live 3D. Decoratie: `alt=""`, `aria-hidden`, geen klikken.
 - **Gespiegelde driedeling.** Laptop: Tee engel, product, maat en winkelwagen; Sporttas precies andersom. Telefoon: de engel boven en achter het podium, links of rechts; pijlen, naam en knop eronder.
-- **Het blok beweegt als geheel.** De engel glijdt achter het podium naar de andere kant en gaat daar over in de andere engel, de regels van het koopblok gaan en komen gestaffeld, product, grote naam en bliksem zoals eerder. Alleen transform en opacity, binnen `gsap.matchMedia()` achter `prefers-reduced-motion: no-preference`. Een klik tijdens een wissel wacht tot de wissel staat.
+- **Het blok beweegt als geheel.** De engel glijdt achter het podium naar de andere kant en gaat daar over in de andere engel, de regels van het koopblok gaan en komen gestaffeld (uitgewerkt in "Ronde twee" hieronder). Alleen transform en opacity, binnen `gsap.matchMedia()` achter `prefers-reduced-motion: no-preference`. Een klik tijdens een wissel wacht tot de wissel staat.
 - **Kopen.** Dit vervangt "geen prijs of koopknop" uit Niet doen, maar alleen met echte data: krijgt een product `buy` (provider, product-id, varianten), dan toont het koopblok prijs, maatkeuze en "In winkelwagen" met de bestaande winkelwagen. Zonder `buy` blijft het "Binnenkort beschikbaar" met de wachtlijstknop. Op 10 december staan beide producten niet in de Printful-winkel, dus geeft de homepage geen `buy` mee.
+
+### Ronde twee, 10 december (na twee reviews)
+
+- De kop "Kies je fit" en het label horen nu bij het blok en bewegen mee met de wissel.
+- Het crimson flitsvlak met de bliksem-7 is weg (afwijking van het besluit van 8 december): het dekte het product af. Het product draait nu een halve slag door en wisselt op zijn smalle kant; het is de hele wissel zichtbaar.
+- De engelen zijn zo hoog als de sectie (de brede aartsengel 88%), gaan op volle dekking door de rand van de sectie weg en komen van de andere rand binnen. Geen overvloeier meer.
+- De grote productnaam achter het podium is weggehaald.
+- Eén ease voor alles (`power3.inOut`), wissel ongeveer 2 s.
+- Kolommen vanaf 700 px; op een telefoon staat de engel groot en gedimd achter het hele podium.
 
 ## Keuzes van Claude, niet van Joep
 
 - GSAP als nieuwe dependency (`gsap`, `@gsap/react`); Joep vroeg om GSAP, de pakketkeuze is van mij.
 - De knop gaat naar de bestaande wachtlijst onderaan de homepage (door Joep goedgekeurd als voorstel).
 - Productnamen op de site: "Fallen Angels Tee" en "Sporttas". Aanpassen als Joep andere namen wil.
-- 10 december: de grote naam en de bliksemwissel blijven naast de engelen staan; de pijlen staan voortaan onder het podium in plaats van naast het podium; op een telefoon glijdt de engel minstens een derde van de breedte, omdat de twee kanten daar dicht bij elkaar liggen.
+- 10 december: de pijlen staan voortaan onder het podium in plaats van naast het podium; op een telefoon glijdt de engel minstens een derde van de breedte, omdat de twee kanten daar dicht bij elkaar liggen.

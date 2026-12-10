@@ -9,16 +9,36 @@ gsap.registerPlugin(Draggable, InertiaPlugin, ScrollTrigger)
 /** Degrees per pixel dragged: a drag across a laptop stage is about one turn. */
 const DEG_PER_PX = 0.75
 
+/** One ease for everything that moves in a swap, so the block moves as one. */
+export const SWAP_EASE = 'power3.inOut'
+
+/**
+ * The swap's score in seconds ([start, duration, stagger]), about two seconds.
+ * Everything overlaps and uses SWAP_EASE; the product is never covered.
+ * - The old angel leaves through the edge of the section the block moves to,
+ *   the new one comes in from the other edge; both at full strength.
+ * - The product turns half a turn in one sweep and changes while it stands edge on.
+ * - The title and the lines go one by one and come back one by one.
+ */
+export const SWAP = {
+  angelOut: [0, 1.3],
+  angelIn: [0.3, 1.6],
+  turn: [0, 1.8],
+  change: 0.9,
+  headOut: [0.05, 0.5, 0.1],
+  headIn: [0.6, 0.9, 0.1],
+  linesOut: [0.05, 0.55, 0.05],
+  linesIn: [0.9, 0.8, 0.07],
+} as const
+
 /** What the carousel hands its motion layer. */
 export interface SpinHost {
   stage: HTMLElement
-  flash: HTMLElement
-  bolt: HTMLElement
-  /** Holds one [data-name="i"] line per product, a span per letter. */
-  names: HTMLElement
+  /** The section's title block; its [data-head-line] elements move with a swap. */
+  head: HTMLElement | null
   /** Holds one [data-angel="i"] figure per product, each on its own side of the stage. */
   angels: HTMLElement
-  /** Holds the active product's [data-line] lines: name, price or status, sizes, button. */
+  /** Holds the active product's [data-line] lines: name words, price or status, sizes, button. */
   info: HTMLElement
   /** GSAP tweens its angle; draw() turns the angle into a picture. */
   spin: { angle: number }
@@ -37,42 +57,38 @@ export interface SpinMotion {
   revert(): void
 }
 
-/** One ease for the whole block, so everything that moves in a swap feels like one movement. */
-const EASE = 'power3.inOut'
-/** How long the angel takes to glide behind the stage to the other side. */
-const GLIDE = 1.3
-
-/** The horizontal middle of an element's laid-out box, transforms included. */
-function centre(el: HTMLElement): number {
-  const box = el.getBoundingClientRect()
-  return box.left + box.width / 2
-}
+/** The nearest picture's angle within one turn: where a product rests. */
+const rest = (angle: number) => ((Math.round(angle / 10) * 10) % 360 + 360) % 360
 
 /**
  * The carousel's motion, fetched only when the section comes near so GSAP
  * stays out of the page's first JavaScript. Dragging works with either motion
- * preference; coasting, the scroll turn and the lightning swap only with
+ * preference; coasting, the scroll turn and the moving swap only with
  * prefers-reduced-motion: no-preference.
  */
 export function attachMotion(host: SpinHost): SpinMotion {
-  const { stage, flash, bolt, names, angels, info, spin, draw } = host
+  const { stage, head, angels, info, spin, draw } = host
   let moving = false
   // The swap timeline owns the spin until it ends: no drag, key or scroll may touch it.
   let busy = false
   let queued: (() => void) | null = null
-  let timeline: gsap.core.Timeline | undefined
   let drag: Draggable | undefined
   let scroll: gsap.core.Tween | undefined
-  const letters = (i: number) => names.querySelectorAll<HTMLElement>(`[data-name="${i}"] span`)
+  // The side each product showed when it was left, so it comes back the same way (the tee on its print).
+  const rests = new Map<number, number>()
   const angel = (i: number) => angels.querySelector<HTMLElement>(`[data-angel="${i}"]`)
-  const lines = () => info.querySelectorAll<HTMLElement>('[data-line]')
+  const lines = () => [...info.querySelectorAll<HTMLElement>('[data-line]')]
+  const headLines = () => (head ? [...head.querySelectorAll<HTMLElement>('[data-head-line]')] : [])
 
-  // The visitor took over: scroll no longer turns the product.
+  // The visitor took over: scroll no longer turns the product. Killing the scroll trigger sets the
+  // angle back to where its tween began, so the angle the visitor sees is put back.
   const takeOver = () => {
+    const seen = spin.angle
     scroll?.scrollTrigger?.kill()
     scroll?.kill()
     scroll = undefined
     gsap.killTweensOf(spin)
+    spin.angle = seen
   }
 
   const ctx = gsap.context(() => {
@@ -132,65 +148,76 @@ export function attachMotion(host: SpinHost): SpinMotion {
       if (busy) return
       ctx.add(() => {
         takeOver()
+        rests.set(from, rest(spin.angle))
         if (!moving) {
-          spin.angle = 0
+          spin.angle = rests.get(to) ?? 0
           show()
           return
         }
         busy = true
         drag?.tween?.kill()
         drag?.disable()
-        const out = letters(from)
+
         const [oldAngel, newAngel] = [angel(from), angel(to)]
-        // Each angel sits at its own side; the distance between them is the glide. On a phone the two
-        // sides lie close, so the glide is at least a third of the block, towards the new angel's side.
-        const side = newAngel?.hasAttribute('data-mirrored') ? 1 : -1
-        const apart = oldAngel && newAngel ? Math.abs(centre(newAngel) - centre(oldAngel)) : 0
-        const dx = side * Math.max(apart, angels.clientWidth / 3)
-        const turn = Math.sign(dx) * 10
+        const outHead = headLines()
+        // The way the block moves (-1 left, 1 right): towards the side the old angel stood on, so it
+        // leaves through that edge and the new angel comes in through the other.
+        const push = newAngel?.hasAttribute('data-mirrored') ? -1 : 1
+        const edges = (angels.closest('section') ?? document.body).getBoundingClientRect()
+        const beyond = (el: HTMLElement | null, way: number) => {
+          if (!el) return 0
+          const box = el.getBoundingClientRect()
+          return way < 0 ? edges.left - box.right - 40 : edges.right - box.left + 40
+        }
+        const exitX = beyond(oldAngel, push)
+        const entryX = beyond(newAngel, -push)
+        const fromAngle = spin.angle
+        const toAngle = rests.get(to) ?? 0
+        const turner = { t: 0 }
+        let changed = false
+
         const settle = () => {
-          gsap.set([out, oldAngel, newAngel, info, lines()], { clearProps: 'transform,opacity,visibility' })
+          gsap.set([oldAngel, newAngel, info, ...lines(), ...outHead], { clearProps: 'transform,opacity,visibility,pointerEvents' })
+          spin.angle = toAngle
+          draw()
           busy = false
-          timeline = undefined
           drag?.enable()
           const next = queued
           queued = null
           next?.()
         }
-        // One movement: the old angel glides behind the stage to the other side and fades as the
-        // new one comes out of it; the lines leave one by one, the product turns half away while
-        // the 7 strikes across the stage, and in the flash product, name, side and lines change.
-        // Inline from the start: the side switch halfway must not hand the angels back to the stylesheet.
+
+        // The old lines may not be clicked while they leave.
+        gsap.set(info, { pointerEvents: 'none' })
+        // Both angels at full strength the whole way; the new one waits beyond the far edge, where the section cuts it off.
         gsap.set(oldAngel, { autoAlpha: 1 })
-        gsap.set(newAngel, { autoAlpha: 0 })
-        timeline = gsap.timeline({ onComplete: settle })
-          .to(lines(), { y: -24, autoAlpha: 0, duration: 0.35, ease: 'power2.in', stagger: 0.06 }, 0)
-          .to(spin, { angle: '+=180', duration: 0.45, ease: 'power2.in', onUpdate: draw }, 0)
-          .to(out, { yPercent: -30, opacity: 0, duration: 0.25, ease: 'power2.in', stagger: 0.01 }, 0.12)
-        if (oldAngel) {
-          timeline.to(oldAngel, { x: dx, rotate: turn, scale: 1.12, duration: GLIDE, ease: EASE }, 0)
-            .to(oldAngel, { autoAlpha: 0, duration: GLIDE * 0.45, ease: 'power1.in' }, GLIDE * 0.15)
-        }
-        if (newAngel) {
-          timeline.fromTo(newAngel, { x: -dx, rotate: -turn, scale: 0.88 }, { x: 0, rotate: 0, scale: 1, duration: GLIDE, ease: EASE, immediateRender: false }, 0)
-            .to(newAngel, { autoAlpha: 1, duration: GLIDE * 0.45, ease: 'power1.out' }, GLIDE * 0.45)
-        }
+        gsap.set(newAngel, { autoAlpha: 1, x: entryX, rotate: -8 * push })
+
+        const timeline = gsap.timeline({ defaults: { ease: SWAP_EASE }, onComplete: settle })
         timeline
-          .fromTo(flash, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15, ease: 'power1.in' }, 0.35)
-          .fromTo(bolt, { xPercent: -70, yPercent: -25, scale: 0.6, rotate: -12 }, { xPercent: 70, yPercent: 25, scale: 1.15, rotate: 6, duration: 0.55, ease: 'power3.out' }, 0.35)
+          .to(outHead, { x: 60 * push, autoAlpha: 0, duration: SWAP.headOut[1], stagger: SWAP.headOut[2] }, SWAP.headOut[0])
+          .to(lines(), { y: -28, autoAlpha: 0, duration: SWAP.linesOut[1], stagger: SWAP.linesOut[2] }, SWAP.linesOut[0])
+          // Half a turn in one eased sweep: a quarter on the old product, a quarter on the new.
+          .to(turner, {
+            t: 1,
+            duration: SWAP.turn[1],
+            onUpdate() {
+              spin.angle = changed ? toAngle - 90 + 180 * (turner.t - 0.5) : fromAngle + 180 * turner.t
+              draw()
+            },
+          }, SWAP.turn[0])
           .call(() => {
-            spin.angle = 180
-            // The old lines are gone; hide the block while React puts the new ones in, then bring them in one by one.
-            gsap.set(info, { autoAlpha: 0 })
+            changed = true
             show()
+            spin.angle = toAngle - 90 + 180 * Math.max(0, turner.t - 0.5)
+            draw()
             const fresh = lines()
             gsap.set(fresh, { y: 28, autoAlpha: 0 })
-            gsap.set(info, { autoAlpha: 1 })
-            timeline?.to(fresh, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out', stagger: 0.08 }, 0.55)
-          }, [], 0.5)
-          .fromTo(letters(to), { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.02, immediateRender: false }, 0.5)
-          .to(flash, { autoAlpha: 0, duration: 0.35, ease: 'power1.out' }, 0.6)
-          .to(spin, { angle: 360, duration: 0.8, ease: 'power3.out', onUpdate: draw }, 0.6)
+            timeline.to(fresh, { y: 0, autoAlpha: 1, duration: SWAP.linesIn[1], stagger: SWAP.linesIn[2] }, SWAP.linesIn[0])
+          }, [], SWAP.change)
+          .fromTo(outHead, { x: -60 * push, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: SWAP.headIn[1], stagger: SWAP.headIn[2], immediateRender: false }, SWAP.headIn[0])
+        if (oldAngel) timeline.to(oldAngel, { x: exitX, rotate: 8 * push, duration: SWAP.angelOut[1] }, SWAP.angelOut[0])
+        if (newAngel) timeline.to(newAngel, { x: 0, rotate: 0, duration: SWAP.angelIn[1] }, SWAP.angelIn[0])
       })
     },
 
@@ -202,7 +229,6 @@ export function attachMotion(host: SpinHost): SpinMotion {
 
     revert() {
       queued = null
-      timeline = undefined
       ctx.revert()
     },
   }

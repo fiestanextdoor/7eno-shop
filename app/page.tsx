@@ -36,7 +36,8 @@ export const metadata: Metadata = {
 /**
  * The two pieces on the turntable, from the Blender renders, each with its angel from the Doré
  * engraving on the back of the tee. Not in the shop yet: no `buy`, so no price and the button
- * leads to the waitlist. Once they are for sale, pass their variants as `buy`.
+ * leads to the waitlist. Releasing one for sale means filling in its `buy` here (provider, product
+ * id, variants); nothing else holds the sale back.
  */
 const SPIN_PRODUCTS: SpinProduct[] = [
   { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', angel: { src: '/products/engelen/gevallen.webp', width: 1400, height: 1456 } },
@@ -135,11 +136,16 @@ export default function HomePage() {
       </div>
 
       <section id="shop" className={styles.shop} data-tone="dark" aria-labelledby="home-shop-title">
-        <div className={styles.shopHead} data-reveal>
-          <p className={styles.label}>Nieuw · binnenkort</p>
-          <h2 id="home-shop-title" className={styles.shopTitle}>Kies je fit</h2>
-        </div>
-        <FitCarousel products={SPIN_PRODUCTS} waitlistHref="#wachtlijst" />
+        <FitCarousel
+          products={SPIN_PRODUCTS}
+          waitlistHref="#wachtlijst"
+          head={
+            <div className={styles.shopHead} data-reveal>
+              <p className={styles.label} data-head-line>Nieuw · binnenkort</p>
+              <h2 id="home-shop-title" className={styles.shopTitle} data-head-line>Kies je fit</h2>
+            </div>
+          }
+        />
       </section>
 
       <section id="drop" className={styles.campaign} aria-labelledby="home-drop-title">

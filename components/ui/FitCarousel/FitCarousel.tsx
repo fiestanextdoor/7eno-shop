@@ -1,24 +1,19 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import Button, { buttonClasses } from '@/components/ui/Button/Button'
-import SizeSelector from '@/components/ui/SizeSelector/SizeSelector'
-import { usePurchase } from '@/hooks/usePurchase'
-import { BEELDMERK } from '@/lib/brand'
-import type { NormalizedVariant, Provider } from '@/types/catalog'
+import { buttonClasses } from '@/components/ui/Button/Button'
+import type { SpinBuy } from './Buy'
 import { FRAME_COUNT, frameAt, frameSrc, stepAngle } from './spin'
 import type { SpinMotion } from './motion'
 import styles from './FitCarousel.module.css'
 
-/** What the shop knows about a product once it is for sale: its sizes and prices. */
-export interface SpinBuy {
-  provider: Provider
-  productId: string
-  variants: NormalizedVariant[]
-  soldOut: boolean
-}
+export type { SpinBuy } from './Buy'
+
+// The cart code only loads when a product on the turntable is for sale.
+const Buy = dynamic(() => import('./Buy'))
 
 export interface SpinProduct {
   /** Folder under public/products holding spin/000.webp to spin/350.webp. */
@@ -34,6 +29,8 @@ interface FitCarouselProps {
   products: SpinProduct[]
   /** Where the waitlist button leads: the waitlist on the same page. */
   waitlistHref: string
+  /** The section's label and title. Their [data-head-line] elements move with a swap. */
+  head?: ReactNode
 }
 
 /** The renders are 1200 x 1500; the canvas draws them at full size and CSS scales it. */
@@ -70,27 +67,20 @@ export const isMirrored = (index: number) => index % 2 === 1
 const noSubscribe = () => () => {}
 const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => false)
 
-/** The product's name very large on the section ground, behind the stage. Letters are spans, so a swap can move them. */
-function BigName({ product, index, active }: { product: SpinProduct; index: number; active: boolean }) {
-  return (
-    <p data-name={index} data-active={active ? '' : undefined} className={styles.bigName}>
-      {[...product.name].map((letter, i) => <span key={i}>{letter}</span>)}
-    </p>
-  )
-}
-
 /** The angel of one product on its own side of the stage; the inactive one waits hidden for a swap. */
 function Angel({ product, index, active }: { product: SpinProduct; index: number; active: boolean }) {
   const { src, width, height } = product.angel
+  const wide = width > height * 1.2
   return (
     <div
       data-angel={index}
       data-active={active ? '' : undefined}
       data-mirrored={isMirrored(index) ? '' : undefined}
-      data-wide={width > height * 1.2 ? '' : undefined}
+      data-wide={wide ? '' : undefined}
       className={styles.angel}
+      style={{ '--aspect': width / height } as CSSProperties}
     >
-      <Image src={src} alt="" width={width} height={height} sizes="(min-width: 1024px) 50vw, 90vw" className={styles.angelImage} draggable={false} />
+      <Image src={src} alt="" width={width} height={height} sizes={wide ? '(min-width: 700px) 85vw, 170vw' : '(min-width: 700px) 60vw, 150vw'} className={styles.angelImage} draggable={false} />
     </div>
   )
 }
@@ -101,47 +91,17 @@ function Still({ product }: { product: SpinProduct }) {
   return <Image src={frameSrc(product.slug, 0)} alt={`${product.name}, voorkant`} width={FRAME_W} height={FRAME_H} unoptimized className={styles.still} />
 }
 
-/** Size, price and "In winkelwagen", with the shop's own buy state. Lines carry data-line so a swap can move them. */
-function Buy({ product, buy, waitlistHref }: { product: SpinProduct; buy: SpinBuy; waitlistHref: string }) {
-  const purchase = usePurchase({
-    provider: buy.provider,
-    productId: buy.productId,
-    productName: product.name,
-    variants: buy.variants,
-    soldOut: buy.soldOut,
-    imageFor: () => frameSrc(product.slug, 0),
-  })
-  if (buy.soldOut) {
-    return (
-      <>
-        <p data-line className={styles.status}>Uitverkocht</p>
-        <a data-line href={waitlistHref} className={`${buttonClasses('primary', 'lg')} ${styles.cta}`}>Op de wachtlijst</a>
-      </>
-    )
-  }
+/** Name, then the way to buy. Without a script there is never a buy button that cannot work: always the waitlist. */
+function InfoLines({ product, waitlistHref, scripted = true }: { product: SpinProduct; waitlistHref: string; scripted?: boolean }) {
+  const words = product.name.split(' ')
   return (
     <>
-      {purchase.price && <p data-line className={styles.status}>{purchase.price}</p>}
-      {purchase.sizes.length > 1 && (
-        <div data-line className={styles.sizes}>
-          <SizeSelector sizes={purchase.sizes} value={purchase.selectedSize} onChange={purchase.selectSize} />
-        </div>
-      )}
-      <div data-line className={styles.cta}>
-        <Button variant="primary" size="lg" onClick={purchase.addToCart} disabled={purchase.needsSize || purchase.selectionSoldOut}>
-          {purchase.added ? 'Toegevoegd' : purchase.selectionSoldOut ? 'Uitverkocht' : purchase.needsSize ? 'Kies een maat' : 'In winkelwagen'}
-        </Button>
-      </div>
-    </>
-  )
-}
-
-function InfoLines({ product, waitlistHref }: { product: SpinProduct; waitlistHref: string }) {
-  return (
-    <>
-      <h3 data-line className={styles.name}>{product.name}</h3>
-      {product.buy ? (
-        <Buy product={product} buy={product.buy} waitlistHref={waitlistHref} />
+      {/* A word per span, so a swap can bring the name in word by word; the heading still reads as one name. */}
+      <h3 className={styles.name}>
+        {words.map((word, i) => <span key={i} data-line className={styles.word}>{i < words.length - 1 ? `${word} ` : word}</span>)}
+      </h3>
+      {product.buy && scripted ? (
+        <Buy slug={product.slug} name={product.name} buy={product.buy} waitlistHref={waitlistHref} />
       ) : (
         <>
           <p data-line className={styles.status}>Binnenkort beschikbaar</p>
@@ -154,25 +114,30 @@ function InfoLines({ product, waitlistHref }: { product: SpinProduct; waitlistHr
 
 /**
  * "Kies je fit" as a turntable: one product at a time on a cream stage, its
- * angel large on one side and the way to buy on the other, mirrored for every
- * second product. The product turns by dragging or the arrow keys through 36
- * rendered pictures. A swap moves the whole block: the angel glides behind the
- * stage to the other side, the lines leave and the new ones come in. The
- * motion layer (GSAP) loads when the section comes near; until then, and
- * without it, the buttons swap at once.
+ * angel very large behind and beside it and the way to buy on the other side,
+ * mirrored for every second product. The product turns by dragging or the
+ * arrow keys through 36 rendered pictures. A swap moves the whole block as one:
+ * the angel leaves through the edge of the section and the next one comes in
+ * from the other edge, the product turns on and changes while it stands edge
+ * on, the title and the lines go and come back one by one. The motion layer
+ * (GSAP) loads when the section comes near; until then, and without it, the
+ * buttons swap at once.
+ *
+ * Tab order follows the DOM, not the mirror: title, stage, arrows, then the
+ * name and the way to buy, also when those stand left of the stage.
  */
-export default function FitCarousel({ products, waitlistHref }: FitCarouselProps) {
+export default function FitCarousel({ products, waitlistHref, head }: FitCarouselProps) {
   const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const flashRef = useRef<HTMLDivElement>(null)
-  const boltRef = useRef<HTMLSpanElement>(null)
-  const namesRef = useRef<HTMLDivElement>(null)
+  const headRef = useRef<HTMLDivElement>(null)
   const angelsRef = useRef<HTMLDivElement>(null)
   const infoRef = useRef<HTMLDivElement>(null)
   const spin = useRef({ angle: 0 })
   const active = useRef(0)
   const drawn = useRef('')
   const motion = useRef<SpinMotion | null>(null)
+  // Steps clicked while a swap runs, added up and run when it lands.
+  const pending = useRef(0)
   const [index, setIndex] = useState(0)
   const [announce, setAnnounce] = useState('')
   const hydrated = useHydrated()
@@ -215,10 +180,10 @@ export default function FitCarousel({ products, waitlistHref }: FitCarouselProps
       preloadAll(products[active.current].slug)
       draw()
       import('./motion').then(({ attachMotion }) => {
-        const [flash, bolt, names, angels, info] = [flashRef.current, boltRef.current, namesRef.current, angelsRef.current, infoRef.current]
-        if (gone || !flash || !bolt || !names || !angels || !info) return
+        const [headEl, angels, info] = [headRef.current, angelsRef.current, infoRef.current]
+        if (gone || !angels || !info) return
         motion.current = attachMotion({
-          stage, flash, bolt, names, angels, info, spin: spin.current, draw,
+          stage, head: headEl, angels, info, spin: spin.current, draw,
           canScrollTurn: () => active.current === 0 && spin.current.angle === 0,
         })
       })
@@ -236,13 +201,19 @@ export default function FitCarousel({ products, waitlistHref }: FitCarouselProps
 
   const swap = (step: number) => {
     const current = motion.current
-    // A click during a swap is kept and runs when the swap lands, so nothing jumps.
+    // A click during a swap is counted and runs when the swap lands, so nothing jumps.
     if (current?.busy()) {
-      current.whenIdle(() => swap(step))
+      pending.current += step
+      current.whenIdle(() => {
+        const steps = pending.current
+        pending.current = 0
+        swap(steps)
+      })
       return
     }
     const from = active.current
-    const next = (from + step + products.length) % products.length
+    const next = (((from + step) % products.length) + products.length) % products.length
+    if (next === from) return
     preloadAll(products[next].slug)
     if (current) {
       // flushSync: the new lines must be in the DOM before the motion layer picks them up.
@@ -279,21 +250,14 @@ export default function FitCarousel({ products, waitlistHref }: FitCarouselProps
   return (
     <>
       <div className={styles.carousel} data-mirrored={isMirrored(index) ? '' : undefined}>
+        {head && <div ref={headRef} className={styles.head}>{head}</div>}
         <div className={styles.stageArea}>
-          <div ref={namesRef} className={styles.names} aria-hidden="true">
-            {products.map((p, i) => <BigName key={p.slug} product={p} index={i} active={i === index} />)}
-          </div>
           <div ref={angelsRef} className={styles.angels} aria-hidden="true">
             {products.map((p, i) => <Angel key={p.slug} product={p} index={i} active={i === index} />)}
           </div>
           <div ref={stageRef} className={styles.stage} {...turnable}>
             <Still product={product} />
             <canvas ref={canvasRef} width={FRAME_W} height={FRAME_H} className={styles.canvas} aria-hidden="true" />
-            <div ref={flashRef} className={styles.flash} aria-hidden="true">
-              <span ref={boltRef} className={styles.bolt}>
-                <Image src={BEELDMERK.varsity.src} alt="" width={BEELDMERK.varsity.width} height={BEELDMERK.varsity.height} sizes="(min-width: 1024px) 280px, 40vw" />
-              </span>
-            </div>
           </div>
         </div>
         <div className={styles.controls}>
@@ -316,11 +280,10 @@ export default function FitCarousel({ products, waitlistHref }: FitCarouselProps
         {products.slice(1).map((other, i) => (
           <div key={other.slug} className={styles.carousel} data-mirrored={isMirrored(i + 1) ? '' : undefined}>
             <div className={styles.stageArea}>
-              <div className={styles.names} aria-hidden="true"><BigName product={other} index={i + 1} active /></div>
               <div className={styles.angels} aria-hidden="true"><Angel product={other} index={i + 1} active /></div>
               <div className={styles.stage}><Still product={other} /></div>
             </div>
-            <div className={styles.info}><InfoLines product={other} waitlistHref={waitlistHref} /></div>
+            <div className={styles.info}><InfoLines product={other} waitlistHref={waitlistHref} scripted={false} /></div>
           </div>
         ))}
       </noscript>

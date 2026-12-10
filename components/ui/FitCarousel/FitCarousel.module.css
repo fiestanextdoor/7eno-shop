@@ -1,13 +1,16 @@
-/* The turntable: a cream stage on the house's hard black shadow, the product's
-   name very large on the section ground behind it (as the wordmark behind the
-   model in the hero), its angel large beside and behind the stage, the arrows
+/* The turntable: the section's title, a cream stage on the house's hard black
+   shadow, the product's angel very large behind and beside it, the arrows
    right under the stage and the name and the way to buy after them. Every
-   second product is mirrored (data-mirrored): on a laptop angel, product,
+   second product is mirrored (data-mirrored): from 700 px angel, product,
    buying becomes buying, product, angel; on a phone the angel changes side.
-   The stage is its own surface, so the section ground can change without it. */
+   The angels sit under everything else (the stage, the title, the lines), are
+   dimmed so text over them stays readable, and run off the section's edges,
+   where its overflow cuts them off. The stage is its own surface, so the
+   section ground can change without it. */
 .carousel {
   display: grid;
   grid-template-areas:
+    'head'
     'stage'
     'controls'
     'info';
@@ -16,11 +19,25 @@
   max-width: 480px;
 }
 
+/* Above the angels. */
+.head,
+.controls,
+.info {
+  position: relative;
+  z-index: 2;
+}
+
+.head {
+  grid-area: head;
+  display: grid;
+  justify-items: center;
+  /* The angel may run under the title: a soft navy shadow keeps the letters apart from it. */
+  text-shadow: 0 2px 18px var(--c-inverse-bg);
+}
+
 .stageArea {
   grid-area: stage;
   position: relative;
-  /* Room above the stage for the angel's wings on a phone. */
-  padding-top: 40%;
 }
 
 /* The angels: decoration behind the stage, never in the way of a click or a drag. */
@@ -30,23 +47,28 @@
   pointer-events: none;
 }
 
+/* Phone: large and slanting behind the whole stage, past the screen's edge. The
+   negative margin is a share of the width, so it centres the angel's height
+   (width / aspect) on the stage. */
 .angel {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 80%;
+  top: 50%;
+  left: -72%;
+  width: 190%;
+  margin-top: calc(-95% / var(--aspect));
+  aspect-ratio: var(--aspect);
   visibility: hidden;
   opacity: 0;
 }
 
-/* Inside the column on a phone: no wing or shield runs off the screen. */
 .angel[data-wide] {
-  width: 100%;
+  width: 250%;
+  margin-top: calc(-125% / var(--aspect));
 }
 
 .angel[data-mirrored] {
   left: auto;
-  right: 0;
+  right: -95%;
 }
 
 .angel[data-active] {
@@ -57,48 +79,15 @@
 .angelImage {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  /* Behind the product and under the text on a phone: dark enough that cream text over it keeps its contrast. */
+  filter: brightness(0.45);
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
 }
 
-/* Centred on the stage, which is centred in the section; it may run past the
-   section's edges, where the section's overflow cuts it off. */
-.names {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.bigName {
-  grid-area: 1 / 1;
-  justify-self: center;
-  margin: 0;
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-size: 22vw;
-  line-height: 0.8;
-  white-space: pre;
-  text-transform: uppercase;
-  /* Decorative: one step lighter than the navy ground. */
-  color: color-mix(in srgb, var(--c-inverse-bg) 88%, var(--c-inverse-text));
-  visibility: hidden;
-}
-
-.bigName[data-active] {
-  visibility: visible;
-}
-
-.bigName span {
-  display: inline-block;
-}
-
-/* The stage has the colour baked into the renders, so their edge never shows.
-   Narrower than the column on a phone, so the big name shows on both sides. */
+/* The stage has the colour baked into the renders, so their edge never shows. */
 .stage {
   position: relative;
   z-index: 1;
@@ -148,29 +137,6 @@
   visibility: hidden;
 }
 
-/* The lightning swap: a crimson flash with the 7 striking through it. Hidden until GSAP shows it. */
-.flash {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  background: var(--c-brand);
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.bolt {
-  width: 46%;
-}
-
-.bolt img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .controls {
   grid-area: controls;
   display: flex;
@@ -209,6 +175,13 @@
   text-transform: uppercase;
 }
 
+/* A word at a time can move. The space rides inside the word (pre keeps it at
+   the end of an inline block), so the heading still reads as one name. */
+.word {
+  display: inline-block;
+  white-space: pre;
+}
+
 .status {
   font-size: var(--fs-small);
   font-weight: 600;
@@ -244,71 +217,104 @@
   }
 }
 
-/* Laptop and wider: three columns, the stage in the middle, sized from the
-   screen height so the section stays one screen. The tee: angel, product,
-   buying; the sporttas mirrored. The angel reaches from behind the stage into
-   its own column, the name and the way to buy stand on the stage's lower edge
-   on the other side, the arrows under the stage. */
-@media (min-width: 1024px) {
+/* From 700 px: three columns, the stage in the middle, sized from the screen
+   height so the section stays one screen. The tee: angel, product, buying;
+   the sporttas mirrored. The angel is about as tall as the section, reaches
+   from behind the stage into its own column and past the section's edges;
+   its face stays beside the stage (--reach: the share of its width behind or
+   past the stage). The name and the way to buy stand on the stage's lower
+   edge on the other side, the arrows under the stage. */
+@media (min-width: 700px) {
   .carousel {
     grid-template-areas:
+      'head head head'
       '. stage info'
       '. controls .';
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: end;
-    column-gap: var(--s-8);
+    column-gap: var(--s-5);
     row-gap: var(--s-4);
     max-width: none;
   }
 
   .carousel[data-mirrored] {
     grid-template-areas:
+      'head head head'
       'info stage .'
       '. controls .';
   }
 
-  .stageArea {
-    padding-top: 0;
+  .stage {
+    width: min(clamp(240px, calc((100svh - var(--l-chrome) - 280px) * 0.8), 640px), 34vw);
   }
 
-  /* Centred on the stage's height, a third of it behind the stage. */
+  /* A tablet column is narrow: the button may wrap rather than run under the stage. */
+  .info .cta {
+    max-width: 100%;
+    padding-inline: var(--s-4);
+    white-space: normal;
+    text-align: center;
+  }
+
   .angel {
-    top: 50%;
+    --angel-h: min(100svh - var(--l-chrome), 95vw);
+    --reach: 0.6;
+    top: calc(50% - var(--angel-h) / 2);
     left: auto;
-    right: 70%;
-    width: 112%;
-    translate: 0 -50%;
+    right: calc(100% - var(--angel-h) * var(--aspect) * var(--reach));
+    width: auto;
+    height: var(--angel-h);
+    margin-top: 0;
   }
 
   .angel[data-wide] {
-    top: 42%;
-    width: 136%;
+    --angel-h: min((100svh - var(--l-chrome)) * 0.88, 70vw);
+    --reach: 0.33;
+    width: auto;
+    margin-top: 0;
   }
 
   .angel[data-mirrored] {
     right: auto;
-    left: 70%;
+    left: calc(100% - var(--angel-h) * var(--aspect) * var(--reach));
+  }
+
+  /* Beside the stage the angel may be a little brighter. Measured on the stills: cream on the
+     angel stays above 3:1 (large text) over 95% of the figure; the title's shadow covers the rest. */
+  .angelImage {
+    filter: brightness(0.55);
+  }
+
+  .info {
+    justify-items: start;
+    text-align: start;
+  }
+
+  .carousel[data-mirrored] .info {
+    justify-items: end;
+    text-align: end;
+  }
+
+  .controls {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel {
+    column-gap: var(--s-8);
   }
 
   .stage {
     width: clamp(320px, calc((100svh - var(--l-chrome) - 280px) * 0.8), 640px);
   }
 
-  .bigName {
-    font-size: 16vw;
+  .info .cta {
+    padding-inline: var(--s-7);
+    white-space: nowrap;
   }
 
-  .info {
-    justify-items: start;
-    text-align: left;
-  }
-
-  .carousel[data-mirrored] .info {
-    justify-items: end;
-    text-align: right;
-  }
-
-  .controls {
-    margin-top: 0;
+  .angel {
+    --reach: 0.5;
   }
 }

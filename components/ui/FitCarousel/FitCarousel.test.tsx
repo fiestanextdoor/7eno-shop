@@ -86,9 +86,15 @@ describe('FitCarousel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
     expect(heading()).toHaveTextContent('Sporttas')
     expect(screen.getByText('02 / 02')).toBeInTheDocument()
+    // The mirror is right at once: the block and the sporttas angel, with nothing left inline.
+    const block = stage().closest('[data-mirrored]')
+    expect(block).not.toBeNull()
+    const angel = document.querySelector<HTMLElement>('[data-angel="1"]')!
+    expect(angel).toHaveAttribute('data-active')
+    expect(angel.style.opacity).toBe('')
   })
 
-  it('runs the lightning swap first when motion is fine, so the name changes later', async () => {
+  it('runs the moving swap first when motion is fine, so the name changes later', async () => {
     prefer('no-preference')
     nearAtOnce()
     render(carousel)
@@ -96,6 +102,37 @@ describe('FitCarousel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
     expect(heading()).toHaveTextContent('Fallen Angels Tee')
     await waitFor(() => expect(heading()).toHaveTextContent('Sporttas'), { timeout: 2000 })
+  })
+
+  it('leaves nothing inline once a moving swap has landed', async () => {
+    prefer('no-preference')
+    nearAtOnce()
+    const { container } = render(<FitCarousel products={PRODUCTS} waitlistHref="#wachtlijst" head={<h2 data-head-line>Kies je fit</h2>} />)
+    await waitFor(() => expect(stage()).toHaveAttribute('data-draggable'))
+    fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
+    await waitFor(() => expect(heading()).toHaveTextContent('Sporttas'), { timeout: 2000 })
+    // Landed when the old angel no longer carries the glide.
+    await waitFor(() => expect(container.querySelector<HTMLElement>('[data-angel="0"]')!.style.transform).toBe(''), { timeout: 3000 })
+    const info = heading().parentElement!
+    const moved = [...container.querySelectorAll<HTMLElement>('[data-angel], [data-line], [data-head-line]'), info]
+    moved.forEach((el) => {
+      expect(el.style.opacity).toBe('')
+      expect(el.style.visibility).toBe('')
+      expect(el.style.transform).toBe('')
+      expect(el.style.pointerEvents).toBe('')
+    })
+  }, 10000)
+
+  it('can be taken off the page halfway through a swap', async () => {
+    prefer('no-preference')
+    nearAtOnce()
+    const { unmount } = render(carousel)
+    await waitFor(() => expect(stage()).toHaveAttribute('data-draggable'))
+    fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
+    await new Promise((resolve) => setTimeout(resolve, 500))
+    expect(() => unmount()).not.toThrow()
+    // The rest of the timeline would have fired here; nothing may run on the unmounted carousel.
+    await new Promise((resolve) => setTimeout(resolve, 800))
   })
 
   it('without a script: no focusable stage or drag hint, and the other product stands below', () => {
@@ -132,8 +169,24 @@ describe('FitCarousel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
     fireEvent.click(screen.getByRole('button', { name: 'Volgend product' }))
     await waitFor(() => expect(heading()).toHaveTextContent('Sporttas'), { timeout: 2500 })
-    await waitFor(() => expect(heading()).toHaveTextContent('Fallen Angels Tee'), { timeout: 3500 })
+    await waitFor(() => expect(heading()).toHaveTextContent('Fallen Angels Tee'), { timeout: 4500 })
     expect(screen.getByText('01 / 02')).toBeInTheDocument()
+  }, 12000)
+
+  it('adds up the clicks made during a swap: three times next lands on the second product', async () => {
+    prefer('no-preference')
+    nearAtOnce()
+    render(carousel)
+    await waitFor(() => expect(stage()).toHaveAttribute('data-draggable'))
+    const next = screen.getByRole('button', { name: 'Volgend product' })
+    fireEvent.click(next)
+    fireEvent.click(next)
+    fireEvent.click(next)
+    await waitFor(() => expect(heading()).toHaveTextContent('Sporttas'), { timeout: 2500 })
+    // The two extra steps add up to a full round: no second swap.
+    await new Promise((resolve) => setTimeout(resolve, 2500))
+    expect(heading()).toHaveTextContent('Sporttas')
+    expect(screen.getByText('02 / 02')).toBeInTheDocument()
   }, 10000)
 
   it('without shop data: no price, no sizes, "Binnenkort beschikbaar" and the waitlist', () => {
@@ -144,7 +197,7 @@ describe('FitCarousel', () => {
     expect(screen.queryByRole('button', { name: /winkelwagen|Kies een maat/ })).not.toBeInTheDocument()
   })
 
-  it('with shop data: the price, a real size choice and "In winkelwagen" that fills the cart', () => {
+  it('with shop data: the price, a real size choice and "In winkelwagen" that fills the cart', async () => {
     useCartStore.setState({ items: [] })
     const forSale: SpinProduct[] = [
       { ...PRODUCTS[0], buy: { provider: 'printful', productId: 'p1', soldOut: false, variants: [variant('v-s', 'S'), variant('v-m', 'M')] } },
@@ -152,10 +205,19 @@ describe('FitCarousel', () => {
     ]
     render(<FitCarousel products={forSale} waitlistHref="#wachtlijst" />)
     expect(screen.queryByText('Binnenkort beschikbaar')).not.toBeInTheDocument()
-    expect(screen.getByText(/35,00/)).toBeInTheDocument()
+    // The buy block is its own chunk, loaded only for a product that is for sale.
+    expect(await screen.findByText(/35,00/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Kies een maat' })).toBeDisabled()
     fireEvent.click(screen.getByRole('radio', { name: 'M' }))
     fireEvent.click(screen.getByRole('button', { name: 'In winkelwagen' }))
     expect(useCartStore.getState().items).toEqual([expect.objectContaining({ variantId: 'v-m', productName: 'Fallen Angels Tee', quantity: 1 })])
+  })
+
+  it('without a script never shows a buy button, only the waitlist', () => {
+    const forSale: SpinProduct[] = PRODUCTS.map((p) => ({ ...p, buy: { provider: 'printful', productId: 'p1', soldOut: false, variants: [variant('v-s', 'S'), variant('v-m', 'M')] } }))
+    const html = renderToString(<FitCarousel products={forSale} waitlistHref="#wachtlijst" />)
+    const fallback = html.match(/<noscript[^>]*>([\s\S]*)<\/noscript>/)![1]
+    expect(fallback).toContain('Op de wachtlijst')
+    expect(fallback).not.toContain('winkelwagen')
   })
 })
