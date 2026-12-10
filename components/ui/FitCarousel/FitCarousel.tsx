@@ -15,12 +15,21 @@ export type { SpinBuy } from './Buy'
 // The cart code only loads when a product on the turntable is for sale.
 const Buy = dynamic(() => import('./Buy'))
 
+export interface AngelImage {
+  src: string
+  width: number
+  height: number
+}
+
 export interface SpinProduct {
   /** Folder under public/products holding spin/000.webp to spin/350.webp. */
   slug: string
   name: string
   /** A figure from the engraving, large behind the product. Decoration only. */
-  angel: { src: string; width: number; height: number }
+  angel: AngelImage & {
+    /** A narrower cut for phones (under 700 px), where only a strip beside the stage is free. */
+    narrow?: AngelImage
+  }
   /** Sizes and "In winkelwagen" once the product is in the shop; without it, the waitlist. */
   buy?: SpinBuy | null
 }
@@ -69,18 +78,22 @@ const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => fa
 
 /** The angel of one product on its own side of the stage; the inactive one waits hidden for a swap. */
 function Angel({ product, index, active }: { product: SpinProduct; index: number; active: boolean }) {
-  const { src, width, height } = product.angel
+  const { src, width, height, narrow } = product.angel
   const wide = width > height * 1.2
+  const aspect = { '--aspect': width / height, ...(narrow && { '--aspect-narrow': narrow.width / narrow.height }) } as CSSProperties
   return (
     <div
       data-angel={index}
       data-active={active ? '' : undefined}
       data-mirrored={isMirrored(index) ? '' : undefined}
       data-wide={wide ? '' : undefined}
+      data-narrow={narrow ? '' : undefined}
       className={styles.angel}
-      style={{ '--aspect': width / height } as CSSProperties}
+      style={aspect}
     >
-      <Image src={src} alt="" width={width} height={height} sizes={wide ? '(min-width: 700px) 85vw, 170vw' : '(min-width: 700px) 60vw, 150vw'} className={styles.angelImage} draggable={false} />
+      {/* Only the picture for the current width is displayed, and a lazy picture that is not displayed is not fetched. */}
+      <Image src={src} alt="" width={width} height={height} sizes={wide ? '(min-width: 700px) 85vw, 170vw' : '(min-width: 700px) 60vw, 100vw'} className={`${styles.angelImage} ${narrow ? styles.angelWideOnly : ''}`} draggable={false} />
+      {narrow && <Image src={narrow.src} alt="" width={narrow.width} height={narrow.height} sizes="100vw" className={`${styles.angelImage} ${styles.angelNarrowOnly}`} draggable={false} />}
     </div>
   )
 }

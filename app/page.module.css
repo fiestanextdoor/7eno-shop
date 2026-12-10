@@ -190,7 +190,7 @@
   flex-direction: column;
   align-items: center;
   gap: 40px;
-  padding: 80px var(--l-gutter);
+  padding: 48px var(--l-gutter);
   overflow: hidden;
   background: var(--c-inverse-bg);
   color: var(--c-inverse-text);

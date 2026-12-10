@@ -9,26 +9,33 @@ gsap.registerPlugin(Draggable, InertiaPlugin, ScrollTrigger)
 /** Degrees per pixel dragged: a drag across a laptop stage is about one turn. */
 const DEG_PER_PX = 0.75
 
-/** One ease for everything that moves in a swap, so the block moves as one. */
-export const SWAP_EASE = 'power3.inOut'
+/**
+ * One family of ease for the swap, so the block moves as one push: what leaves
+ * speeds up (OUT), what arrives slows down into place (IN), the product turns
+ * through both (TURN).
+ */
+export const SWAP_EASE = { out: 'power2.in', in: 'power3.out', turn: 'power2.inOut' } as const
+
+/** How far the title travels with the block, in px. */
+const HEAD_SHIFT = 160
 
 /**
- * The swap's score in seconds ([start, duration, stagger]), about two seconds.
- * Everything overlaps and uses SWAP_EASE; the product is never covered.
- * - The old angel leaves through the edge of the section the block moves to,
- *   the new one comes in from the other edge; both at full strength.
- * - The product turns half a turn in one sweep and changes while it stands edge on.
- * - The title and the lines go one by one and come back one by one.
+ * The swap's score in seconds ([start, duration, stagger]), about 1.9 s.
+ * Everything overlaps; the product is never covered and there is always text or an angel.
+ * - The new angel sets off from the far edge almost at once and slows into its place
+ *   while the old one, still in view, speeds up and leaves through the near edge.
+ * - The product turns half a turn and changes while it stands edge on (at `change`).
+ * - The title and the lines go one by one, and the new ones arrive while the last old ones still leave.
  */
 export const SWAP = {
-  angelOut: [0, 1.3],
-  angelIn: [0.3, 1.6],
-  turn: [0, 1.8],
-  change: 0.9,
-  headOut: [0.05, 0.5, 0.1],
-  headIn: [0.6, 0.9, 0.1],
-  linesOut: [0.05, 0.55, 0.05],
-  linesIn: [0.9, 0.8, 0.07],
+  angelOut: [0, 1.1],
+  angelIn: [0.15, 1.7],
+  turn: [0, 1.2],
+  change: 0.6,
+  headOut: [0, 0.4, 0.08],
+  headIn: [0.45, 0.9, 0.08],
+  linesOut: [0, 0.4, 0.04],
+  linesIn: [0.6, 1, 0.06],
 } as const
 
 /** What the carousel hands its motion layer. */
@@ -193,14 +200,15 @@ export function attachMotion(host: SpinHost): SpinMotion {
         gsap.set(oldAngel, { autoAlpha: 1 })
         gsap.set(newAngel, { autoAlpha: 1, x: entryX, rotate: -8 * push })
 
-        const timeline = gsap.timeline({ defaults: { ease: SWAP_EASE }, onComplete: settle })
+        const timeline = gsap.timeline({ defaults: { ease: SWAP_EASE.in }, onComplete: settle })
         timeline
-          .to(outHead, { x: 60 * push, autoAlpha: 0, duration: SWAP.headOut[1], stagger: SWAP.headOut[2] }, SWAP.headOut[0])
-          .to(lines(), { y: -28, autoAlpha: 0, duration: SWAP.linesOut[1], stagger: SWAP.linesOut[2] }, SWAP.linesOut[0])
+          .to(outHead, { x: HEAD_SHIFT * push, autoAlpha: 0, duration: SWAP.headOut[1], stagger: SWAP.headOut[2], ease: SWAP_EASE.out }, SWAP.headOut[0])
+          .to(lines(), { y: -28, autoAlpha: 0, duration: SWAP.linesOut[1], stagger: SWAP.linesOut[2], ease: SWAP_EASE.out }, SWAP.linesOut[0])
           // Half a turn in one eased sweep: a quarter on the old product, a quarter on the new.
           .to(turner, {
             t: 1,
             duration: SWAP.turn[1],
+            ease: SWAP_EASE.turn,
             onUpdate() {
               spin.angle = changed ? toAngle - 90 + 180 * (turner.t - 0.5) : fromAngle + 180 * turner.t
               draw()
@@ -215,8 +223,8 @@ export function attachMotion(host: SpinHost): SpinMotion {
             gsap.set(fresh, { y: 28, autoAlpha: 0 })
             timeline.to(fresh, { y: 0, autoAlpha: 1, duration: SWAP.linesIn[1], stagger: SWAP.linesIn[2] }, SWAP.linesIn[0])
           }, [], SWAP.change)
-          .fromTo(outHead, { x: -60 * push, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: SWAP.headIn[1], stagger: SWAP.headIn[2], immediateRender: false }, SWAP.headIn[0])
-        if (oldAngel) timeline.to(oldAngel, { x: exitX, rotate: 8 * push, duration: SWAP.angelOut[1] }, SWAP.angelOut[0])
+          .fromTo(outHead, { x: -HEAD_SHIFT * push, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: SWAP.headIn[1], stagger: SWAP.headIn[2], immediateRender: false }, SWAP.headIn[0])
+        if (oldAngel) timeline.to(oldAngel, { x: exitX, rotate: 8 * push, duration: SWAP.angelOut[1], ease: SWAP_EASE.out }, SWAP.angelOut[0])
         if (newAngel) timeline.to(newAngel, { x: 0, rotate: 0, duration: SWAP.angelIn[1] }, SWAP.angelIn[0])
       })
     },

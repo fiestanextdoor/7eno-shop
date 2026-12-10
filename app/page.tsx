@@ -40,8 +40,11 @@ export const metadata: Metadata = {
  * id, variants); nothing else holds the sale back.
  */
 const SPIN_PRODUCTS: SpinProduct[] = [
-  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', angel: { src: '/products/engelen/gevallen.webp', width: 1400, height: 1456 } },
-  { slug: 'sporttas', name: 'Sporttas', angel: { src: '/products/engelen/aarts.webp', width: 1600, height: 1015 } },
+  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', angel: { src: '/products/engelen/gevallen.webp', width: 1800, height: 1871 } },
+  { slug: 'sporttas', name: 'Sporttas', angel: {
+      src: '/products/engelen/aarts.webp', width: 2400, height: 1522,
+      narrow: { src: '/products/engelen/aarts-smal.webp', width: 1000, height: 1023 },
+    } },
 ]
 
 // One line each, a fact with its number, the way other shops put it.

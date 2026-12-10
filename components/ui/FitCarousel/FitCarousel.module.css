@@ -3,9 +3,10 @@
    right under the stage and the name and the way to buy after them. Every
    second product is mirrored (data-mirrored): from 700 px angel, product,
    buying becomes buying, product, angel; on a phone the angel changes side.
-   The angels sit under everything else (the stage, the title, the lines), are
-   dimmed so text over them stays readable, and run off the section's edges,
-   where its overflow cuts them off. The stage is its own surface, so the
+   The angels sit under everything else (the stage, the title, the lines) at
+   full light, and run off the section's edges, where its overflow cuts them
+   off. Where an angel runs under the title, a navy glow behind the title keeps
+   it readable. The stage is its own surface, so the
    section ground can change without it. */
 .carousel {
   display: grid;
@@ -14,7 +15,7 @@
     'stage'
     'controls'
     'info';
-  gap: var(--s-5);
+  gap: var(--s-4);
   width: 100%;
   max-width: 480px;
 }
@@ -31,8 +32,20 @@
   grid-area: head;
   display: grid;
   justify-items: center;
-  /* The angel may run under the title: a soft navy shadow keeps the letters apart from it. */
-  text-shadow: 0 2px 18px var(--c-inverse-bg);
+  isolation: isolate;
+  text-shadow: 0 0 14px var(--c-inverse-bg);
+}
+
+/* The angel may run under the title and the label: a navy glow under the
+   letters (above the angel) keeps the label at 4.5:1 and the title at 3:1. It
+   is the section's own colour, so without an angel behind it nothing shows. */
+.head::before {
+  content: '';
+  position: absolute;
+  inset: -24px -48px -6px;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--c-inverse-bg) 80%, transparent);
+  pointer-events: none;
 }
 
 .stageArea {
@@ -47,28 +60,41 @@
   pointer-events: none;
 }
 
-/* Phone: large and slanting behind the whole stage, past the screen's edge. The
-   negative margin is a share of the width, so it centres the angel's height
-   (width / aspect) on the stage. */
+/* Phone: the driedeling in small. The stage moves to one side (right for the
+   tee, left for the sporttas) and the angel stands in the free strip on the
+   other, centred on the stage's height: head and wings in the strip, the rest
+   behind the stage and past the screen's edge. The negative margin is a share
+   of the width, so it centres the angel's height (width / aspect). */
 .angel {
   position: absolute;
   top: 50%;
-  left: -72%;
-  width: 190%;
-  margin-top: calc(-95% / var(--aspect));
-  aspect-ratio: var(--aspect);
+  left: -18%;
+  width: 92%;
+  margin-top: calc(-46% / var(--aspect));
+  aspect-ratio: var(--aspect-narrow, var(--aspect));
   visibility: hidden;
   opacity: 0;
 }
 
 .angel[data-wide] {
-  width: 250%;
-  margin-top: calc(-125% / var(--aspect));
+  width: 130%;
+  margin-top: calc(-65% / var(--aspect));
 }
 
 .angel[data-mirrored] {
   left: auto;
-  right: -95%;
+  right: -45%;
+}
+
+/* The archangel's phone cut (left wing, body, sword): body and head in the
+   free strip right of the stage, the wing up behind the stage and the title. */
+.angel[data-narrow] {
+  width: 100%;
+  margin-top: calc(-40% / var(--aspect-narrow));
+}
+
+.angel[data-narrow][data-mirrored] {
+  right: -3%;
 }
 
 .angel[data-active] {
@@ -80,19 +106,22 @@
   display: block;
   width: 100%;
   height: 100%;
-  /* Behind the product and under the text on a phone: dark enough that cream text over it keeps its contrast. */
-  filter: brightness(0.45);
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
+}
+
+/* A phone shows the narrow cut where an angel has one. */
+.angelWideOnly {
+  display: none;
 }
 
 /* The stage has the colour baked into the renders, so their edge never shows. */
 .stage {
   position: relative;
   z-index: 1;
-  width: 84%;
-  margin-inline: auto;
+  width: 66%;
+  margin-inline: auto 0;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--c-bg);
@@ -101,6 +130,10 @@
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.carousel[data-mirrored] .stage {
+  margin-inline: 0 auto;
 }
 
 .stage[data-draggable] {
@@ -244,6 +277,11 @@
       '. controls .';
   }
 
+  .stage,
+  .carousel[data-mirrored] .stage {
+    margin-inline: auto;
+  }
+
   .stage {
     width: min(clamp(240px, calc((100svh - var(--l-chrome) - 280px) * 0.8), 640px), 34vw);
   }
@@ -256,9 +294,18 @@
     text-align: center;
   }
 
+  .angelWideOnly {
+    display: block;
+  }
+
+  .angelNarrowOnly {
+    display: none;
+  }
+
   .angel {
-    --angel-h: min(100svh - var(--l-chrome), 95vw);
-    --reach: 0.6;
+    --angel-h: min(100svh - var(--l-chrome), 66vw);
+    --reach: 0.5;
+    aspect-ratio: var(--aspect);
     top: calc(50% - var(--angel-h) / 2);
     left: auto;
     right: calc(100% - var(--angel-h) * var(--aspect) * var(--reach));
@@ -277,12 +324,6 @@
   .angel[data-mirrored] {
     right: auto;
     left: calc(100% - var(--angel-h) * var(--aspect) * var(--reach));
-  }
-
-  /* Beside the stage the angel may be a little brighter. Measured on the stills: cream on the
-     angel stays above 3:1 (large text) over 95% of the figure; the title's shadow covers the rest. */
-  .angelImage {
-    filter: brightness(0.55);
   }
 
   .info {

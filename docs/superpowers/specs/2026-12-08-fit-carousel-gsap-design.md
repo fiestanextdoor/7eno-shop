@@ -84,3 +84,11 @@ Besluit Joep, 10 december 2026, branch `feat/fit-carousel-engelen`. Naar een ref
 - De knop gaat naar de bestaande wachtlijst onderaan de homepage (door Joep goedgekeurd als voorstel).
 - Productnamen op de site: "Fallen Angels Tee" en "Sporttas". Aanpassen als Joep andere namen wil.
 - 10 december: de pijlen staan voortaan onder het podium in plaats van naast het podium; op een telefoon glijdt de engel minstens een derde van de breedte, omdat de twee kanten daar dicht bij elkaar liggen.
+
+### Ronde drie, 10 december (na de tweede beeldmeting)
+
+- **Geen leeg moment meer.** In ronde twee stonden kop en regels van 0,5 tot 0,93 s bijna onzichtbaar terwijl beide engels aan de rand stonden (zichtbaar engeldeel minimaal 0,19 op 1440): de nieuwe engel startte pas op 0,3 s met een inOut-ease. Nu vertrekt de nieuwe engel op 0,15 s met een ease-out, de oude versnelt naar buiten, het product draait in 1,2 s met de wissel op 0,6 s, en de nieuwe kop (0,45 s) en regels (0,6 s) komen binnen terwijl de oude nog weggaan. Partituur in `SWAP`, eases in `SWAP_EASE`.
+- **De kop schuift 160 px mee** in plaats van 60 px, zodat het als meebewegen leest en niet als vervagen.
+- **Engelen niet meer gedimd.** `brightness()` is weg; de leesbaarheid van kop en label komt van een navy gloed achter de kop (radiaal verloop in de sectiekleur, plus navy schaduw op de letters).
+- **Telefoon:** het podium schuift naar een kant en de engel staat in de vrije strook, met een smalle uitsnede voor de aartsengel. Sectie op 390 x 844 kleiner dan één scherm.
+- **768:** de engel is daar hoogstens 66vw, zodat de vallende engel niet boven en onder wordt afgesneden.
