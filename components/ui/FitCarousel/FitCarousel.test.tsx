@@ -5,8 +5,8 @@ import type { NormalizedVariant } from '@/types/catalog'
 import FitCarousel, { type SpinProduct } from './FitCarousel'
 
 const PRODUCTS: SpinProduct[] = [
-  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', angel: { src: '/products/engelen/gevallen.webp', width: 1400, height: 1456 } },
-  { slug: 'sporttas', name: 'Sporttas', angel: { src: '/products/engelen/aarts.webp', width: 1600, height: 1015 } },
+  { slug: 'fallen-angels-tee', name: 'Fallen Angels Tee', angel: { src: '/products/engelen/buste-gevallen.webp', width: 2560, height: 3200 } },
+  { slug: 'sporttas', name: 'Sporttas', angel: { src: '/products/engelen/buste-aarts.webp', width: 2560, height: 3200 } },
 ]
 
 const carousel = <FitCarousel products={PRODUCTS} waitlistHref="#wachtlijst" />

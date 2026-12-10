@@ -61,40 +61,22 @@
 }
 
 /* Phone: the driedeling in small. The stage moves to one side (right for the
-   tee, left for the sporttas) and the angel stands in the free strip on the
-   other, centred on the stage's height: head and wings in the strip, the rest
-   behind the stage and past the screen's edge. The negative margin is a share
-   of the width, so it centres the angel's height (width / aspect). */
+   tee, left for the sporttas) and the bust stands in the free strip on the
+   other, on the stage's lower edge: the face in the strip, the shoulder
+   behind the stage and past the screen's edge. */
 .angel {
   position: absolute;
-  top: 50%;
-  left: -18%;
-  width: 92%;
-  margin-top: calc(-46% / var(--aspect));
-  aspect-ratio: var(--aspect-narrow, var(--aspect));
+  bottom: 0;
+  left: calc(-1 * var(--l-gutter));
+  width: 62%;
+  aspect-ratio: var(--aspect);
   visibility: hidden;
   opacity: 0;
 }
 
-.angel[data-wide] {
-  width: 130%;
-  margin-top: calc(-65% / var(--aspect));
-}
-
 .angel[data-mirrored] {
   left: auto;
-  right: -45%;
-}
-
-/* The archangel's phone cut (left wing, body, sword): body and head in the
-   free strip right of the stage, the wing up behind the stage and the title. */
-.angel[data-narrow] {
-  width: 100%;
-  margin-top: calc(-40% / var(--aspect-narrow));
-}
-
-.angel[data-narrow][data-mirrored] {
-  right: -3%;
+  right: calc(-1 * var(--l-gutter));
 }
 
 .angel[data-active] {
@@ -109,11 +91,6 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
-}
-
-/* A phone shows the narrow cut where an angel has one. */
-.angelWideOnly {
-  display: none;
 }
 
 /* The stage has the colour baked into the renders, so their edge never shows. */
@@ -252,10 +229,8 @@
 
 /* From 700 px: three columns, the stage in the middle, sized from the screen
    height so the section stays one screen. The tee: angel, product, buying;
-   the sporttas mirrored. The angel is about as tall as the section, reaches
-   from behind the stage into its own column and past the section's edges;
-   its face stays beside the stage (--reach: the share of its width behind or
-   past the stage). The name and the way to buy stand on the stage's lower
+   the sporttas mirrored. The bust stands in its own column against the
+   section's outer edge, its face beside the stage. The name and the way to buy stand on the stage's lower
    edge on the other side, the arrows under the stage. */
 @media (min-width: 700px) {
   .carousel {
@@ -294,36 +269,19 @@
     text-align: center;
   }
 
-  .angelWideOnly {
-    display: block;
-  }
-
-  .angelNarrowOnly {
-    display: none;
-  }
-
+  /* The bust stands against the section's outer edge (the stage is centred,
+     so 50% - 50vw is that edge) and runs out through the bottom. */
   .angel {
-    --angel-h: min(100svh - var(--l-chrome), 66vw);
-    --reach: 0.5;
-    aspect-ratio: var(--aspect);
-    top: calc(50% - var(--angel-h) / 2);
-    left: auto;
-    right: calc(100% - var(--angel-h) * var(--aspect) * var(--reach));
+    --angel-h: min((100svh - var(--l-chrome)) * 1.05, 62vw);
+    bottom: calc(var(--angel-h) * -0.22);
+    left: calc(50% - 50vw);
     width: auto;
     height: var(--angel-h);
-    margin-top: 0;
-  }
-
-  .angel[data-wide] {
-    --angel-h: min((100svh - var(--l-chrome)) * 0.88, 70vw);
-    --reach: 0.33;
-    width: auto;
-    margin-top: 0;
   }
 
   .angel[data-mirrored] {
-    right: auto;
-    left: calc(100% - var(--angel-h) * var(--aspect) * var(--reach));
+    left: auto;
+    right: calc(50% - 50vw);
   }
 
   .info {
@@ -353,9 +311,5 @@
   .info .cta {
     padding-inline: var(--s-7);
     white-space: nowrap;
-  }
-
-  .angel {
-    --reach: 0.5;
   }
 }
