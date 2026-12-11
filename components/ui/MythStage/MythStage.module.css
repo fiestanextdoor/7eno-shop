@@ -1,0 +1,439 @@
+/* De mythe achter 7ENO, the stage. Drawn on a 1440 by 900 board: every
+   position is that board's measure in cqw, so crimson, picture and headword
+   keep their proportions at any width. Lengths on the headword are in em of
+   its own size (404px on the board). */
+
+.root {
+  container-type: inline-size;
+  background: var(--c-brand);
+  color: var(--c-cream);
+}
+
+.inner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The words above the headword */
+.intro {
+  padding: var(--s-6) var(--l-gutter) 0;
+}
+
+.say {
+  font-size: clamp(20px, 1.67cqw, 28px);
+  line-height: 1.33;
+}
+
+.lead {
+  margin-top: var(--s-2);
+  font-size: clamp(17px, 1.39cqw, 23px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.more {
+  margin-top: var(--s-4);
+  box-shadow: 5px 5px 0 var(--c-obsidian);
+}
+
+/* The headword: an outlined ZENO in Ultra. The Z is drawn, so the lightning can
+   strike through it; ENO is type with a cream line on an obsidian keyline. On a
+   phone it straddles the seam between crimson and the picture band. */
+.word {
+  --seam: 0.5em;
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: var(--s-4) auto calc(-1 * var(--seam));
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 25.6cqw;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  filter: drop-shadow(0.015em 0.015em 0 var(--c-obsidian));
+}
+
+.z {
+  position: relative;
+  display: inline-block;
+  width: 0.728em;
+  height: 0.733em;
+  vertical-align: baseline;
+}
+
+.z svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Hollow on a phone, where the letters run onto the picture. */
+.zFill {
+  fill: none;
+}
+
+.bolt {
+  opacity: 0;
+}
+
+.root[data-sense='1'] .bolt {
+  opacity: 1;
+}
+
+.eno {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: transparent;
+  -webkit-text-stroke: 0.015em var(--c-cream);
+}
+
+.eno span {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.fill {
+  display: none;
+  z-index: -3;
+  color: var(--c-brand);
+  -webkit-text-stroke: 0;
+}
+
+.key {
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 0.035em var(--c-obsidian);
+}
+
+/* The olive pattern inside the letters, only where they stand on crimson. */
+.pattern {
+  z-index: -2;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  opacity: 0;
+  background: var(--c-brand) url('/brand/patroon-varsity.svg') 0 -0.1em / 1.09em auto repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  clip-path: inset(-0.1em 0 var(--seam) 0);
+}
+
+.root[data-sense='2'] .pattern {
+  opacity: 0.55;
+}
+
+/* The picture: a band under the words on a phone, the right half on a laptop. */
+.stage {
+  position: relative;
+  height: 77cqw;
+  overflow: hidden;
+  isolation: isolate;
+  background: #4d505c;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.layer[data-n='1'] {
+  background: #4d505c;
+}
+
+.layer[data-n='2'] {
+  background: var(--c-brand);
+}
+
+.layer[data-n='3'] {
+  background: #203450;
+}
+
+.layer[data-state='on'] {
+  visibility: visible;
+  z-index: 2;
+}
+
+.layer[data-state='under'] {
+  visibility: visible;
+  z-index: 1;
+}
+
+.picture {
+  object-fit: cover;
+}
+
+.layer[data-n='1'] .picture {
+  object-position: 50% 72%;
+}
+
+.layer[data-n='3'] .picture {
+  object-position: 50% 58%;
+}
+
+/* The same picture pushed to pure light: the strike that lands on the steps. */
+.flash {
+  filter: grayscale(1) brightness(0.62) contrast(7);
+  mix-blend-mode: lighten;
+}
+
+/* The three senses */
+.senses {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: var(--s-5) var(--l-gutter) var(--s-7);
+  list-style: none;
+}
+
+.sense {
+  position: relative;
+  padding-left: 48px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--c-accent);
+}
+
+.sense[data-on] {
+  color: var(--c-cream);
+}
+
+/* The bar beside the chosen sense. */
+.sense::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--c-cream);
+  opacity: 0;
+}
+
+.sense[data-on]::before {
+  opacity: 1;
+}
+
+.number {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--f-display);
+  font-size: 22px;
+  line-height: 1;
+  transform-origin: 0 0;
+}
+
+.sense[data-on] .number {
+  transform: translateY(-4px) scale(1.6);
+}
+
+.senseTitle {
+  display: inline;
+  margin: 0;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.senseText {
+  display: inline;
+  margin: 0 0 0 0.35em;
+  text-wrap: pretty;
+}
+
+.pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The whole row picks the sense. */
+.pick::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.pick[aria-current='true'],
+.pick[aria-current='true']::after {
+  cursor: default;
+}
+
+.pick:focus-visible {
+  outline: 3px solid var(--c-cream);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .sense:hover .pick[aria-current='false'] {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (min-width: 761px) {
+  .inner {
+    min-height: 62.5cqw;
+    padding: 3.33cqw 0 3.89cqw;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .intro {
+    width: 45.8cqw;
+    padding: 0 0 0 3.89cqw;
+  }
+
+  .word {
+    /* The line box overlaps the intro: the letters start 0.13em below its top. */
+    margin: -1.5cqw 0 0 3.33cqw;
+    font-size: 28.06cqw;
+  }
+
+  .zFill {
+    fill: var(--c-brand);
+  }
+
+  /* Crimson inside the letters up to the seam, so only N and O show the picture. */
+  .fill {
+    display: block;
+    clip-path: inset(-0.1em 1.485em -0.1em 0);
+  }
+
+  .pattern {
+    clip-path: inset(-0.1em 1.485em -0.1em 0);
+  }
+
+  .stage {
+    position: absolute;
+    left: 53.2cqw;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    height: auto;
+    border-left: 2px solid var(--c-cream);
+  }
+
+  .layer .picture {
+    object-position: 50% 50%;
+  }
+
+  .senses {
+    width: 45.8cqw;
+    align-self: end;
+    margin: 3cqw 0 0 3.89cqw;
+    padding: 20px 0 0;
+    border-top: 2px solid var(--c-cream);
+  }
+
+  .sense {
+    padding-left: 60px;
+    font-size: clamp(15px, 1.18cqw, 19px);
+  }
+
+  .sense::before {
+    left: -16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pattern {
+    transition: opacity 0.3s ease;
+  }
+
+  .sense,
+  .sense::before {
+    transition: color 0.25s ease, opacity 0.25s ease;
+  }
+
+  .number {
+    transition: transform 0.25s var(--m-ease);
+  }
+
+  .foot {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .root[data-seen] .foot {
+    animation: foot 900ms cubic-bezier(0.6, 0, 0.2, 1) 200ms both;
+  }
+
+  .root[data-moved] .layer[data-state='on'] {
+    animation: wipeDown 460ms cubic-bezier(0.8, 0, 0.15, 1) both;
+  }
+
+  .root[data-moved][data-sense='1'] .bolt,
+  .root[data-moved] .layer[data-state='on'] .flash {
+    animation: strike 420ms steps(6, end) 440ms both;
+  }
+
+  .root[data-moved][data-sense='2'] .pattern {
+    animation: repeat 1100ms cubic-bezier(0.5, 0, 0.2, 1) 380ms both;
+  }
+
+  .root[data-moved] .layer[data-n='3'][data-state='on'] .picture {
+    animation: climb 1000ms cubic-bezier(0.2, 0.75, 0.2, 1) 380ms both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+  .root[data-moved] .layer[data-state='on'] {
+    animation-name: wipeAcross;
+  }
+}
+
+@keyframes wipeDown {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes wipeAcross {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes foot {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes strike {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes repeat {
+  from { background-size: 3.27em auto; }
+  to { background-size: 1.09em auto; }
+}
+
+@keyframes climb {
+  from { transform: translateY(40%); }
+  to { transform: none; }
+}

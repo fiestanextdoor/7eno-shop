@@ -9,10 +9,6 @@
   text-transform: uppercase;
 }
 
-.brandInk {
-  color: var(--c-brand);
-}
-
 .accentInk {
   color: var(--c-accent);
 }
@@ -202,8 +198,6 @@
 }
 
 .cardTitle,
-.mythTitle,
-.mythCardTitle,
 .membersTitle {
   font-family: var(--f-display);
   font-weight: 400;
@@ -277,61 +271,6 @@
   padding: 28px;
 }
 
-/* De mythe achter 7ENO */
-.myth {
-  max-width: var(--l-max);
-  margin: 0 auto;
-  padding: 88px var(--l-gutter) 96px;
-}
-
-.mythHead {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--s-6);
-  margin-bottom: var(--s-7);
-}
-
-.mythHeadText {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 640px;
-}
-
-.mythTitle {
-  font-size: clamp(36px, 4.2vw, 60px);
-}
-
-.mythIntro {
-  max-width: 420px;
-  font-size: 18px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-6);
-}
-
-.mythSlot {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  margin-bottom: 20px;
-  padding: var(--s-5);
-}
-
-.mythCardTitle {
-  margin-bottom: 10px;
-  font-size: 28px;
-  line-height: 1.05;
-}
-
-.mythText {
-  max-width: 400px;
-}
-
 /* Word 7ONE */
 .members {
   background: var(--c-inverse-bg);
@@ -383,10 +322,6 @@
     overflow: hidden;
   }
 
-  .cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .membersInner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -423,27 +358,7 @@
     padding-block: var(--s-5);
   }
 
-  .campaign,
-  .myth {
+  .campaign {
     min-height: calc(100svh - var(--l-chrome));
   }
-
-  .myth {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: var(--s-7);
-  }
-
-  .mythHead {
-    margin-bottom: var(--s-6);
-  }
-
-  /* The picture gives way first, so the three cards and their text stay on the screen. */
-  .mythSlot {
-    aspect-ratio: auto;
-    height: calc(100svh - var(--l-chrome) - 420px);
-    min-height: 200px;
-  }
-
 }

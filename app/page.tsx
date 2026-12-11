@@ -5,6 +5,7 @@ import { buttonClasses } from '@/components/ui/Button/Button'
 import FitCarousel, { type SpinProduct } from '@/components/ui/FitCarousel/FitCarousel'
 import HeroWatch from '@/components/ui/HeroWatch/HeroWatch'
 import HomeMotion from '@/components/ui/HomeMotion/HomeMotion'
+import MythStage from '@/components/ui/MythStage/MythStage'
 import WaitlistForm from '@/components/ui/WaitlistForm/WaitlistForm'
 import { MODEL_DUNE, WORDMARK_XL } from '@/lib/brand'
 import { MEMBERS_NAME } from '@/lib/members'
@@ -67,28 +68,6 @@ const USPS = [
   {
     title: 'Track & trace bij elke bestelling',
     icon: <><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z" /><circle cx="12" cy="10" r="2.500" /></>,
-  },
-]
-
-/** The three pictures are still to be made: until then each card shows what the picture has to be. */
-const MYTHS = [
-  {
-    title: 'De bliksem',
-    text: 'Zeus, oppergod van de Olympus, regeerde met de bliksemschicht. In ons beeldmerk slaat die bliksem dwars door de 7.',
-    slot: 'Beeld 01 · bliksem · nog te maken',
-    brief: 'Onweer boven een kale Griekse bergrug bij schemering. Eén felle bliksemschicht slaat verticaal in, diepblauwe lucht, harde contrasten, korrelige 35mm-film. Staand 4:5, de schicht net rechts van het midden.',
-  },
-  {
-    title: 'De olijfkrans',
-    text: 'In het oude Olympia wonnen atleten geen goud, maar een krans van olijftakken. Die krans loopt door ons patroon.',
-    slot: 'Beeld 02 · olijf · nog te maken',
-    brief: 'Close-up van een olijftak met zilvergroene bladeren tegen een witgekalkte muur in Griekenland. Hard middaglicht, scherpe schaduw van de blaadjes op de muur, warme tint. Staand 4:5, veel lege ruimte.',
-  },
-  {
-    title: 'De Olympus',
-    text: `De berg waar de goden woonden. Bij ons is dat ${MEMBERS_NAME}: de leden die een nieuwe editie als eerste zien.`,
-    slot: 'Beeld 03 · Olympus · nog te maken',
-    brief: 'De top van de berg Olympus bij zonsopkomst, wolken onder de piek, eerste licht oranje op de rotsen. Wijd, stil, monumentaal. Korrelige film, licht onderbelicht. Staand 4:5.',
   },
 ]
 
@@ -163,27 +142,7 @@ export default function HomePage() {
         </figure>
       </section>
 
-      <section id="mythe" className={styles.myth} aria-labelledby="home-myth-title">
-        <div className={styles.mythHead} data-reveal>
-          <div className={styles.mythHeadText}>
-            <p className={`${styles.label} ${styles.brandInk}`}>Zeus-inspired streetwear</p>
-            <h2 id="home-myth-title" className={styles.mythTitle}>De mythe achter 7ENO</h2>
-          </div>
-          <p className={styles.mythIntro}>De 7 is een Z: je zegt Zeno. Alles aan het merk komt van de Olympus, van het beeldmerk tot het patroon.</p>
-        </div>
-        <div className={styles.cards}>
-          {MYTHS.map((myth) => (
-            <article key={myth.title} className={styles.mythCard} data-reveal>
-              <div className={`${styles.slot} ${styles.mythSlot}`}>
-                <p className={styles.slotLabel}>{myth.slot}</p>
-                <p>{myth.brief}</p>
-              </div>
-              <h3 className={styles.mythCardTitle}>{myth.title}</h3>
-              <p className={styles.mythText}>{myth.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <MythStage />
 
       <section id="wachtlijst" className={styles.members} data-tone="dark" aria-labelledby="home-members-title">
         <div className={styles.membersInner} data-reveal>
