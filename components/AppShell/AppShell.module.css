@@ -49,6 +49,16 @@
   flex: 1;
 }
 
+/* The page stops with its last screen in view and the footer slides over it
+   from below. AppShell measures the page into --content-h; until then the
+   offset is out of reach and the page scrolls as usual. */
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--content-h, 1000000px)));
+  }
+}
+
 .skipLink {
   position: fixed;
   top: var(--s-2);

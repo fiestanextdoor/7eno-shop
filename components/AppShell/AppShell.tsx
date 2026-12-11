@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import AccountDrawer from '@/components/AccountDrawer/AccountDrawer'
 import CartDrawer from '@/components/CartDrawer/CartDrawer'
@@ -57,6 +57,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener(ACCOUNT_OPEN_EVENT, open)
     return () => window.removeEventListener(ACCOUNT_OPEN_EVENT, open)
   }, [])
+  // The footer slides over the page's last screen: the stylesheet needs the page's height for that.
+  const content = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const page = content.current
+    if (!page || typeof ResizeObserver === 'undefined') return
+    const watch = new ResizeObserver(() => page.style.setProperty('--content-h', `${page.offsetHeight}px`))
+    watch.observe(page)
+    return () => watch.disconnect()
+  }, [pathname])
   const mounted = useMounted()
   const storeCount = useCartStore((s) => s.itemCount())
   const cartCount = mounted ? storeCount : 0
@@ -97,7 +106,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <CartDrawer />
       <AccountDrawer open={accountOpenAt !== null} onClose={() => setAccountOpenAt(null)} startOn={accountMode} />
       <div className={styles.page}>
-        <div id="main" className={styles.content}>
+        <div id="main" ref={content} className={styles.content}>
           {children}
         </div>
         {showFooter && <SiteFooter />}

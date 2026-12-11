@@ -28,6 +28,14 @@ describe('SiteFooter', () => {
     expect(screen.queryByText(/KvK/)).toBeNull()
   })
 
+  it('opens with the headword ZENO as decoration, on the header\'s light ground', () => {
+    const { container } = render(<SiteFooter />)
+    const word = container.querySelector('footer > div > p[aria-hidden="true"]')
+    expect(word).toHaveTextContent('ENO')
+    expect(word?.querySelector('svg')).not.toBeNull()
+    expect(container.querySelector('footer')).not.toHaveAttribute('data-ground')
+  })
+
   it('has no sign-up form of its own: the members band on the home page is the one', () => {
     const { container } = render(<SiteFooter />)
     expect(container.querySelector('form')).toBeNull()

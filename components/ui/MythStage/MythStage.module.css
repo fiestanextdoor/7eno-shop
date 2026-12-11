@@ -1,7 +1,6 @@
-/* De mythe achter 7ENO, the stage. Drawn on a 1440 by 900 board: every
-   position is that board's measure in cqw, so crimson, picture and headword
-   keep their proportions at any width. Lengths on the headword are in em of
-   its own size (404px on the board). */
+/* De mythe achter 7ENO, the stage. Drawn on a 1440 wide board: positions are
+   that board's measure in cqw, so crimson and picture keep their proportions
+   at any width. */
 
 .root {
   container-type: inline-size;
@@ -26,9 +25,9 @@
   white-space: nowrap;
 }
 
-/* The words above the headword */
+/* The words */
 .intro {
-  padding: var(--s-6) var(--l-gutter) 0;
+  padding: var(--s-7) var(--l-gutter) var(--s-6);
 }
 
 .say {
@@ -48,100 +47,10 @@
   box-shadow: 5px 5px 0 var(--c-obsidian);
 }
 
-/* The headword: an outlined ZENO in Ultra. The Z is drawn, so the lightning can
-   strike through it; ENO is type with a cream line on an obsidian keyline. On a
-   phone it straddles the seam between crimson and the picture band. */
-.word {
-  --seam: 0.5em;
-  position: relative;
-  z-index: 1;
-  width: fit-content;
-  margin: var(--s-4) auto calc(-1 * var(--seam));
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-size: 25.6cqw;
-  line-height: 1;
-  white-space: nowrap;
-  pointer-events: none;
-  filter: drop-shadow(0.015em 0.015em 0 var(--c-obsidian));
-}
-
-.z {
-  position: relative;
-  display: inline-block;
-  width: 0.728em;
-  height: 0.733em;
-  vertical-align: baseline;
-}
-
-.z svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* Hollow on a phone, where the letters run onto the picture. */
-.zFill {
-  fill: none;
-}
-
-.bolt {
-  opacity: 0;
-}
-
-.root[data-sense='1'] .bolt {
-  opacity: 1;
-}
-
-.eno {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-  color: transparent;
-  -webkit-text-stroke: 0.015em var(--c-cream);
-}
-
-.eno span {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-
-.fill {
-  display: none;
-  z-index: -3;
-  color: var(--c-brand);
-  -webkit-text-stroke: 0;
-}
-
-.key {
-  z-index: -1;
-  color: transparent;
-  -webkit-text-stroke: 0.035em var(--c-obsidian);
-}
-
-/* The olive pattern inside the letters, only where they stand on crimson. */
-.pattern {
-  z-index: -2;
-  color: transparent;
-  -webkit-text-stroke: 0;
-  opacity: 0;
-  background: var(--c-brand) url('/brand/patroon-varsity.svg') 0 -0.1em / 1.09em auto repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  clip-path: inset(-0.1em 0 var(--seam) 0);
-}
-
-.root[data-sense='2'] .pattern {
-  opacity: 0.55;
-}
-
 /* The picture: a band under the words on a phone, the right half on a laptop. */
 .stage {
   position: relative;
-  height: 77cqw;
+  height: 72cqw;
   overflow: hidden;
   isolation: isolate;
   background: #4d505c;
@@ -200,7 +109,7 @@
   flex-direction: column;
   gap: 14px;
   margin: 0;
-  padding: var(--s-5) var(--l-gutter) var(--s-7);
+  padding: var(--s-6) var(--l-gutter) var(--s-7);
   list-style: none;
 }
 
@@ -299,34 +208,14 @@
 
 @media (min-width: 761px) {
   .inner {
-    min-height: 62.5cqw;
-    padding: 3.33cqw 0 3.89cqw;
-    grid-template-rows: auto auto 1fr;
+    min-height: 44cqw;
+    padding: 4.4cqw 0;
+    grid-template-rows: auto 1fr;
   }
 
   .intro {
     width: 45.8cqw;
     padding: 0 0 0 3.89cqw;
-  }
-
-  .word {
-    /* The line box overlaps the intro: the letters start 0.13em below its top. */
-    margin: -1.5cqw 0 0 3.33cqw;
-    font-size: 28.06cqw;
-  }
-
-  .zFill {
-    fill: var(--c-brand);
-  }
-
-  /* Crimson inside the letters up to the seam, so only N and O show the picture. */
-  .fill {
-    display: block;
-    clip-path: inset(-0.1em 1.485em -0.1em 0);
-  }
-
-  .pattern {
-    clip-path: inset(-0.1em 1.485em -0.1em 0);
   }
 
   .stage {
@@ -346,7 +235,7 @@
   .senses {
     width: 45.8cqw;
     align-self: end;
-    margin: 3cqw 0 0 3.89cqw;
+    margin: 4.4cqw 0 0 3.89cqw;
     padding: 20px 0 0;
     border-top: 2px solid var(--c-cream);
   }
@@ -362,10 +251,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pattern {
-    transition: opacity 0.3s ease;
-  }
-
   .sense,
   .sense::before {
     transition: color 0.25s ease, opacity 0.25s ease;
@@ -375,26 +260,12 @@
     transition: transform 0.25s var(--m-ease);
   }
 
-  .foot {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-
-  .root[data-seen] .foot {
-    animation: foot 900ms cubic-bezier(0.6, 0, 0.2, 1) 200ms both;
-  }
-
   .root[data-moved] .layer[data-state='on'] {
     animation: wipeDown 460ms cubic-bezier(0.8, 0, 0.15, 1) both;
   }
 
-  .root[data-moved][data-sense='1'] .bolt,
   .root[data-moved] .layer[data-state='on'] .flash {
     animation: strike 420ms steps(6, end) 440ms both;
-  }
-
-  .root[data-moved][data-sense='2'] .pattern {
-    animation: repeat 1100ms cubic-bezier(0.5, 0, 0.2, 1) 380ms both;
   }
 
   .root[data-moved] .layer[data-n='3'][data-state='on'] .picture {
@@ -418,19 +289,9 @@
   to { clip-path: inset(0 0 0 0); }
 }
 
-@keyframes foot {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-
 @keyframes strike {
   from { clip-path: inset(0 0 100% 0); }
   to { clip-path: inset(0 0 0 0); }
-}
-
-@keyframes repeat {
-  from { background-size: 3.27em auto; }
-  to { background-size: 1.09em auto; }
 }
 
 @keyframes climb {
