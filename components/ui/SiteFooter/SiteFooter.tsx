@@ -30,26 +30,22 @@ function Column({ title, items }: { title: string; items: NavItem[] }) {
   )
 }
 
-const Z_TOP = 'M41 1170L737 357L537 357C480 357 416 400 416 613L66 613L66 27L1450 27L1450 357L754 1170Z'
-const Z_FOOT = 'M41 1170L979 1170C1060 1170 1100 1100 1100 914L1450 914L1450 1500L41 1500Z'
-const BOLT = '1150,60 1260,60 826,760 936,760 638,1240 528,1240 783,830 673,830'
+// One outline for the whole Z: the 7 of the mark on top, its foot under it. The seam is where the 7 stands on the foot.
+const Z = 'M41 27L1450 27L1450 357L754 1170L979 1170C1060 1170 1100 1100 1100 914L1450 914L1450 1500L41 1500L41 1170L737 357L537 357C480 357 416 400 416 613L41 613Z'
+const Z_SEAM = 'M41 1170L754 1170'
 
 /**
  * How you say the name, across the footer: ZENO in Ultra, crimson with a cream
- * line on an obsidian keyline. The Z is drawn as the 7 of the mark with a foot
- * under it, the lightning through it. Decoration: the line under it says the same in words.
+ * line on an obsidian keyline. The Z is drawn: the 7 of the mark with a foot
+ * under it, in the same line weights as the type. Decoration: the line under it says the same in words.
  */
 function Headword() {
   return (
     <p className={styles.word} aria-hidden="true">
       <span className={styles.z}>
         <svg viewBox="0 0 1491 1500">
-          <path fill="var(--c-brand)" stroke="var(--c-obsidian)" strokeWidth="80" d={Z_TOP} />
-          <path fill="var(--c-brand)" stroke="var(--c-obsidian)" strokeWidth="54" d={Z_FOOT} />
-          <path fill="none" stroke="var(--c-cream)" strokeWidth="44" d={Z_TOP} />
-          <path fill="none" stroke="var(--c-cream)" strokeWidth="18" d={Z_FOOT} />
-          <polygon fill="var(--c-brand)" stroke="var(--c-obsidian)" strokeWidth="54" points={BOLT} />
-          <polygon fill="var(--c-brand)" stroke="var(--c-cream)" strokeWidth="18" points={BOLT} />
+          <path fill="var(--c-brand)" stroke="var(--c-obsidian)" strokeWidth="72" d={`${Z}${Z_SEAM}`} />
+          <path fill="none" stroke="var(--c-cream)" strokeWidth="31" d={`${Z}${Z_SEAM}`} />
         </svg>
       </span>
       <span className={styles.eno}>

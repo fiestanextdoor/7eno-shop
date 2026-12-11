@@ -4,10 +4,18 @@
 .footer {
   position: relative;
   z-index: 1;
+  /* A full screen under the header: at the end of the page its top meets the header. */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--l-chrome));
   border-top: 1px solid var(--c-stone);
   background: var(--c-bg);
   color: var(--c-text);
   font-family: var(--f-body);
+}
+
+.footer > * {
+  width: 100%;
 }
 
 .head {
@@ -128,7 +136,7 @@
   justify-content: space-between;
   gap: var(--s-4);
   max-width: var(--l-max);
-  margin: 0 auto;
+  margin: auto auto 0;
   padding: 20px var(--l-gutter) 28px;
   border-top: 1px solid var(--c-stone);
   font-size: var(--fs-small);
