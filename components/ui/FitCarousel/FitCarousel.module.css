@@ -386,6 +386,19 @@
     mask-image: none;
   }
 
+  /* The bust's chest dissolves into the navy at the foot of the section, so it
+     runs into the campaign below without a line. Above the bust, under the
+     front word and the card. */
+  .carousel::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    height: 26%;
+    background: linear-gradient(to bottom, transparent, var(--c-inverse-bg) 92%);
+    pointer-events: none;
+  }
+
   .bust[data-mirrored] {
     right: calc(-43 * var(--u));
   }

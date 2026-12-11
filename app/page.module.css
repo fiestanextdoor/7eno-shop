@@ -197,7 +197,7 @@
   white-space: nowrap;
 }
 
-.cardTitle,
+.campaignTitle,
 .membersTitle {
   font-family: var(--f-display);
   font-weight: 400;
@@ -205,70 +205,67 @@
   text-transform: uppercase;
 }
 
-/* Campaign */
+/* Campaign: a poster. The temple render fills the block and its flat sky is
+   the block's ground, the same navy as Kies je fit above it, so the two run
+   into each other without a seam. Drawn on a 1440 by 900 board, measured in cqw. */
 .campaign {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.campaignField {
-  display: flex;
-  align-items: center;
-  padding: var(--s-7) clamp(24px, 5vw, 96px);
-  background: var(--c-brand) url('/brand/patroon-varsity.svg') center / cover;
+  container-type: inline-size;
+  background: var(--c-inverse-bg);
   color: var(--c-cream);
 }
 
-.card {
-  width: fit-content;
-  max-width: 100%;
-  padding: 32px var(--s-5);
-  border: 2px solid var(--c-obsidian);
-  border-radius: var(--r-ui);
-  background: var(--c-brand);
-  box-shadow: 12px 12px 0 var(--c-obsidian);
-}
-
-.cardTitle {
-  margin: var(--s-4) 0 20px;
-  font-size: clamp(32px, 4vw, 60px);
-  line-height: 0.95;
-}
-
-.card > p:not(.label) {
-  max-width: 34ch;
-}
-
-.card > a {
-  margin-top: 28px;
-}
-
-/* A picture that is still to be made: the place it goes, with what it has to show. */
-.slot {
+.campaignInner {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--s-4);
-  border: 2px dashed var(--c-border-strong);
-  background: var(--c-ground);
 }
 
-.slotLabel {
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--c-text-muted);
+.campaignHead {
+  position: relative;
+  padding: var(--s-8) var(--l-gutter) 0;
 }
 
-.slotNote {
-  font-size: var(--fs-small);
-  color: var(--c-text-muted);
+.campaignBadge {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin-bottom: 20px;
 }
 
-.campaignSlot {
-  min-height: 480px;
-  padding: 28px;
+.campaignTitle {
+  font-size: 11.4cqw;
+  line-height: 0.92;
+  text-shadow: 0.045em 0.045em 0 var(--c-obsidian);
+}
+
+.campaignFoot {
+  position: relative;
+  padding: var(--s-5) var(--l-gutter) var(--s-2);
+}
+
+.campaignFoot p {
+  margin-bottom: var(--s-5);
+  font-size: 18px;
+}
+
+.campaignFoot a {
+  width: 100%;
+}
+
+/* The render's sky is a shade off the ground after compression: its edges fade
+   out, so no outline of the picture shows. */
+.campaignPicture {
+  order: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-top: var(--s-2);
+  object-fit: cover;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%);
 }
 
 /* Word 7ONE */
@@ -309,31 +306,67 @@
     width: auto;
   }
 
-  .card {
-    padding: 32px 36px;
-  }
-
-  .cardTitle {
-    font-size: clamp(36px, 4vw, 60px);
-  }
-
-  .campaignSlot {
-    min-height: 0;
-    overflow: hidden;
-  }
-
   .membersInner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The campaign poster: below this width the words stand above the temple. */
+@media (min-width: 1000px) {
+  .campaignInner {
+    display: block;
+    height: 62.5cqw;
+  }
+
+  .campaignPicture {
+    position: absolute;
+    left: -5.14cqw;
+    top: -18.33cqw;
+    width: 106.94cqw;
+    max-width: none;
+    aspect-ratio: auto;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%), linear-gradient(to right, transparent, #000 6%);
+    mask-image: linear-gradient(to bottom, transparent, #000 8%), linear-gradient(to right, transparent, #000 6%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .campaignHead {
+    padding: 4.44cqw var(--l-gutter) 0;
+    text-align: center;
+  }
+
+  .campaignBadge {
+    width: 11.67cqw;
+    margin: 0 auto 1.8cqw;
+  }
+
+  .campaignTitle {
+    font-size: 9cqw;
+  }
+
+  .campaignFoot {
+    position: absolute;
+    left: 2.78cqw;
+    bottom: 5cqw;
+    width: clamp(220px, 23.6cqw, 420px);
+    padding: 0;
+  }
+
+  .campaignFoot p {
+    margin-bottom: clamp(16px, 1.95cqw, 34px);
+    font-size: clamp(15px, 1.32cqw, 23px);
+  }
+
+  .campaignFoot a {
+    width: auto;
   }
 }
 
 /* Laptop and wider: every part of the page is one screen under the header,
    except the members band, which keeps its own height. */
 @media (min-width: 1024px) {
-  .campaign {
-    grid-template-columns: minmax(0, 1fr) 440px;
-  }
-
   .first {
     height: 100svh;
     min-height: 600px;
@@ -356,9 +389,5 @@
 
   .uspList {
     padding-block: var(--s-5);
-  }
-
-  .campaign {
-    min-height: calc(100svh - var(--l-chrome));
   }
 }

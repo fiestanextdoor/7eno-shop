@@ -126,20 +126,25 @@ export default function HomePage() {
         <FitCarousel products={SPIN_PRODUCTS} waitlistHref="#wachtlijst" />
       </section>
 
-      <section id="drop" className={styles.campaign} aria-labelledby="home-drop-title">
-        <div className={styles.campaignField} data-tone="dark">
-          <div className={styles.card} data-reveal>
-            <p className={styles.label}>New in · Editie 02</p>
-            <h2 id="home-drop-title" className={styles.cardTitle}>Divine<br />Authority.</h2>
+      <section id="drop" className={styles.campaign} data-tone="dark" aria-labelledby="home-drop-title">
+        <div className={styles.campaignInner}>
+          <Image
+            className={styles.campaignPicture}
+            src="/brand/campagne-tempel.webp"
+            alt="Een crèmekleurige Griekse tempel, van ver onderaf gezien tegen een donkerblauwe lucht"
+            width={2400}
+            height={3000}
+            sizes="(min-width: 1000px) 107vw, 100vw"
+          />
+          <div className={styles.campaignHead}>
+            <Image className={styles.campaignBadge} src="/brand/olympn-badge-cream.png" alt="OLYMPN" width={800} height={238} sizes="170px" />
+            <h2 id="home-drop-title" className={styles.campaignTitle}>Divine<br />Authority.</h2>
+          </div>
+          <div className={styles.campaignFoot} data-reveal>
             <p>OLYMPN Sport. Twee hoodies, oversized en relaxed, elk in vier kleuren.</p>
             <Link href="/collections/olympn-sport" className={buttonClasses('primary', 'lg')}>Shop de drop</Link>
           </div>
         </div>
-        <figure className={`${styles.slot} ${styles.campaignSlot}`}>
-          <p className={styles.slotLabel}>Campagnebeeld · nog te maken · staand 4:5</p>
-          <p>Eén model, begin 20, in de Oversized hoodie in Obsidian, baggy jeans. Kikvorsperspectief: de camera laag, het model kijkt kalm omlaag in de lens, als een god die neerkijkt. Achter hem een witte marmeren zuil en een strakblauwe Griekse lucht. Harde middagzon, scherpe schaduwen, warme korrelige film. Hoodie en gezicht in het bovenste derde, zodat het naast “Divine Authority.” werkt.</p>
-          <p className={styles.slotNote}>Waarom: de kop belooft goddelijk gezag; dit beeld laat het zien. Obsidian contrasteert met het crimson ernaast.</p>
-        </figure>
       </section>
 
       <MythStage />

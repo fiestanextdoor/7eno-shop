@@ -58,6 +58,8 @@ describe('home', () => {
     const drop = container.querySelector<HTMLElement>('#drop')!
     expect(within(drop).getByRole('heading', { level: 2 })).toHaveTextContent('DivineAuthority.')
     expect(within(drop).getByRole('link', { name: 'Shop de drop' })).toHaveAttribute('href', '/collections/olympn-sport')
+    expect(within(drop).getByRole('img', { name: 'OLYMPN' })).toBeInTheDocument()
+    expect(drop).not.toHaveTextContent(/nog te maken/i)
     const myth = container.querySelector<HTMLElement>('#mythe')!
     expect(within(myth).getByRole('heading', { level: 2, name: 'De mythe achter 7ENO' })).toBeInTheDocument()
     expect(within(myth).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['De bliksem', 'De olijfkrans', 'De Olympus'])
